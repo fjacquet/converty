@@ -1,5 +1,5 @@
 {
-  "dataAsOf": "2026-11-14",
+  "dataAsOf": "2026-12-07",
   "staleDays": 90,
   "staleWarning": "SPECint2017 data may be outdated. Verify current scores at spec.org before procurement decisions.",
   "source": "https://www.spec.org/cpu2017/results/rint2017.html",
@@ -45,6 +45,20 @@
       "specint2017Base": 1630,
       "specint2017Peak": 1710,
       "releaseYear": 2025
+    },
+    {
+      "id": "amd-epyc-9756",
+      "vendor": "amd",
+      "name": "AMD EPYC 9756",
+      "family": "Bergamo",
+      "generation": "current",
+      "cores": 128,
+      "threadsPerCore": 2,
+      "tdpW": 360,
+      "socketType": "SP5",
+      "specint2017Base": 1640,
+      "specint2017Peak": 1700,
+      "releaseYear": 2026
     },
     {
       "id": "intel-xeon-6990eplus",
