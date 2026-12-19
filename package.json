@@ -57,6 +57,7 @@
     "jspdf": "^4.2.1",
     "lucide-react": "^1.7.0",
     "lz-string": "^1.5.0",
+    "multicoin-address-validator": "^0.5.26",
     "next": "^16.2.2",
     "next-intl": "^4.9.0",
     "next-themes": "^0.4.6",
@@ -66,7 +67,6 @@
     "recharts": "^3.8.1",
     "sonner": "^2.0.7",
     "tailwind-merge": "^3.5.0",
-    "wallet-address-validator": "^0.2.4",
     "workbox-window": "^7.4.0",
     "zod": "^4.3.6",
     "zustand": "^5.0.12"
