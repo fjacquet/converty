@@ -32,6 +32,8 @@ import {
   getSwissLoanTerms,
   getSwissMortgageRates,
 } from "@/lib/converters/realestate/mortgage-swiss";
+import { withoutUrlSync } from "@/lib/middleware/url-sync";
+import { todayLocalISO } from "@/lib/utils/format";
 import { useSwissMortgageStore } from "@/stores/mortgage-swiss-store";
 
 export function MortgageSwissCalculator() {
@@ -63,6 +65,9 @@ export function MortgageSwissCalculator() {
 
   // Calculate on mount
   useEffect(() => {
+    if (!useSwissMortgageStore.getState().startDate) {
+      withoutUrlSync(() => useSwissMortgageStore.setState({ startDate: todayLocalISO() }));
+    }
     calculate();
   }, [calculate]);
 

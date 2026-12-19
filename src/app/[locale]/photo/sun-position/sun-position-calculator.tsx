@@ -16,6 +16,7 @@ import {
   type SunPosition,
   type SunTimes,
 } from "@/lib/converters/photo/sun-position";
+import { todayLocalISO } from "@/lib/utils/format";
 
 export function SunPositionCalculator() {
   const t = useTranslations("calculator.labels");
@@ -25,8 +26,9 @@ export function SunPositionCalculator() {
 
   const [latitude, setLatitude] = useState(46.9481); // Bern, Switzerland
   const [longitude, setLongitude] = useState(7.4474);
-  const [date, setDate] = useState(new Date().toISOString().split("T")[0]);
-  const [time, setTime] = useState(new Date().toTimeString().slice(0, 5));
+  // Today and the current time are set after mount: a build-time value would differ from the visitor's
+  const [date, setDate] = useState("");
+  const [time, setTime] = useState("");
 
   const [sunPosition, setSunPosition] = useState<SunPosition | null>(null);
   const [sunTimes, setSunTimes] = useState<SunTimes | null>(null);
@@ -34,6 +36,13 @@ export function SunPositionCalculator() {
   const [phases, setPhases] = useState<LightPhase[]>([]);
 
   useEffect(() => {
+    const now = new Date();
+    setDate(todayLocalISO(now));
+    setTime(now.toTimeString().slice(0, 5));
+  }, []);
+
+  useEffect(() => {
+    if (!date || !time) return; // placeholder until the mount effect above has run
     const dateTime = new Date(`${date}T${time}:00`);
     setSunPosition(getSunPosition(dateTime, latitude, longitude));
     setSunTimes(getSunTimes(dateTime, latitude, longitude));
