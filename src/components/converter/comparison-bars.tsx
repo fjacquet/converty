@@ -1,0 +1,55 @@
+import { cn } from "@/lib/utils";
+
+interface ComparisonBarsProps {
+  items: { label: string; value: number; highlight?: boolean }[];
+  format: (n: number) => string;
+  unitLabel?: string;
+  /** Text marker for the highlighted item (colour is never the only cue). */
+  highlightLabel?: string;
+}
+
+export function ComparisonBars({ items, format, unitLabel, highlightLabel }: ComparisonBarsProps) {
+  const max = Math.max(0, ...items.map((i) => (Number.isFinite(i.value) ? i.value : 0)));
+  const width = (v: number) => (max > 0 && v > 0 ? (v / max) * 100 : 0);
+  return (
+    <div>
+      <ul aria-hidden="true" className="space-y-2">
+        {items.map((it) => (
+          <li key={it.label} className="text-sm">
+            <div className={cn(it.highlight && "font-semibold")}>
+              {it.label}
+              {it.highlight && highlightLabel ? ` · ${highlightLabel}` : ""}
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="h-3 flex-1">
+                <div
+                  data-testid="comparison-bar"
+                  className="h-full rounded-r-sm"
+                  style={{
+                    width: `${width(it.value)}%`,
+                    background: it.highlight ? "var(--color-series-2)" : "var(--color-series-1)",
+                  }}
+                />
+              </div>
+              <span className="tabular-nums">{format(it.value)}</span>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <table className="sr-only">
+        {unitLabel && <caption>{unitLabel}</caption>}
+        <tbody>
+          {items.map((it) => (
+            <tr key={it.label}>
+              <th scope="row">
+                {it.label}
+                {it.highlight && highlightLabel ? ` (${highlightLabel})` : ""}
+              </th>
+              <td>{format(it.value)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
