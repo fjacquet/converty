@@ -124,11 +124,14 @@ describe("compound-interest money fields", () => {
     expect(screen.queryByText(invalid)).toBeNull();
   });
 
-  it.each(["", "abc", "1,2,3"])("rejects %j with a message and keeps the last result", async (typed) => {
-    const field = await mount();
-    fireEvent.change(field, { target: { value: "20000" } });
-    fireEvent.change(field, { target: { value: typed } });
-    expect(screen.getByText(invalid)).toBeTruthy();
-    expect(document.body.textContent).not.toContain("NaN");
-  });
+  it.each(["", "abc", "1,2,3"])(
+    "rejects %j with a message and keeps the last result",
+    async (typed) => {
+      const field = await mount();
+      fireEvent.change(field, { target: { value: "20000" } });
+      fireEvent.change(field, { target: { value: typed } });
+      expect(screen.getByText(invalid)).toBeTruthy();
+      expect(document.body.textContent).not.toContain("NaN");
+    }
+  );
 });
