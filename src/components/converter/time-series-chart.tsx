@@ -42,6 +42,7 @@ type Props<Row extends Record<string, number>> = {
   xKey: keyof Row & string;
   series: Series<Row>[];
   formatValue: (n: number) => string;
+  formatTick?: (n: number) => string;
   formatX: (x: number) => string;
   stacked?: boolean;
 };
@@ -52,6 +53,7 @@ export function TimeSeriesChart<Row extends Record<string, number>>({
   xKey,
   series,
   formatValue,
+  formatTick,
   formatX,
   stacked,
 }: Props<Row>) {
@@ -79,7 +81,7 @@ export function TimeSeriesChart<Row extends Record<string, number>>({
             <AreaChart data={data}>
               <CartesianGrid vertical={false} strokeDasharray="3 3" />
               <XAxis dataKey={xKey as string} tickFormatter={formatX} />
-              <YAxis tickFormatter={formatValue} width={72} />
+              <YAxis tickFormatter={formatTick ?? formatValue} width={formatTick ? 48 : 72} />
               <Tooltip
                 content={({ active, payload, label: x }) =>
                   active && payload?.length ? (

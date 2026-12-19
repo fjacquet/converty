@@ -74,9 +74,21 @@ export function CompoundInterestCalculator() {
   const fmt = useFormatNumber();
   const locale = useLocale() as Locale;
   const { currency } = localeFormats[locale];
-  const { values: raw, setValue, result, errors, calculationError } = useCompoundInterestStore();
+  const {
+    values: raw,
+    setValue,
+    result: stored,
+    errors,
+    calculationError,
+  } = useCompoundInterestStore();
 
   const values = normalise(raw);
+  // The store only computes after a write; derive the first-render result from the same values.
+  const fresh =
+    stored || calculationError || !CompoundInterestFormSchema.safeParse(values).success
+      ? null
+      : calculateCompoundInterest(values);
+  const result = stored ?? (fresh?.ok ? fresh.value : null);
   const fixed = (n: number) => fmt.value(n);
   const money = (n: number) => fmt.money(n);
 
@@ -183,6 +195,7 @@ export function CompoundInterestCalculator() {
               { key: "interest", label: t("interest"), color: "series-2" },
             ]}
             formatValue={money}
+            formatTick={fmt.compact}
             formatX={(y) => t("yearLabel", { n: y })}
           />
         )}
