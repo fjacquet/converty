@@ -69,7 +69,7 @@ export function BMICalculator() {
           ? t("rangeFrom", { from: n(z.from) })
           : t("rangeBetween", { from: n(z.from), to: n(Math.round((z.to - 0.1) * 10) / 10) }),
   }));
-  // Same unrounded number as the hero and the gauge, so label and display cannot disagree.
+  // Same 2-decimal number as the hero and the gauge, so label and display cannot disagree.
   const zone = activeZone(bmi, zones);
   const shown = n(bmi);
   const toUser = (kg: number) => (system === "metric" ? kg : math.unit(kg, "kg").toNumber("lb"));
