@@ -51,16 +51,62 @@ function variants(word: string): string[] {
   return out.slice(1);
 }
 
+// Strict de: ae/oe/ue stand-ins whose umlaut form the dictionary knows (Groesse → Grösse).
+const UMLAUT: [string, string][] = [
+  ["ae", "ä"],
+  ["oe", "ö"],
+  ["ue", "ü"],
+];
+function umlautVariants(word: string): string[] {
+  const spots = UMLAUT.flatMap(([a, u]) =>
+    [...word.matchAll(new RegExp(a, "gi"))].map((m) => ({ i: m.index as number, u }))
+  );
+  if (spots.length === 0 || spots.length > 3) return [];
+  let out = [word];
+  for (const { i, u } of spots)
+    out = out.flatMap((w) => [
+      w,
+      w.slice(0, i) + (w[i] === w[i].toUpperCase() ? u.toUpperCase() : u) + w.slice(i + 2),
+    ]);
+  return out.slice(1);
+}
+
 export type Issue = { key: string; word: string; suggestion: string };
 
-export async function findIssues(messages: unknown, locale: Locale): Promise<Issue[]> {
+export async function findIssues(
+  messages: unknown,
+  locale: Locale,
+  strict = false
+): Promise<Issue[]> {
   const spell = await loadSpell(locale);
   const issues: Issue[] = [];
   const walk = (node: unknown, path: string) => {
     if (typeof node === "string") {
       // Strip ICU placeholders / tags before tokenising.
+      // Swiss spelling: ß is never used in de (always gated, not only strict).
+      if (locale === "de" && node.includes("ß"))
+        issues.push({
+          key: path,
+          word: node.match(/[\p{L}]*ß[\p{L}]*/u)?.[0] ?? "ß",
+          suggestion: "ss",
+        });
       const text = node.replace(/\{[^}]*\}|<[^>]*>/g, " ");
       for (const word of new Set(text.match(/[\p{L}]{3,}/gu) ?? [])) {
+        if (strict && !/\P{ASCII}/u.test(word)) {
+          const alt =
+            locale === "de"
+              ? umlautVariants(word)
+              : locale === "it" && /ta$/i.test(word)
+                ? [word.slice(0, -1) + "à"]
+                : [];
+          // dictionary-de is de-DE: it only knows ß, so also try Swiss ss → ß.
+          const ok = (v: string) => spell.correct(v) || spell.correct(v.toLowerCase());
+          const known = alt.filter((v) => ok(v) || (locale === "de" && ok(v.replace(/ss/g, "ß"))));
+          if (known.length) {
+            issues.push({ key: path, word, suggestion: known.join(" / ") });
+            continue;
+          }
+        }
         if (
           /\P{ASCII}/u.test(word) ||
           IGNORE[locale].has(word.toLowerCase()) ||
@@ -83,15 +129,23 @@ export async function findIssues(messages: unknown, locale: Locale): Promise<Iss
 
 if (require.main === module) {
   const locale = process.argv[2] as Locale;
+  const strict = process.argv[3] === "--strict";
   if (!(locale in DICT_DIR)) {
-    console.error("usage: check-diacritics.ts <fr|de|it>");
+    console.error("usage: check-diacritics.ts <fr|de|it> [--strict]");
     process.exit(2);
   }
   const messages = JSON.parse(
     readFileSync(join(process.cwd(), `src/messages/${locale}.json`), "utf8")
   );
-  findIssues(messages, locale).then((issues) => {
+  findIssues(messages, locale, strict).then((issues) => {
     for (const i of issues) console.log(`${i.key} : ${i.word} → ${i.suggestion}`);
+    if (strict) {
+      const by: Record<string, number> = {};
+      for (const i of issues) by[i.key.split(".")[0]] = (by[i.key.split(".")[0]] ?? 0) + 1;
+      console.log(
+        `${locale} strict findings per subtree: ${JSON.stringify(by)} total ${issues.length}`
+      );
+    }
     process.exit(issues.length ? 1 : 0);
   });
 }

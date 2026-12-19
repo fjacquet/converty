@@ -11,4 +11,17 @@ describe("check-diacritics", () => {
   it("accepts correct French", async () => {
     expect(await findIssues({ a: "Résultat" }, "fr")).toEqual([]);
   });
+  it("flags ß in de, even non-strict", async () => {
+    expect(await findIssues({ a: "Straße" }, "de")).toHaveLength(1);
+  });
+  it("strict de flags ae/oe/ue stand-ins", async () => {
+    const r = await findIssues({ a: "Groesse" }, "de", true);
+    expect(r[0]?.suggestion).toContain("Grösse");
+    expect(await findIssues({ a: "Groesse" }, "de")).toEqual([]);
+  });
+  it("strict it flags Unita", async () => {
+    const r = await findIssues({ a: "Unita" }, "it", true);
+    expect(r[0]?.suggestion).toContain("Unità");
+    expect(await findIssues({ a: "Unità" }, "it", true)).toEqual([]);
+  });
 });
