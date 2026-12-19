@@ -17,7 +17,7 @@ export interface DayCounterResult {
 }
 
 function isWeekend(date: Date): boolean {
-  const day = date.getDay();
+  const day = date.getUTCDay();
   return day === 0 || day === 6;
 }
 
@@ -29,7 +29,7 @@ function countBusinessDays(start: Date, end: Date): number {
     if (!isWeekend(current)) {
       count++;
     }
-    current.setDate(current.getDate() + 1);
+    current.setUTCDate(current.getUTCDate() + 1);
   }
 
   return count;
@@ -64,7 +64,7 @@ export function calculateDayCounter(input: DayCounterInput): CalculationResult<D
   // Calculate business days and weekend days
   const countEnd = new Date(endDate);
   if (!input.includeEndDate) {
-    countEnd.setDate(countEnd.getDate() - 1);
+    countEnd.setUTCDate(countEnd.getUTCDate() - 1);
   }
 
   const businessDays = countBusinessDays(startDate, countEnd);

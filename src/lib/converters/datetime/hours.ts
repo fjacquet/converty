@@ -30,6 +30,14 @@ function parseTime(timeStr: string): { hours: number; minutes: number; seconds: 
   return { hours, minutes, seconds };
 }
 
+function parseLocalDate(
+  dateStr: string,
+  t: { hours: number; minutes: number; seconds: number }
+): Date {
+  const [y, m, d] = dateStr.split("-").map(Number);
+  return new Date(y, m - 1, d, t.hours, t.minutes, t.seconds);
+}
+
 export function calculateHours(input: HoursInput): CalculationResult<HoursResult> {
   if (!input.startTime || !input.endTime) {
     return { ok: false, error: "Start time and end time are required", code: "INVALID_INPUT" };
@@ -47,15 +55,14 @@ export function calculateHours(input: HoursInput): CalculationResult<HoursResult
 
   if (input.startDate && input.endDate) {
     // If dates are provided, use full datetime calculation
-    startDate = new Date(input.startDate);
-    endDate = new Date(input.endDate);
+    // Wall-clock times in the visitor's zone (DST-aware): build local dates from the
+    // "YYYY-MM-DD" parts, not from new Date(str) which is UTC midnight.
+    startDate = parseLocalDate(input.startDate, startTime);
+    endDate = parseLocalDate(input.endDate, endTime);
 
     if (Number.isNaN(startDate.getTime()) || Number.isNaN(endDate.getTime())) {
       return { ok: false, error: "Invalid date format", code: "INVALID_INPUT" };
     }
-
-    startDate.setHours(startTime.hours, startTime.minutes, startTime.seconds);
-    endDate.setHours(endTime.hours, endTime.minutes, endTime.seconds);
   } else {
     // Time only - assume same day, end time is always after start
     const today = new Date();

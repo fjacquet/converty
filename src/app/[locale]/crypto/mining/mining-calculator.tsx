@@ -11,7 +11,8 @@ import {
   TrendingUp,
   Zap,
 } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -56,9 +57,13 @@ export function MiningCalculator() {
     reset,
   } = useMiningCalculatorStore();
 
+  const format = useFormatter();
+  // Age, staleness and the break-even date depend on "now": show them only after mount so the static HTML and the first client render match
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
   const dataAge = getMiningDataAge();
   const lastUpdated = getMiningLastUpdated();
-  const isStale = dataAge > 24;
+  const isStale = mounted && dataAge > 24;
 
   return (
     <div className="space-y-6">
@@ -404,7 +409,12 @@ export function MiningCalculator() {
                   <div className="flex justify-between items-center">
                     <span className="text-sm text-muted-foreground">{t("breakEvenDate")}</span>
                     <span className="font-medium">
-                      {new Date(result.breakEvenDate!).toLocaleDateString()}
+                      {mounted
+                        ? format.dateTime(new Date(result.breakEvenDate!), {
+                            dateStyle: "medium",
+                            timeZone: "UTC",
+                          })
+                        : "—"}
                     </span>
                   </div>
                 </div>
@@ -436,8 +446,13 @@ export function MiningCalculator() {
                 <span>{t("dataFrom")}: Blockchain.info + CoinGecko</span>
               </div>
               <div className="text-sm text-muted-foreground">
-                {t("lastUpdated")}: {new Date(lastUpdated).toLocaleString()} (
-                {t("hoursAgo", { hours: dataAge })})
+                {t("lastUpdated")}:{" "}
+                {format.dateTime(new Date(lastUpdated), {
+                  dateStyle: "medium",
+                  timeStyle: "short",
+                  timeZone: "Europe/Zurich",
+                })}
+                {mounted && <> ({t("hoursAgo", { hours: dataAge })})</>}
               </div>
             </div>
           </CardContent>

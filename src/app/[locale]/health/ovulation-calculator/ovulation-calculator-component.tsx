@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { useEffect } from "react";
 import { InputField, ResultGrid } from "@/components/converter";
 import { Label } from "@/components/ui/label";
 import {
@@ -9,6 +10,7 @@ import {
   type OvulationResult,
 } from "@/lib/converters/health/ovulation-calculator";
 import { OvulationFormSchema } from "@/lib/schemas/health";
+import { todayLocalISO } from "@/lib/utils/format";
 import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 interface FormValues {
@@ -16,12 +18,10 @@ interface FormValues {
   cycleLength: string;
 }
 
-const today = new Date().toISOString().split("T")[0];
-
 const useStore = createCalculatorStore<FormValues, OvulationResult | null>({
   name: "ovulation-calculator",
   initialValues: {
-    lastPeriodDate: today,
+    lastPeriodDate: "", // set to the visitor's today after mount (build-time date would be frozen)
     cycleLength: "28",
   },
   schema: OvulationFormSchema,
@@ -40,6 +40,9 @@ export function OvulationCalculatorComponent() {
 
   const { values, setValue, result, errors, calculationError } = useStore();
   useUrlHydration(useStore);
+  useEffect(() => {
+    if (!useStore.getState().values.lastPeriodDate) setValue("lastPeriodDate", todayLocalISO());
+  }, [setValue]);
 
   const getFertilityColor = (fertility: string) => {
     switch (fertility) {

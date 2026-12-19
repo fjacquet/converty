@@ -28,13 +28,13 @@ const DAY_OF_WEEK_KEYS: DayOfWeekKey[] = [
 ];
 
 function getWeekNumber(date: Date): number {
-  const firstDayOfYear = new Date(date.getFullYear(), 0, 1);
+  const firstDayOfYear = new Date(Date.UTC(date.getUTCFullYear(), 0, 1));
   const pastDaysOfYear = (date.getTime() - firstDayOfYear.getTime()) / 86400000;
-  return Math.ceil((pastDaysOfYear + firstDayOfYear.getDay() + 1) / 7);
+  return Math.ceil((pastDaysOfYear + firstDayOfYear.getUTCDay() + 1) / 7);
 }
 
 function getDayOfYear(date: Date): number {
-  const start = new Date(date.getFullYear(), 0, 0);
+  const start = new Date(Date.UTC(date.getUTCFullYear(), 0, 0));
   const diff = date.getTime() - start.getTime();
   const oneDay = 1000 * 60 * 60 * 24;
   return Math.floor(diff / oneDay);
@@ -54,9 +54,9 @@ export function calculateDayOfWeek(input: DayOfWeekInput): CalculationResult<Day
     return { ok: false, error: "Invalid date format", code: "INVALID_INPUT" };
   }
 
-  const dayNumber = date.getDay();
+  const dayNumber = date.getUTCDay();
   const dayOfYear = getDayOfYear(date);
-  const daysInYear = getDaysInYear(date.getFullYear());
+  const daysInYear = getDaysInYear(date.getUTCFullYear());
 
   return {
     ok: true,
@@ -67,7 +67,7 @@ export function calculateDayOfWeek(input: DayOfWeekInput): CalculationResult<Day
       weekNumber: getWeekNumber(date),
       dayOfYear,
       daysLeftInYear: daysInYear - dayOfYear,
-      quarter: Math.ceil((date.getMonth() + 1) / 3),
+      quarter: Math.ceil((date.getUTCMonth() + 1) / 3),
     },
   };
 }
