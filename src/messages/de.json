@@ -408,7 +408,7 @@
     "throughput-calculator": {
       "name": "Durchsatz",
       "description": "Netzwerkdurchsatz aus übertragenen Daten und Zeit berechnen",
-      "metaDescription": "Kostenloser Netzwerk-Durchsatz-Rechner. Berechnen Sie die tatsächliche Übertragungsgeschwindigkeit aus Dateigröße und Übertragungszeit."
+      "metaDescription": "Kostenloser Netzwerk-Durchsatz-Rechner. Berechnen Sie die tatsächliche Übertragungsgeschwindigkeit aus Dateigrösse und Übertragungszeit."
     },
     "speed": {
       "name": "Geschwindigkeits-Konverter",
@@ -1060,7 +1060,7 @@
     "vm-storage-calculator": {
       "name": "VM-Speicherrechner",
       "description": "Berechnen Sie den Speicherbedarf für vSphere ESX-Cluster",
-      "metaDescription": "Kostenloser VMware vSphere Speicherrechner. Berechnen Sie VM-Speicherkapazität einschließlich bereitgestellter Festplatten, Swap-Dateien, Snapshots und Wachstumszuweisung."
+      "metaDescription": "Kostenloser VMware vSphere Speicherrechner. Berechnen Sie VM-Speicherkapazität einschliesslich bereitgestellter Festplatten, Swap-Dateien, Snapshots und Wachstumszuweisung."
     },
     "k8s-capacity-calculator": {
       "name": "Kubernetes-Kapazitätsrechner",
@@ -1080,7 +1080,7 @@
     "virtualization-cost": {
       "name": "Virtualisierungskostenrechner",
       "description": "Berechnen Sie die Gesamtbetriebskosten für Virtualisierungsinfrastruktur",
-      "metaDescription": "Kostenloser Virtualisierungs-TCO-Rechner. Berechnen Sie die Gesamtbetriebskosten einschließlich CAPEX und OPEX für Virtualisierungsinfrastruktur."
+      "metaDescription": "Kostenloser Virtualisierungs-TCO-Rechner. Berechnen Sie die Gesamtbetriebskosten einschliesslich CAPEX und OPEX für Virtualisierungsinfrastruktur."
     },
     "hyperv-consolidation": {
       "name": "Hyper-V Konsolidierungsrechner",
@@ -1292,9 +1292,9 @@
       "metaDescription": "Kostenloser Fahrzeugfinanzierungsrechner - Autokredite, Leasing und Kauf- vs. Leasingvergleich. CHF und EUR mit Schweizer MwSt."
     },
     "tire-sizing": {
-      "name": "Reifengroßenrechner",
-      "description": "Berechnen Sie Reifenabmessungen, vergleichen Sie Großen und überprüfen Sie Tacho-Fehler",
-      "metaDescription": "Kostenloser Reifengroßenrechner - Abmessungen, Vergleich, Tacho-Fehler. Unterstützt europaische metrische Notation (205/55R16)."
+      "name": "Reifengrossenrechner",
+      "description": "Berechnen Sie Reifenabmessungen, vergleichen Sie Grossen und überprüfen Sie Tacho-Fehler",
+      "metaDescription": "Kostenloser Reifengrossenrechner - Abmessungen, Vergleich, Tacho-Fehler. Unterstützt europaische metrische Notation (205/55R16)."
     },
     "maintenance-intervals": {
       "name": "Wartungsintervall-Rechner",
@@ -1319,7 +1319,7 @@
     "molecular-weight": {
       "name": "Molmassenrechner",
       "description": "Berechnen Sie Molmasse und Zusammensetzung aus der chemischen Formel",
-      "metaDescription": "Kostenloser Molmassenrechner. Berechnen Sie Molmasse, Elementzusammensetzung und Massenanteil aus chemischen Formeln (H2O, Ca(OH)2, CuSO4·5H2O). Enthält 118 Elemente gemäß IUPAC 2024."
+      "metaDescription": "Kostenloser Molmassenrechner. Berechnen Sie Molmasse, Elementzusammensetzung und Massenanteil aus chemischen Formeln (H2O, Ca(OH)2, CuSO4·5H2O). Enthält 118 Elemente gemäss IUPAC 2024."
     },
     "molarity": {
       "name": "Molaritätsrechner",
@@ -1639,7 +1639,7 @@
       "diameter": "Durchmesser",
       "thickness": "Dicke",
       "base": "Basis",
-      "outer": "Äußere",
+      "outer": "Äussere",
       "inner": "Innere",
       "width": "Breite",
       "height": "Höhe",
@@ -1719,7 +1719,7 @@
       "hiking": "Wandern",
       "tennis": "Tennis",
       "basketball": "Basketball",
-      "soccer": "Fußball",
+      "soccer": "Fussball",
       "rowing": "Rudergerät",
       "elliptical": "Crosstrainer",
       "stair_climbing": "Treppensteigen",
@@ -1769,7 +1769,7 @@
       "addProfile": "VM-Profil Hinzufügen",
       "removeProfile": "Entfernen",
       "profile": "Profil",
-      "diskSize": "Festplattengröße (GB)",
+      "diskSize": "Festplattengrösse (GB)",
       "ramSize": "RAM (GB)",
       "vmCount": "Anzahl VMs",
       "includeSwapFiles": "Swap-Dateien Einbeziehen",
@@ -2073,13 +2073,13 @@
       "sleep_stage_rem_name": "REM-Schlaf",
       "sleep_stage_rem_duration": "10-60 Min",
       "sleep_stage_rem_desc": "Träume treten auf, Augen bewegen sich schnell, Gehirn ist aktiv",
-      "sleep_tip_schedule": "Halten Sie einen regelmäßigen Schlafrhythmus ein, auch am Wochenende",
+      "sleep_tip_schedule": "Halten Sie einen regelmässigen Schlafrhythmus ein, auch am Wochenende",
       "sleep_tip_routine": "Schaffen Sie eine entspannende Schlafenszeit-Routine",
       "sleep_tip_environment": "Halten Sie Ihr Schlafzimmer kühl, dunkel und ruhig",
       "sleep_tip_screens": "Vermeiden Sie Bildschirme 1-2 Stunden vor dem Schlafengehen",
       "sleep_tip_caffeine": "Begrenzen Sie Koffein nach 14 Uhr",
-      "sleep_tip_exercise": "Trainieren Sie regelmäßig, aber nicht kurz vor dem Schlafengehen",
-      "sleep_tip_meals": "Vermeiden Sie große Mahlzeiten vor dem Schlafen",
+      "sleep_tip_exercise": "Trainieren Sie regelmässig, aber nicht kurz vor dem Schlafengehen",
+      "sleep_tip_meals": "Vermeiden Sie grosse Mahlzeiten vor dem Schlafen",
       "sleep_tip_cycles": "Wachen Sie am Ende eines Schlafzyklus auf für bessere Wachsamkeit",
       "optimal": "Optimal",
       "good": "Gut",
@@ -2102,7 +2102,7 @@
       "underTarget": "Unter dem Ziel",
       "overTarget": "Über dem Ziel",
       "period_phase_menstrual_name": "Menstruationsphase",
-      "period_phase_menstrual_desc": "Gebärmutterschleimhaut wird abgestoßen, Blutung tritt auf",
+      "period_phase_menstrual_desc": "Gebärmutterschleimhaut wird abgestossen, Blutung tritt auf",
       "period_phase_follicular_name": "Follikelphase",
       "period_phase_follicular_desc": "Östrogen steigt, Follikel entwickeln sich",
       "period_phase_ovulation_name": "Eisprung",
@@ -2283,13 +2283,13 @@
       "maximumDescription": "Maximale Anstrengung, nur kurze Intervalle",
       "small": "Klein",
       "medium": "Mittel",
-      "large": "Groß",
+      "large": "Gross",
       "ectomorph": "Ektomorph",
       "mesomorph": "Mesomorph",
       "endomorph": "Endomorph",
       "combination": "Kombination",
       "ecto_narrow_frame": "Schmale Schultern und Hüften",
-      "ecto_long_limbs": "Lange Gliedmaßen",
+      "ecto_long_limbs": "Lange Gliedmassen",
       "ecto_fast_metabolism": "Schneller Stoffwechsel",
       "ecto_difficulty_gaining": "Schwierigkeiten beim Zunehmen",
       "ecto_low_body_fat": "Niedriger Körperfettanteil",
@@ -2305,12 +2305,12 @@
       "ecto_nutr_healthy_fats": "Gesunde Fette einbeziehen",
       "ecto_nutr_post_workout": "Kohlenhydrate nach dem Training sind wichtig",
       "endo_wide_frame": "Breite Hüften und Taille",
-      "endo_large_bones": "Größere Knochenstruktur",
+      "endo_large_bones": "Grössere Knochenstruktur",
       "endo_slow_metabolism": "Langsamerer Stoffwechsel",
       "endo_gains_easily": "Nimmt leicht zu",
       "endo_stores_fat": "Speichert Fett leicht",
       "endo_strong_lower": "Starker Unterkörper",
-      "endo_train_cardio": "Regelmäßige Cardio-Einheiten einbeziehen",
+      "endo_train_cardio": "Regelmässige Cardio-Einheiten einbeziehen",
       "endo_train_circuit": "Zirkeltraining für Fettabbau",
       "endo_train_hiit": "Hochintensives Intervalltraining (HIIT)",
       "endo_train_full_body": "Ganzkörper-Workouts",
@@ -2513,7 +2513,7 @@
       "annually": "Jaehrlich",
       "semi-annually": "Halbjaehrlich",
       "quarterly": "Vierteljährlich",
-      "regularContributions": "Regelmäßige Einzahlungen",
+      "regularContributions": "Regelmässige Einzahlungen",
       "contributionTiming": "Einzahlungszeitpunkt",
       "beginningOfMonth": "Monatsanfang",
       "endOfMonth": "Monatsende",
@@ -2908,7 +2908,7 @@
       "height": "Höhe",
       "base1": "Basis 1",
       "base2": "Basis 2",
-      "semiMajorAxis": "Große Halbachse",
+      "semiMajorAxis": "Grosse Halbachse",
       "semiMinorAxis": "Kleine Halbachse",
       "cube": "Würfel",
       "sphere": "Kugel",
@@ -2959,7 +2959,7 @@
       "primeFactors": "Primfaktoren",
       "factorTree": "Faktorbaum",
       "isPrime": "Ist Primzahl",
-      "gcd": "Größter gemeinsamer Teiler (ggT)",
+      "gcd": "Grösster gemeinsamer Teiler (ggT)",
       "lcm": "Kleinstes gemeinsames Vielfaches (kgV)",
       "number1": "Zahl 1",
       "number2": "Zahl 2",
@@ -2969,7 +2969,7 @@
       "remainder": "Rest",
       "divisionSteps": "Divisionsschritte",
       "confidenceLevel": "Konfidenzniveau",
-      "sampleSize": "Stichprobengröße",
+      "sampleSize": "Stichprobengrösse",
       "marginOfError": "Fehlerspanne",
       "confidenceInterval": "Konfidenzintervall",
       "lowerBound": "Untere Grenze",
@@ -3114,7 +3114,7 @@
       "numberToFactor": "Zu faktorisierende Zahl",
       "longDivision": "Schriftliche Division",
       "marginOfErrorPercent": "Fehlermarge (%)",
-      "populationSizeOptional": "Populationsgröße (optional)",
+      "populationSizeOptional": "Populationsgrösse (optional)",
       "expectedProportionPercent": "Erwarteter Anteil (%)",
       "intervalType": "Intervalltyp",
       "forMean": "Für Mittelwert",
@@ -3203,7 +3203,7 @@
         "difference-from-standard": "Unterschied zur Norm",
         "more-demanding": "Ihre Betrachtungsbedingungen sind <strong>anspruchsvoller</strong> als die Norm. Die angepasste Schärfentiefe ist <strong>enger</strong> - Sie müssen präziser fokussieren.",
         "more-relaxed": "Ihre Betrachtungsbedingungen sind <strong>entspannter</strong> als die Norm. Die angepasste Schärfentiefe ist <strong>breiter</strong> - Sie haben mehr Spielraum für Fehler.",
-        "sensor-size": "Sensorgröße",
+        "sensor-size": "Sensorgrösse",
         "display": "Anzeige",
         "settings": "Einstellungen",
         "aperture-header": "f/",
@@ -3220,7 +3220,7 @@
         "common-mistakes": "Häufige Fehler"
       },
       "optics": {
-        "sensor-size": "Sensorgröße",
+        "sensor-size": "Sensorgrösse",
         "print-width": "Druckbreite",
         "viewing-distance": "Betrachtungsabstand",
         "visual-acuity": "Sehschärfe",
@@ -3228,19 +3228,19 @@
         "standard-coc": "Standard CoC",
         "more-relaxed-label": "Entspannter",
         "more-demanding-label": "Anspruchsvoller",
-        "enlargement": "Vergrößerung",
+        "enlargement": "Vergrösserung",
         "sensor-to-print": "Sensor zu Druck",
         "resolution-needed": "Erforderliche Auflösung",
         "for-this-coc": "für diesen CoC",
         "analysis": "Analyse",
         "standard-coc-values": "Standard CoC-Werte nach Sensor",
         "sensor": "Sensor",
-        "size-mm": "Größe (mm)",
+        "size-mm": "Grösse (mm)",
         "how-coc-calculated": "Wie CoC berechnet wird",
         "traditional-formula": "Traditionelle Formel",
         "traditional-formula-note": "Dies setzt einen 8×10-Zoll-Druck voraus, der aus 25 cm Entfernung von einer Person mit durchschnittlicher Sehschärfe betrachtet wird.",
         "adjusted-formula": "Angepasste Formel (hier verwendet)",
-        "adjusted-formula-note": "Diese Berechnung berücksichtigt Ihre spezifischen Betrachtungsbedingungen und Ausgabegröße.",
+        "adjusted-formula-note": "Diese Berechnung berücksichtigt Ihre spezifischen Betrachtungsbedingungen und Ausgabegrösse.",
         "camera-sensor": "Kamera/Sensor",
         "light-wavelength": "Lichtwellenlänge",
         "status": "Status",
@@ -3279,8 +3279,8 @@
       },
       "macro": {
         "aperture": "Blende (f/)",
-        "magnification": "Vergrößerung",
-        "sensor-size": "Sensorgröße",
+        "magnification": "Vergrösserung",
+        "sensor-size": "Sensorgrösse",
         "focal-length": "Brennweite",
         "pupil-ratio": "Pupillenverhältnis (Erweitert)",
         "pupil-ratio-note": "1.0 für symmetrische Objektive. Unterschiedlich bei Rückfokus-/Teleobjektiv-Designs.",
@@ -3289,7 +3289,7 @@
         "behind-focus": "Hinter dem Fokuspunkt",
         "effective-aperture": "Effektive Blende",
         "significant-light-loss": "Erheblicher Lichtverlust",
-        "moderate-light-loss": "Mäßiger Lichtverlust",
+        "moderate-light-loss": "Mässiger Lichtverlust",
         "working-distance": "Ungefähre Arbeitsweite",
         "working-distance-note": "Abstand von der Objektivvorderseite zum Motiv (ungefähr)",
         "notes": "Notizen",
@@ -3301,7 +3301,7 @@
         "formula-where": "Wobei:",
         "formula-n": "N = Blendenzahl",
         "formula-c": "c = Zerstreuungskreis",
-        "formula-m": "m = Vergrößerungsverhältnis",
+        "formula-m": "m = Vergrösserungsverhältnis",
         "marked-aperture": "Markierte Blende",
         "camera-sensor": "Kamera/Sensor",
         "status": "Status",
@@ -3311,21 +3311,21 @@
         "stops": "Blendenstufen",
         "max-aperture-for-sharpness": "Maximale Blende für Schärfe",
         "optimal-aperture-range-section": "Optimaler Blendenbereich",
-        "optimal-aperture-description": "Für beste Ergebnisse bei {magnification}:1 Vergrößerung verwenden Sie markierte Blenden zwischen f/{min} und f/{max}.",
+        "optimal-aperture-description": "Für beste Ergebnisse bei {magnification}:1 Vergrösserung verwenden Sie markierte Blenden zwischen f/{min} und f/{max}.",
         "analysis": "Analyse",
         "effective-aperture-reference-table": "Tabelle effektiver Blenden",
         "marked": "Markiert",
         "red-values-note": "Rote Werte weisen auf starke Beugungsunschärfe hin (effektive Blende > f/22).",
-        "effective-aperture-at-magnifications": "Effektive Blende bei verschiedenen Vergrößerungen",
+        "effective-aperture-at-magnifications": "Effektive Blende bei verschiedenen Vergrösserungen",
         "vertical-line-and-bars-note": "Vertikale Linie = f/22. Balken, die diese überschreiten, zeigen starke Beugung an.",
-        "light-loss-by-magnification": "Lichtverlust nach Vergrößerung",
+        "light-loss-by-magnification": "Lichtverlust nach Vergrösserung",
         "increase-iso-note": "Erhöhen Sie die ISO oder die Belichtungszeit, um den Lichtverlust auszugleichen.",
         "macro-diffraction-formulas": "Makro-Beugungsformeln",
         "formula-effective-aperture": "Effektive Blende: N_eff = N × (1 + m)",
         "formula-airy-disk": "Airy-Scheibe: d = 2,44 × λ × N_eff",
         "formula-light-loss": "Lichtverlust: Blendenstufen = 2 × log₂(1 + m)",
         "formula-macro-n": "N = markierte Blendenzahl",
-        "formula-macro-m": "m = Vergrößerungsverhältnis (z. B. 1 für 1:1)",
+        "formula-macro-m": "m = Vergrösserungsverhältnis (z. B. 1 für 1:1)",
         "formula-macro-wavelength": "λ = Lichtwellenlänge (550 nm für Grün)",
         "airy-disk": "Airy-Scheibe",
         "pixel-pitch": "Pixelabstand"
@@ -3354,7 +3354,7 @@
       "astro": {
         "camera-preset": "Kameraeinstellung",
         "select-camera": "Kamera wählen...",
-        "sensor-size": "Sensorgröße",
+        "sensor-size": "Sensorgrösse",
         "megapixels": "Megapixel",
         "focal-length": "Brennweite (mm)",
         "aperture": "Blende (f/)",
@@ -3362,7 +3362,7 @@
         "declination-note": "0° = Himmelsäquator (verwenden Sie bei Unsicherheit)",
         "accuracy-mode": "Genauigkeitsmodus",
         "accuracy-default": "Standard (Web/Standard-Drucke)",
-        "accuracy-accurate": "Genau (großformatige Drucke)",
+        "accuracy-accurate": "Genau (grossformatige Drucke)",
         "npf-rule-recommended": "NPF-Regel (Empfohlen)",
         "rule-500": "500er-Regel",
         "rule-400": "400er-Regel",
@@ -3402,7 +3402,7 @@
         "interval": "Intervall (Sekunden)",
         "clip-length": "Clip-Länge (Sekunden)",
         "frame-rate": "Bildrate (fps)",
-        "image-file-size": "Bilddateigröße (MB)",
+        "image-file-size": "Bilddateigrösse (MB)",
         "total-images": "Gesamtzahl der Bilder",
         "storage-needed": "Erforderlicher Speicher",
         "playback-duration": "Wiedergabedauer",
@@ -3547,7 +3547,7 @@
         "propertyType": "Immobilientyp",
         "region": "Standort/Region",
         "currency": "Währung",
-        "size": "Größe",
+        "size": "Grösse",
         "rooms": "Zimmer",
         "year": "Baujahr",
         "condition": "Zustand",
@@ -3936,13 +3936,13 @@
           "recommendation": "Weiterhin Risikofaktoren überwachen und behandeln"
         },
         "stage3a": {
-          "description": "CNE Stadium 3a: Leichte bis mäßige Abnahme",
-          "kidneyFunction": "Leicht bis mäßig eingeschränkte Nierenfunktion",
-          "recommendation": "Nephrologen konsultieren, regelmäßig überwachen"
+          "description": "CNE Stadium 3a: Leichte bis mässige Abnahme",
+          "kidneyFunction": "Leicht bis mässig eingeschränkte Nierenfunktion",
+          "recommendation": "Nephrologen konsultieren, regelmässig überwachen"
         },
         "stage3b": {
-          "description": "CNE Stadium 3b: Mäßige bis schwere Abnahme",
-          "kidneyFunction": "Mäßig bis stark eingeschränkte Nierenfunktion",
+          "description": "CNE Stadium 3b: Mässige bis schwere Abnahme",
+          "kidneyFunction": "Mässig bis stark eingeschränkte Nierenfunktion",
           "recommendation": "Mit Nephrologen arbeiten, Behandlungsoptionen vorbereiten"
         },
         "stage4": {
@@ -3958,8 +3958,8 @@
         "reference": {
           "stage1": "Stadium 1: GFR ≥90 - Normal",
           "stage2": "Stadium 2: GFR 60-89 - Leichte Abnahme",
-          "stage3a": "Stadium 3a: GFR 45-59 - Leicht bis mäßig",
-          "stage3b": "Stadium 3b: GFR 30-44 - Mäßig bis schwer",
+          "stage3a": "Stadium 3a: GFR 45-59 - Leicht bis mässig",
+          "stage3b": "Stadium 3b: GFR 30-44 - Mässig bis schwer",
           "stage4": "Stadium 4: GFR 15-29 - Schwere Abnahme",
           "stage5": "Stadium 5: GFR <15 - Nierenversagen"
         }
@@ -3975,7 +3975,7 @@
         "rangeColumn": "Bereich (kg/m³)",
         "categoryColumn": "Kategorie",
         "aboutTitle": "Über den Korpulenzindex",
-        "aboutDescription": "Der Korpulenzindex (KI), auch bekannt als Ponderal-Index, wird berechnet als Gewicht geteilt durch Körpergröße hoch drei (kg/m³). Im Gegensatz zum BMI, der die Körpergröße zum Quadrat verwendet, kann der KI eine genauere Bewertung für sehr große oder kleine Personen bieten.",
+        "aboutDescription": "Der Korpulenzindex (KI), auch bekannt als Ponderal-Index, wird berechnet als Gewicht geteilt durch Körpergrösse hoch drei (kg/m³). Im Gegensatz zum BMI, der die Körpergrösse zum Quadrat verwendet, kann der KI eine genauere Bewertung für sehr grosse oder kleine Personen bieten.",
         "underweight": {
           "category": "Untergewicht",
           "description": "Unter dem normalen Korpulenzbereich",
@@ -3999,7 +3999,7 @@
         "overweight": {
           "category": "Übergewicht",
           "description": "Über dem normalen Korpulenzbereich",
-          "healthRisk": "Mäßiges Gesundheitsrisiko"
+          "healthRisk": "Mässiges Gesundheitsrisiko"
         },
         "obese": {
           "category": "Fettleibig",
@@ -4008,8 +4008,8 @@
         },
         "comparison": {
           "similar": "BMI und KI zeigen ähnliche Körperzusammensetzung",
-          "ciHigher": "KI deutet auf relativ mehr Masse für die Größe als BMI",
-          "ciLower": "KI deutet auf relativ weniger Masse für die Größe als BMI"
+          "ciHigher": "KI deutet auf relativ mehr Masse für die Grösse als BMI",
+          "ciLower": "KI deutet auf relativ weniger Masse für die Grösse als BMI"
         },
         "reference": {
           "underweight": "< 11",
@@ -4035,7 +4035,7 @@
             "oats": "Haferflocken",
             "brownRice": "Vollkornreis",
             "quinoa": "Quinoa",
-            "sweetPotatoes": "Süßkartoffeln",
+            "sweetPotatoes": "Süsskartoffeln",
             "wholeGrainBread": "Vollkornbrot",
             "beansAndLentils": "Bohnen und Linsen",
             "vegetables": "Gemüse",
@@ -4043,17 +4043,17 @@
           },
           "simple": {
             "fruits": "Früchte",
-            "honeyModeration": "Honig (in Maßen)",
+            "honeyModeration": "Honig (in Massen)",
             "milk": "Milch",
             "sportsDrinks": "Sportgetränke (um Training)"
           },
           "avoid": {
-            "whiteBread": "Weißbrot",
+            "whiteBread": "Weissbrot",
             "sugaryCereals": "Zuckerhaltige Cerealien",
-            "candyAndSweets": "Süßigkeiten",
+            "candyAndSweets": "Süssigkeiten",
             "sodaAndSugaryDrinks": "Limonade und zuckerhaltige Getränke",
             "pastriesAndBakedGoods": "Gebäck und Backwaren",
-            "whiteRiceLimit": "Weißer Reis (begrenzen)"
+            "whiteRiceLimit": "Weisser Reis (begrenzen)"
           }
         }
       },
@@ -4095,7 +4095,7 @@
           },
           "eggs": {
             "name": "Eier",
-            "serving": "1 großes"
+            "serving": "1 grosses"
           },
           "greekYogurt": {
             "name": "Griechischer Joghurt",
@@ -4145,7 +4145,7 @@
         "tips": {
           "morningGlass": "Trinken Sie morgens als Erstes ein Glas Wasser",
           "carryBottle": "Tragen Sie eine wiederverwendbare Wasserflasche bei sich",
-          "setReminders": "Stellen Sie Erinnerungen zum regelmäßigen Trinken ein",
+          "setReminders": "Stellen Sie Erinnerungen zum regelmässigen Trinken ein",
           "exerciseDrink": "Trinken Sie vor, während und nach dem Sport",
           "waterRichFoods": "Essen Sie wasserreiche Lebensmittel wie Obst und Gemüse",
           "beforeMeals": "Trinken Sie vor den Mahlzeiten ein Glas Wasser",
@@ -4315,7 +4315,7 @@
       },
       "loadTypes": {
         "pointLoad": "Einzellast (Mitte)",
-        "distributedLoad": "Gleichmäßig Verteilte Last"
+        "distributedLoad": "Gleichmässig Verteilte Last"
       },
       "shapes": {
         "rectangle": "Rechteck",
@@ -4379,7 +4379,7 @@
           "wood-southern-pine": "Südkiefer (Bauholz, ausgewählt)",
           "wood-spruce-pine-fir": "Fichte-Kiefer-Tanne (Bauholz, ausgewählt)",
           "wood-red-oak": "Roteiche (Hartholz)",
-          "wood-white-oak": "Weißeiche (Hartholz)",
+          "wood-white-oak": "Weisseiche (Hartholz)",
           "concrete-3000-psi": "Beton 3000 psi",
           "concrete-4000-psi": "Beton 4000 psi",
           "concrete-5000-psi": "Beton 5000 psi",
@@ -4592,7 +4592,7 @@
       "notInRange": "Nicht im Bereich",
       "throughputInput": "Übertragungsdetails",
       "dataSize": "Übertragene Daten",
-      "dataSizeUnit": "Größeneinheit",
+      "dataSizeUnit": "Grösseneinheit",
       "transferTime": "Übertragungszeit",
       "transferTimeUnit": "Zeiteinheit",
       "throughputResults": "Durchsatzergebnisse",
@@ -4695,7 +4695,7 @@
         "usable-hosts": "Verwendbare Hosts",
         "usable-hosts-desc": "Anzahl zuweisbarer IP-Adressen",
         "total-hosts": "Hosts Gesamt",
-        "total-hosts-desc": "Gesamtadressen einschließlich Netzwerk und Broadcast",
+        "total-hosts-desc": "Gesamtadressen einschliesslich Netzwerk und Broadcast",
         "cidr": "CIDR",
         "cidr-desc": "Classless Inter-Domain Routing Präfixlänge",
         "cidr-notation": "CIDR-Notation",
@@ -4720,7 +4720,7 @@
         "networks-label": "Netzwerke zum Aggregieren",
         "networks-placeholder": "Geben Sie ein Netzwerk pro Zeile ein:\n192.168.0.0/24\n192.168.1.0/24",
         "aggregate": "Aggregieren",
-        "aggregate-tooltip": "Netzwerke zu einem größeren CIDR-Block zusammenfassen",
+        "aggregate-tooltip": "Netzwerke zu einem grösseren CIDR-Block zusammenfassen",
         "before": "Vorher",
         "after": "Nachher",
         "original-network": "Ursprungsnetzwerk",
@@ -4800,7 +4800,7 @@
         "home_theater": "Heimkino",
         "use_home_theater": "Heimkino-Kalibrierung",
         "display": "Display",
-        "use_display": "Helles Display, Außenbetrachtung"
+        "use_display": "Helles Display, Aussenbetrachtung"
       },
       "references": {
         "dci_2d": "DCI 2D Standard",
@@ -4812,7 +4812,7 @@
         "imax": "IMAX",
         "note_imax": "IMAX-Projektionsstandard",
         "home_theater": "Heimkino",
-        "note_home_theater": "Heimkino-Referenzweißpunkt",
+        "note_home_theater": "Heimkino-Referenzweisspunkt",
         "hdr_display": "HDR-Display",
         "note_hdr_display": "High Dynamic Range Spitzenhelligkeit"
       }
@@ -4838,7 +4838,7 @@
         "quarter-note": "Viertelnote",
         "eighth-note": "Achtelnote",
         "sixteenth-note": "Sechzehntelnote",
-        "thirty-second-note": "Zweiunddreißigstel-Note",
+        "thirty-second-note": "Zweiunddreissigstel-Note",
         "dotted-half": "Gepunktete halbe Note",
         "dotted-quarter": "Gepunktete Viertelnote",
         "dotted-eighth": "Gepunktete Achtelnote",
@@ -4968,18 +4968,18 @@
           "notation": "Reifennotation",
           "manual": "Manuelle Eingabe"
         },
-        "notationDescription": "Reifengroßennotation eingeben (z.B. 205/55R16 oder 205/55R16 91V)",
+        "notationDescription": "Reifengrossennotation eingeben (z.B. 205/55R16 oder 205/55R16 91V)",
         "manualDescription": "Reifenabmessungen manuell eingeben",
-        "tireSize": "Reifengroße",
+        "tireSize": "Reifengrosse",
         "width": "Breite (mm)",
         "aspectRatio": "Seitenverhältnis (%)",
         "rimDiameter": "Felgendurchmesser (in)",
         "loadIndex": "Lastindex",
         "speedRating": "Geschwindigkeitsindex",
-        "compareMode": "Großen vergleichen",
-        "compareModeDescription": "Mit anderer Reifengroße vergleichen",
-        "compareTire": "Vergleichsreifengroße",
-        "comparisonResult": "Großenvergleich",
+        "compareMode": "Grossen vergleichen",
+        "compareModeDescription": "Mit anderer Reifengrosse vergleichen",
+        "compareTire": "Vergleichsreifengrosse",
+        "comparisonResult": "Grossenvergleich",
         "sidewallHeight": "Seitenhöhe",
         "overallDiameter": "Gesamtdurchmesser",
         "circumference": "Umfang",

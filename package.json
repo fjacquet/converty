@@ -26,7 +26,8 @@
     "test": "vitest",
     "test:run": "vitest run",
     "test:coverage": "vitest run --coverage",
-    "i18n:diacritics": "for l in fr de it; do npx tsx scripts/check-diacritics.ts $l || exit 1; done"
+    "i18n:diacritics": "for l in fr de it; do npx tsx scripts/check-diacritics.ts $l || exit 1; done",
+    "i18n:diacritics:strict": "for l in fr de it; do npx tsx scripts/check-diacritics.ts $l --strict || exit 1; done"
   },
   "keywords": [
     "calculator",
