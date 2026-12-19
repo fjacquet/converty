@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { formatMoney, formatValue } from "@/lib/format/number";
 
 // Expected strings: Intl/CLDR output (Node 26 ICU) for the Swiss locales.
@@ -29,5 +29,20 @@ describe("formatMoney", () => {
   it("money", () => {
     expect(formatMoney(1234.5, "fr-CH", "CHF")).toBe("1'234.50\u00a0CHF");
     expect(formatMoney(1234.5, "de-CH", "CHF")).toBe("CHF\u00a01'234.50");
+  });
+});
+
+describe("group separator across ICU builds", () => {
+  it("forces ASCII apostrophe when the ICU emits U+202F", () => {
+    const real = Intl.NumberFormat.prototype.formatToParts;
+    const spy = vi.spyOn(Intl.NumberFormat.prototype, "formatToParts").mockImplementation(function (
+      this: Intl.NumberFormat,
+      v: Parameters<Intl.NumberFormat["formatToParts"]>[0]
+    ) {
+      return real.call(this, v).map((p) => (p.type === "group" ? { ...p, value: "\u202f" } : p));
+    });
+    expect(formatMoney(95580.75, "fr-CH", "CHF")).toBe("95'580.75\u00a0CHF");
+    expect(formatValue(1234.5, "de-CH")).toBe("1'234.5");
+    spy.mockRestore();
   });
 });
