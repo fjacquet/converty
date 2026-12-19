@@ -214,7 +214,20 @@
     "bmi": {
       "name": "IMC",
       "description": "Calculez votre indice de masse corporelle et votre catégorie de santé",
-      "metaDescription": "Calculez votre indice de masse corporelle (IMC) et comprenez votre catégorie de santé"
+      "metaDescription": "Calculez votre indice de masse corporelle (IMC) et comprenez votre catégorie de santé",
+      "metric": "kg · cm",
+      "imperial": "lb · po",
+      "system": "Système d'unités",
+      "rangeBelow": "< {to}",
+      "rangeBetween": "{from} – {to}",
+      "rangeFrom": "≥ {from}",
+      "obese23": "Obésité classe II et III",
+      "gaugeTitle": "IMC",
+      "source": "Zones : classification de l'OMS pour les adultes.",
+      "healthyTitle": "Poids santé",
+      "healthyFormula": "18,5 × h² à 25 × h² (h en mètres)",
+      "toGain": "Prendre {value} pour atteindre 18,5",
+      "toLose": "Perdre {value} pour passer sous 25"
     },
     "corpulence": {
       "name": "Corpulence",
@@ -2217,7 +2230,7 @@
       "servingsNeeded": "Portions Nécessaires",
       "yourBmi": "Votre IMC",
       "healthyWeightRange": "Poids santé",
-      "weightToGain": "Poids a prendre",
+      "weightToGain": "Poids à prendre",
       "weightToLose": "Poids à perdre",
       "bmiScale": "Échelle d'IMC",
       "underweight": "Insuffisance pondérale",

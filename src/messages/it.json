@@ -214,7 +214,20 @@
     "bmi": {
       "name": "BMI",
       "description": "Calcola il tuo Indice di Massa Corporea e la categoria di salute",
-      "metaDescription": "Calcola il tuo Indice di Massa Corporea (BMI) e comprendi la tua categoria di salute"
+      "metaDescription": "Calcola il tuo Indice di Massa Corporea (BMI) e comprendi la tua categoria di salute",
+      "metric": "kg · cm",
+      "imperial": "lb · in",
+      "system": "Sistema di unità",
+      "rangeBelow": "< {to}",
+      "rangeBetween": "{from} – {to}",
+      "rangeFrom": "≥ {from}",
+      "obese23": "Obesità classe II e III",
+      "gaugeTitle": "IMC",
+      "source": "Zone: classificazione OMS per gli adulti.",
+      "healthyTitle": "Peso sano",
+      "healthyFormula": "18,5 × h² a 25 × h² (h in metri)",
+      "toGain": "Aumentare {value} per raggiungere 18,5",
+      "toLose": "Perdere {value} per scendere sotto 25"
     },
     "corpulence": {
       "name": "Corpulenza",

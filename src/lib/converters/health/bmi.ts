@@ -1,3 +1,4 @@
+import { math } from "@/lib/math";
 import type { CalculationResult } from "@/types";
 
 export type WeightUnit = "kg" | "lb";
@@ -20,22 +21,9 @@ export interface BMIResult {
   weightToHealthy: number | null;
 }
 
-function convertWeightToKg(weight: number, unit: WeightUnit): number {
-  return unit === "lb" ? weight * 0.453592 : weight;
-}
-
-function convertHeightToMeters(height: number, unit: HeightUnit): number {
-  switch (unit) {
-    case "cm":
-      return height / 100;
-    case "m":
-      return height;
-    case "in":
-      return height * 0.0254;
-    case "ft":
-      return height * 0.3048;
-  }
-}
+const toKg = (weight: number, unit: WeightUnit) => math.unit(weight, unit).toNumber("kg");
+const toMeters = (height: number, unit: HeightUnit) =>
+  math.unit(height, unit === "in" ? "inch" : unit).toNumber("m");
 
 function getBMICategory(bmi: number): BMICategory {
   if (bmi < 18.5) return "underweight";
@@ -53,37 +41,25 @@ export function calculateBMI(input: BMIInput): CalculationResult<BMIResult> {
     return { ok: false, error: "Weight and height must be positive", code: "INVALID_INPUT" };
   }
 
-  const weightKg = convertWeightToKg(weight, weightUnit);
-  const heightM = convertHeightToMeters(height, heightUnit);
+  const weightKg = toKg(weight, weightUnit);
+  const heightM = toMeters(height, heightUnit);
 
   if (heightM <= 0) {
     return { ok: false, error: "Height must be positive", code: "INVALID_INPUT" };
   }
 
+  // Unrounded: the category must come from the same number the page displays.
   const bmi = weightKg / (heightM * heightM);
-  const category = getBMICategory(bmi);
 
-  // Calculate healthy weight range (BMI 18.5 - 24.9)
-  const healthyWeightRange = {
-    min: Math.round(18.5 * heightM * heightM * 10) / 10,
-    max: Math.round(24.9 * heightM * heightM * 10) / 10,
-  };
+  // Healthy range: BMI 18.5 to 25 (WHO: normal is below 25).
+  const healthyWeightRange = { min: 18.5 * heightM * heightM, max: 25 * heightM * heightM };
 
-  // Calculate weight to reach healthy range
   let weightToHealthy: number | null = null;
-  if (bmi < 18.5) {
-    weightToHealthy = Math.round((healthyWeightRange.min - weightKg) * 10) / 10;
-  } else if (bmi > 24.9) {
-    weightToHealthy = Math.round((weightKg - healthyWeightRange.max) * 10) / 10;
-  }
+  if (bmi < 18.5) weightToHealthy = healthyWeightRange.min - weightKg;
+  else if (bmi >= 25) weightToHealthy = weightKg - healthyWeightRange.max;
 
   return {
     ok: true,
-    value: {
-      bmi: Math.round(bmi * 10) / 10,
-      category,
-      healthyWeightRange,
-      weightToHealthy,
-    },
+    value: { bmi, category: getBMICategory(bmi), healthyWeightRange, weightToHealthy },
   };
 }
