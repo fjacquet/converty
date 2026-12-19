@@ -25,7 +25,8 @@
     "prepare": "husky",
     "test": "vitest",
     "test:run": "vitest run",
-    "test:coverage": "vitest run --coverage"
+    "test:coverage": "vitest run --coverage",
+    "i18n:diacritics": "for l in fr de it; do npx tsx scripts/check-diacritics.ts $l || exit 1; done"
   },
   "keywords": [
     "calculator",
@@ -86,11 +87,15 @@
     "@vitejs/plugin-react": "^5.2.0",
     "@vitest/coverage-v8": "^4.1.11",
     "autoprefixer": "^10.4.27",
+    "dictionary-de": "^3.0.0",
+    "dictionary-fr": "^3.0.0",
+    "dictionary-it": "^2.0.0",
     "eslint": "^9.39.4",
     "eslint-config-next": "^16.2.2",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^7.0.1",
     "globals": "^17.4.0",
+    "hunspell-asm": "^4.0.2",
     "husky": "^9.1.7",
     "jsdom": "^29.0.1",
     "lint-staged": "^16.4.0",

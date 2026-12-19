@@ -142,7 +142,7 @@
     },
     "automotive": {
       "name": "Automobil",
-      "description": "Fahrzeugrechner fur Kraftstoff, Reifen, Wartung und Finanzierung"
+      "description": "Fahrzeugrechner für Kraftstoff, Reifen, Wartung und Finanzierung"
     },
     "chemistry": {
       "name": "Chemie",
@@ -193,7 +193,7 @@
       "optics": "Optik",
       "uncategorized": "Allgemein",
       "fuel": "Kraftstoff und Effizienz",
-      "tires": "Reifen und Rader",
+      "tires": "Reifen und Räder",
       "maintenance": "Wartung",
       "financing": "Finanzierung",
       "vmware": "VMware",
@@ -481,7 +481,7 @@
     "cooking-units": {
       "name": "Kocheinheiten",
       "description": "Konvertieren zwischen metrischen und imperialen Kochmassen mit Zutatendichten",
-      "metaDescription": "Kostenloser Kocheinheitenumrechner. Konvertieren Sie Tassen, Essloffel, Teeloffel in ml, Gramm mit dichteabhangigen Umrechnungen fuer Mehl, Zucker und mehr."
+      "metaDescription": "Kostenloser Kocheinheitenumrechner. Konvertieren Sie Tassen, Esslöffel, Teelöffel in ml, Gramm mit dichteabhangigen Umrechnungen fuer Mehl, Zucker und mehr."
     },
     "exchange-rate": {
       "name": "Wechselkurs",
@@ -494,29 +494,29 @@
       "metaDescription": "Kostenloser Online-Hash-Rechner. Generieren Sie MD5, SHA-1, SHA-256, SHA-512 kryptographische Hashes aus Text."
     },
     "mining-calculator": {
-      "name": "Mining-Rentabilitat",
-      "description": "Berechnen Sie die Bitcoin-Mining-Rentabilitat basierend auf Hashrate und Stromkosten",
-      "metaDescription": "Kostenloser Bitcoin-Mining-Rentabilitatsrechner. Berechnen Sie tagliche, monatliche und jahrliche Gewinne basierend auf Hashrate, Stromverbrauch und Stromkosten in CHF, EUR oder USD."
+      "name": "Mining-Rentabilität",
+      "description": "Berechnen Sie die Bitcoin-Mining-Rentabilität basierend auf Hashrate und Stromkosten",
+      "metaDescription": "Kostenloser Bitcoin-Mining-Rentabilitatsrechner. Berechnen Sie tägliche, monatliche und jährliche Gewinne basierend auf Hashrate, Stromverbrauch und Stromkosten in CHF, EUR oder USD."
     },
     "wallet-validator": {
       "name": "Wallet-Validator",
       "description": "Validieren Sie Bitcoin-, Ethereum- und Litecoin-Wallet-Adressen",
-      "metaDescription": "Kostenloser Online-Wallet-Adress-Validator. Prufen Sie, ob Bitcoin-, Ethereum- oder Litecoin-Adressen mit Formaterkennung gultig sind."
+      "metaDescription": "Kostenloser Online-Wallet-Adress-Validator. Prüfen Sie, ob Bitcoin-, Ethereum- oder Litecoin-Adressen mit Formaterkennung gültig sind."
     },
     "mortgage-swiss": {
       "name": "Schweizer Hypothekenrechner",
-      "description": "Berechnen Sie Hypothekenzahlungen mit CHF/EUR-Unterstutzung und Schweizer Marktzinsen",
+      "description": "Berechnen Sie Hypothekenzahlungen mit CHF/EUR-Unterstützung und Schweizer Marktzinsen",
       "metaDescription": "Kostenloser Schweizer Hypothekenrechner mit CHF und EUR. Berechnen Sie monatliche Zahlungen, Amortisationsplane und Gesamtkosten."
     },
     "rental-yield": {
       "name": "Mietrendite-Rechner",
-      "description": "Berechnen Sie Brutto- und Nettomietrendite fur Schweizer Immobilieninvestitionen",
-      "metaDescription": "Kostenloser Mietrendite-Rechner fur Schweizer Immobilieninvestoren. Berechnen Sie Brutto- und Nettorenditen."
+      "description": "Berechnen Sie Brutto- und Nettomietrendite für Schweizer Immobilieninvestitionen",
+      "metaDescription": "Kostenloser Mietrendite-Rechner für Schweizer Immobilieninvestoren. Berechnen Sie Brutto- und Nettorenditen."
     },
     "property-valuation": {
       "name": "Immobilienbewertungsrechner",
-      "description": "Schatzen Sie Schweizer Immobilienwerte mit der hedonischen Methode",
-      "metaDescription": "Kostenloser Schweizer Immobilienbewertungsrechner. Schatzen Sie Wohnungs- und Hauswerte basierend auf Lage, Grosse und Zustand."
+      "description": "Schätzen Sie Schweizer Immobilienwerte mit der hedonischen Methode",
+      "metaDescription": "Kostenloser Schweizer Immobilienbewertungsrechner. Schätzen Sie Wohnungs- und Hauswerte basierend auf Lage, Grosse und Zustand."
     },
     "sun-position": {
       "name": "Sonnenpositions",
@@ -1230,22 +1230,22 @@
     "food-cost": {
       "name": "Lebensmittelkostenrechner",
       "description": "Berechnen Sie die Gesamtrezeptkosten und Kosten pro Portion aus den Zutatenpreisen",
-      "metaDescription": "Kostenloser Lebensmittelkostenrechner. Berechnen Sie Rezeptkosten, Kosten pro Portion und Aufschlusselung der Zutatenkosten."
+      "metaDescription": "Kostenloser Lebensmittelkostenrechner. Berechnen Sie Rezeptkosten, Kosten pro Portion und Aufschlüsselung der Zutatenkosten."
     },
     "recipe-scaler": {
       "name": "Rezeptskalierung",
-      "description": "Rezeptzutaten mit intelligenten Anpassungen fur Salz, Gewurze und Backtriebmittel skalieren",
-      "metaDescription": "Kostenlose Rezeptskalierung. Verdoppeln oder halbieren Sie Rezepte mit intelligenter Skalierung fur perfekte Ergebnisse."
+      "description": "Rezeptzutaten mit intelligenten Anpassungen für Salz, Gewürze und Backtriebmittel skalieren",
+      "metaDescription": "Kostenlose Rezeptskalierung. Verdoppeln oder halbieren Sie Rezepte mit intelligenter Skalierung für perfekte Ergebnisse."
     },
     "nutrition-calculator": {
-      "name": "Ernahrungsrechner",
-      "description": "Berechnen Sie Kalorien, Makros und Nahrwerte aus ausgewahlten Lebensmitteln",
-      "metaDescription": "Kostenloser Ernahrungsrechner. Verfolgen Sie Kalorien, Protein, Kohlenhydrate, Fett und andere Nahrstoffe."
+      "name": "Ernährungsrechner",
+      "description": "Berechnen Sie Kalorien, Makros und Nährwerte aus ausgewählten Lebensmitteln",
+      "metaDescription": "Kostenloser Ernährungsrechner. Verfolgen Sie Kalorien, Protein, Kohlenhydrate, Fett und andere Nährstoffe."
     },
     "fuel-efficiency": {
       "name": "Kraftstoffverbrauchsrechner",
-      "description": "Berechnen Sie den Kraftstoffverbrauch in L/100km, km/L und MPG mit Reise- und Kostenschatzungen",
-      "metaDescription": "Kostenloser Kraftstoffverbrauchsrechner - L/100km, km/L, MPG-Umrechnungen, benotigter Kraftstoff und jahrliche Kostenschatzung."
+      "description": "Berechnen Sie den Kraftstoffverbrauch in L/100km, km/L und MPG mit Reise- und Kostenschätzungen",
+      "metaDescription": "Kostenloser Kraftstoffverbrauchsrechner - L/100km, km/L, MPG-Umrechnungen, benötigter Kraftstoff und jährliche Kostenschätzung."
     },
     "vehicle-financing": {
       "name": "Fahrzeugfinanzierungsrechner",
@@ -1254,13 +1254,13 @@
     },
     "tire-sizing": {
       "name": "Reifengroßenrechner",
-      "description": "Berechnen Sie Reifenabmessungen, vergleichen Sie Großen und uberprufen Sie Tacho-Fehler",
-      "metaDescription": "Kostenloser Reifengroßenrechner - Abmessungen, Vergleich, Tacho-Fehler. Unterstutzt europaische metrische Notation (205/55R16)."
+      "description": "Berechnen Sie Reifenabmessungen, vergleichen Sie Großen und überprüfen Sie Tacho-Fehler",
+      "metaDescription": "Kostenloser Reifengroßenrechner - Abmessungen, Vergleich, Tacho-Fehler. Unterstützt europaische metrische Notation (205/55R16)."
     },
     "maintenance-intervals": {
       "name": "Wartungsintervall-Rechner",
-      "description": "Verfolgen Sie Fahrzeug-Wartungsplane und berechnen Sie nachste Falligkeiten mit Schweizer MFK-Erinnerungen",
-      "metaDescription": "Kostenloser Fahrzeug-Wartungsrechner - verfolgen Sie Olwechsel, Filter, Bremsen und Schweizer MFK-Inspektionen. Km-basierte Intervalle."
+      "description": "Verfolgen Sie Fahrzeug-Wartungsplane und berechnen Sie nächste Fälligkeiten mit Schweizer MFK-Erinnerungen",
+      "metaDescription": "Kostenloser Fahrzeug-Wartungsrechner - verfolgen Sie Ölwechsel, Filter, Bremsen und Schweizer MFK-Inspektionen. Km-basierte Intervalle."
     },
     "column-buckling": {
       "name": "Knickrechner für Stützen",
@@ -3103,10 +3103,10 @@
       "goldenHour": "Goldene Stunde",
       "blueHour": "Blaue Stunde",
       "twilight": "Daemmerung",
-      "civilTwilight": "Burgerliche Dammerung",
-      "nauticalTwilight": "Nautische Dammerung",
-      "astronomicalTwilight": "Astronomische Dammerung",
-      "dayLength": "Tageslange",
+      "civilTwilight": "Bürgerliche Dämmerung",
+      "nauticalTwilight": "Nautische Dämmerung",
+      "astronomicalTwilight": "Astronomische Dämmerung",
+      "dayLength": "Tageslänge",
       "goldenBlueHour": "Goldene Stunde und blaue Stunde",
       "lightPhases": "Lichtphasen-Zeitachse",
       "morningGoldenHour": "Morgendliche goldene Stunde",
@@ -3121,7 +3121,7 @@
       "enableLocation": "Standort aktivieren",
       "locationError": "Standort konnte nicht ermittelt werden",
       "locationPermissionDenied": "Standortberechtigung verweigert",
-      "locationUnavailable": "Standort nicht verfugbar",
+      "locationUnavailable": "Standort nicht verfügbar",
       "goldenHourGuide": "Goldene Stunde Anleitung",
       "bestShootingTimes": "Beste Aufnahmezeiten",
       "colorTemperature": "Farbtemperatur",
@@ -3129,17 +3129,17 @@
       "updateLocation": "Standort aktualisieren",
       "useGeolocation": "Geolokalisation verwenden",
       "currentPhase": "Aktuelle Phase",
-      "sunAltitude": "Sonnenhohe",
-      "nextGoldenHour": "Nachste goldene Stunde",
+      "sunAltitude": "Sonnenhöhe",
+      "nextGoldenHour": "Nächste goldene Stunde",
       "startsIn": "Beginnt in",
       "goldenHourNow": "Goldene Stunde ist JETZT!",
       "makeTheMostOfThis": "Nutzen Sie dieses magische Licht optimal",
-      "sunTimesFor": "Sonnenzeiten fur",
+      "sunTimesFor": "Sonnenzeiten für",
       "twilightPhase": "Dammerungsphase",
       "morningStart": "Morgenstart",
       "eveningEnd": "Abendende",
       "getAccurateSunTimes": "Genaue Sonnenzeiten abrufen",
-      "getAccurateSunTimesDescription": "Verwenden Sie Ihren Standort, um genaue Sonneneinstrah lungs- und Dammerungszeiten fur Ihre Region zu berechnen.",
+      "getAccurateSunTimesDescription": "Verwenden Sie Ihren Standort, um genaue Sonneneinstrah lungs- und Dammerungszeiten für Ihre Region zu berechnen.",
       "dof": {
         "camera-settings": "Kameraeinstellungen",
         "viewing-conditions": "Betrachtungsbedingungen",
@@ -3670,13 +3670,13 @@
         "result": "Hash-Ergebnis",
         "hashOutput": "Hash-Ausgabe",
         "calculating": "Berechne...",
-        "inputLength": "Eingabelange",
+        "inputLength": "Eingabelänge",
         "hashLength": "Hash-Lange",
         "characters": "Zeichen",
         "hexChars": "Hex-Zeichen",
         "warnings": {
           "md5Title": "Sicherheitswarnung",
-          "md5Description": "MD5 ist kryptographisch gebrochen und sollte nicht fur Sicherheitszwecke verwendet werden. Verwenden Sie SHA-256 oder SHA-512 fur sicheres Hashing."
+          "md5Description": "MD5 ist kryptographisch gebrochen und sollte nicht für Sicherheitszwecke verwendet werden. Verwenden Sie SHA-256 oder SHA-512 für sicheres Hashing."
         }
       },
       "wallet": {
@@ -3684,12 +3684,12 @@
         "walletType": "Wallet-Typ",
         "addressLabel": "Wallet-Adresse",
         "addressPlaceholder": "Geben Sie die Wallet-Adresse zur Validierung ein...",
-        "publicAddressOnly": "Nur offentliche Adressen - niemals private Schlussel eingeben",
-        "securityNotice": "Nur offentliche Adressen",
-        "securityDescription": "Wallet-Adressen konnen sicher offentlich geteilt werden. Geben Sie niemals private Schlussel, Wiederherstellungsphrasen oder Passworter ein oder teilen Sie diese.",
+        "publicAddressOnly": "Nur öffentliche Adressen - niemals private Schlüssel eingeben",
+        "securityNotice": "Nur öffentliche Adressen",
+        "securityDescription": "Wallet-Adressen können sicher öffentlich geteilt werden. Geben Sie niemals private Schlüssel, Wiederherstellungsphrasen oder Passwörter ein oder teilen Sie diese.",
         "result": "Validierungsergebnis",
-        "validAddress": "Gultige Adresse",
-        "invalidAddress": "Ungultige Adresse",
+        "validAddress": "Gültige Adresse",
+        "invalidAddress": "Ungültige Adresse",
         "walletTypeLabel": "Wallet-Typ",
         "addressFormat": "Adressformat",
         "networkType": "Netzwerktyp",
@@ -3697,10 +3697,10 @@
         "yes": "Ja",
         "no": "Nein",
         "warnings": {
-          "privateKeyTitle": "Privater Schlussel erkannt!",
-          "privateKeyDescription": "Dies sieht nach einem privaten Schlussel aus! Teilen Sie niemals private Schlussel offentlich. Private Schlussel gewahren vollen Zugriff auf Ihre Guthaben.",
+          "privateKeyTitle": "Privater Schlüssel erkannt!",
+          "privateKeyDescription": "Dies sieht nach einem privaten Schlüssel aus! Teilen Sie niemals private Schlüssel öffentlich. Private Schlüssel gewähren vollen Zugriff auf Ihre Guthaben.",
           "testnetTitle": "Testnet-Adresse",
-          "testnetDescription": "Dies ist eine Testnet-Adresse, die fur Entwicklung und Tests verwendet wird. Sie hat keinen realen Wert auf der Haupt-Blockchain."
+          "testnetDescription": "Dies ist eine Testnet-Adresse, die für Entwicklung und Tests verwendet wird. Sie hat keinen realen Wert auf der Haupt-Blockchain."
         }
       },
       "exchange": {
@@ -3715,7 +3715,7 @@
         "lastUpdated": "Zuletzt aktualisiert",
         "hoursAgo": "vor {hours} Stunden",
         "fallback": "Ersatzdaten",
-        "stalePriceTitle": "Preisdaten konnen veraltet sein",
+        "stalePriceTitle": "Preisdaten können veraltet sein",
         "stalePriceDescription": "Preisdaten sind alter als 24 Stunden. Erstellen Sie die Website neu, um aktuelle Preise von CoinGecko abzurufen."
       },
       "mining": {
@@ -3731,9 +3731,9 @@
         "notProfitable": "Nicht rentabel",
         "dailyProfit": "pro Tag",
         "detailedResults": "Detaillierte Ergebnisse",
-        "daily": "Taglich",
+        "daily": "Täglich",
         "monthly": "Monatlich",
-        "yearly": "Jahrlich",
+        "yearly": "Jährlich",
         "electricityCostDaily": "Stromkosten",
         "roiDays": "ROI (Tage)",
         "breakEvenDate": "Break-Even-Datum",
@@ -3742,18 +3742,18 @@
         "dataFrom": "Daten von",
         "lastUpdated": "Zuletzt aktualisiert",
         "hoursAgo": "vor {hours} Stunden",
-        "staleDataTitle": "Mining-Daten konnen veraltet sein",
+        "staleDataTitle": "Mining-Daten können veraltet sein",
         "staleDataDescription": "Netzwerkdaten sind alter als 24 Stunden. Erstellen Sie die Website neu, um aktuelle Schwierigkeits- und Preisdaten abzurufen.",
         "disclaimer": {
           "title": "Schatzungshinweis",
-          "description": "Dieser Rechner liefert Schatzungen basierend auf der aktuellen Netzwerkschwierigkeit und dem BTC-Preis. Die tatsachliche Mining-Rentabilitat variiert mit Schwierigkeitsanderungen, Preisschwankungen, Pool-Gebuhren und Hardware-Effizienz. Uberprufen Sie immer mit Ihrem Mining-Pool und den Hardware-Spezifikationen."
+          "description": "Dieser Rechner liefert Schätzungen basierend auf der aktuellen Netzwerkschwierigkeit und dem BTC-Preis. Die tatsächliche Mining-Rentabilität variiert mit Schwierigkeitsanderungen, Preisschwankungen, Pool-Gebühren und Hardware-Effizienz. Überprüfen Sie immer mit Ihrem Mining-Pool und den Hardware-Spezifikationen."
         }
       }
     },
     "cooking": {
       "units": {
         "input": "Eingabe",
-        "inputDescription": "Menge eingeben und Einheiten zum Konvertieren auswahlen",
+        "inputDescription": "Menge eingeben und Einheiten zum Konvertieren auswählen",
         "amount": "Menge",
         "from": "Von Einheit",
         "to": "Zu Einheit",
@@ -3763,17 +3763,17 @@
         "weightImperial": "Gewicht (Imperial)",
         "ingredient": "Zutat",
         "selectIngredient": "Wahlen Sie eine Zutat...",
-        "ingredientHint": "Erforderlich fur Volumen-Gewicht-Umrechnungen aufgrund unterschiedlicher Zutatendichten",
+        "ingredientHint": "Erforderlich für Volumen-Gewicht-Umrechnungen aufgrund unterschiedlicher Zutatendichten",
         "ingredientCategories": {
           "flour": "Mehle",
           "sugar": "Zucker und Sussstoffe",
-          "liquid": "Flussigkeiten",
+          "liquid": "Flüssigkeiten",
           "dairy": "Milchprodukte",
-          "fat": "Fette und Ole",
+          "fat": "Fette und Öle",
           "other": "Andere Zutaten"
         },
         "result": "Ergebnis",
-        "forIngredient": "Fur Zutat",
+        "forIngredient": "Für Zutat",
         "conversionSteps": "Umrechnungsschritte",
         "selectIngredientNotice": "Wahlen Sie oben eine Zutat aus, um zwischen Volumen- und Gewichtseinheiten zu konvertieren"
       },
@@ -3793,12 +3793,12 @@
         "unit": "Einheit",
         "amountUsed": "Menge",
         "amountUnit": "Einheit",
-        "addIngredient": "Zutat hinzufugen",
+        "addIngredient": "Zutat hinzufügen",
         "result": "Kostenanalyse",
         "totalCost": "Gesamtrezeptkosten",
         "costPerServing": "Kosten pro Portion",
         "mostExpensive": "Am teuersten",
-        "leastExpensive": "Am gunstigsten",
+        "leastExpensive": "Am günstigsten",
         "costBreakdown": "Kostenaufschlusselung nach Zutat",
         "calculationSteps": "Berechnungsschritte"
       },
@@ -3807,19 +3807,19 @@
         "recipeInfoDescription": "Geben Sie die Portionen Ihres Rezepts ein, um den Skalierungsfaktor zu berechnen",
         "recipeName": "Rezeptname",
         "recipeNamePlaceholder": "z.B. Schokoladenkekse",
-        "originalServings": "Ursprungliche Portionen",
-        "desiredServings": "Gewunschte Portionen",
+        "originalServings": "Ursprüngliche Portionen",
+        "desiredServings": "Gewünschte Portionen",
         "scaleFactor": "Skalierungsfaktor",
         "scalingUp": "Hochskalieren",
         "scalingDown": "Herunterskalieren",
         "ingredients": "Zutaten",
-        "ingredientsDescription": "Fugen Sie Zutaten mit ihrem Typ fur intelligente Skalierung hinzu",
+        "ingredientsDescription": "Fugen Sie Zutaten mit ihrem Typ für intelligente Skalierung hinzu",
         "ingredientName": "Zutat",
         "ingredientPlaceholder": "z.B. Mehl",
         "amount": "Menge",
         "unit": "Einheit",
         "type": "Typ",
-        "addIngredient": "Zutat hinzufugen",
+        "addIngredient": "Zutat hinzufügen",
         "result": "Skaliertes Rezept",
         "resultDescription": "Skaliert von {original} auf {desired} Portionen",
         "scalingNotes": "Skalierungshinweise",
@@ -3830,9 +3830,9 @@
         "types": {
           "standard": "Standard",
           "salt": "Salz",
-          "spice": "Gewurz/Kraut",
+          "spice": "Gewürz/Kraut",
           "leavening": "Backtriebmittel",
-          "liquid": "Flussigkeit",
+          "liquid": "Flüssigkeit",
           "extract": "Extrakt"
         }
       },
@@ -4807,7 +4807,7 @@
           "comparison": "Vergleichen"
         },
         "consumptionDescription": "Berechnen Sie den Kraftstoffverbrauch aus gefahrener Strecke und verbrauchtem Kraftstoff",
-        "tripPlanningDescription": "Planen Sie den benotigten Kraftstoff fur eine Reise basierend auf bekanntem Verbrauch",
+        "tripPlanningDescription": "Planen Sie den benötigten Kraftstoff für eine Reise basierend auf bekanntem Verbrauch",
         "comparisonDescription": "Vergleichen Sie die Kraftstoffeffizienz zwischen zwei Fahrzeugen",
         "distanceTraveled": "Gefahrene Strecke (km)",
         "fuelUsed": "Verbrauchter Kraftstoff (Liter)",
@@ -4822,19 +4822,19 @@
           "eur": "Euro (EUR)"
         },
         "fuelPrice": "Kraftstoffpreis pro Liter",
-        "annualDistance": "Jahrliche Distanz (km)",
+        "annualDistance": "Jährliche Distanz (km)",
         "lPer100km": "L/100km",
         "kmPerL": "km/L",
         "mpgUS": "MPG (US)",
         "mpgUK": "MPG (UK)",
         "costPer100km": "Kosten pro 100km",
-        "annualCost": "Jahrliche Kraftstoffkosten",
-        "tripFuel": "Benotigter Kraftstoff",
+        "annualCost": "Jährliche Kraftstoffkosten",
+        "tripFuel": "Benötigter Kraftstoff",
         "tripCost": "Reisekosten",
         "moreEfficient": "Effizienter",
         "vehicleNumber": "Fahrzeug {number}",
         "savingsPer100km": "Ersparnis pro 100km",
-        "annualSavings": "Jahrliche Ersparnis",
+        "annualSavings": "Jährliche Ersparnis",
         "calculationSteps": "Berechnungsschritte",
         "ratings": {
           "excellent": "Ausgezeichnet (<5 L/100km)",
@@ -4867,7 +4867,7 @@
         "leaseTerm": "Leasinglaufzeit",
         "residualValue": "Restwert (%)",
         "leaseAPR": "Leasing-Effektivzins (%)",
-        "annualKmLimit": "Jahrliche km-Grenze",
+        "annualKmLimit": "Jährliche km-Grenze",
         "months": "Monate",
         "years": "Jahre",
         "year": "Jahr",
@@ -4908,7 +4908,7 @@
         "manualDescription": "Reifenabmessungen manuell eingeben",
         "tireSize": "Reifengroße",
         "width": "Breite (mm)",
-        "aspectRatio": "Seitenverhaltnis (%)",
+        "aspectRatio": "Seitenverhältnis (%)",
         "rimDiameter": "Felgendurchmesser (in)",
         "loadIndex": "Lastindex",
         "speedRating": "Geschwindigkeitsindex",
@@ -4916,14 +4916,14 @@
         "compareModeDescription": "Mit anderer Reifengroße vergleichen",
         "compareTire": "Vergleichsreifengroße",
         "comparisonResult": "Großenvergleich",
-        "sidewallHeight": "Seitenhohe",
+        "sidewallHeight": "Seitenhöhe",
         "overallDiameter": "Gesamtdurchmesser",
         "circumference": "Umfang",
         "revolutionsPerKm": "Umdrehungen/km",
         "diameterDifference": "Durchmesserdifferenz",
         "speedometerError": "Tacho-Fehler",
         "withinTolerance": "Innerhalb empfohlener Toleranz (3%)",
-        "exceedsTolerance": "Uberschreitet empfohlene Toleranz",
+        "exceedsTolerance": "Überschreitet empfohlene Toleranz",
         "calculationSteps": "Berechnungsschritte"
       },
       "maintenance": {
@@ -4933,20 +4933,20 @@
         "averageKmPerMonth": "Durchschnitt km/Monat",
         "registrationYear": "Erstzulassungsjahr",
         "registrationMonth": "Erstzulassungsmonat",
-        "oilType": "Oltyp",
+        "oilType": "Öltyp",
         "oilTypes": {
           "synthetic": "Synthetisch (15.000 km)",
           "conventional": "Konventionell (10.000 km)"
         },
-        "estimateDefaults": "Letzte Services schatzen",
+        "estimateDefaults": "Letzte Services schätzen",
         "servicesTracked": "Zu verfolgende Services",
-        "servicesTrackedDescription": "Wahlen Sie welche Services uberwacht werden sollen",
+        "servicesTrackedDescription": "Wahlen Sie welche Services überwacht werden sollen",
         "lastServiceRecords": "Letzte Service-Aufzeichnungen",
-        "lastServiceRecordsDescription": "Geben Sie ein, wann jeder Service zuletzt durchgefuhrt wurde",
+        "lastServiceRecordsDescription": "Geben Sie ein, wann jeder Service zuletzt durchgeführt wurde",
         "lastKm": "Letzter Service (km)",
         "lastDate": "Letztes Service-Datum",
-        "mfkInspection": "Schweizer MFK-Prufung",
-        "dueDate": "Falligkeitsdatum",
+        "mfkInspection": "Schweizer MFK-Prüfung",
+        "dueDate": "Fälligkeitsdatum",
         "months": "Monate",
         "overdue": "Uberfällig",
         "overdueServices": "Uberfällig",
@@ -4958,13 +4958,13 @@
           "oil_conventional": "Ol und Filter (Konventionell)",
           "air_filter": "Luftfilter",
           "cabin_filter": "Innenraumfilter",
-          "spark_plugs": "Zundkerzen",
+          "spark_plugs": "Zündkerzen",
           "brake_fluid": "Bremsflusigkeit",
-          "coolant": "Kuhlmittel",
-          "transmission_fluid": "Getriebeol",
+          "coolant": "Kühlmittel",
+          "transmission_fluid": "Getriebeöl",
           "timing_belt": "Zahnriemen",
-          "brake_pads_front": "Bremsbelage vorne",
-          "brake_pads_rear": "Bremsbelage hinten",
+          "brake_pads_front": "Bremsbeläge vorne",
+          "brake_pads_rear": "Bremsbeläge hinten",
           "brake_discs_front": "Bremsscheiben vorne",
           "tires": "Reifen",
           "battery": "Batterie",
