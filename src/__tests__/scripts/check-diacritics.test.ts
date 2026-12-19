@@ -11,6 +11,13 @@ describe("check-diacritics", () => {
   it("accepts correct French", async () => {
     expect(await findIssues({ a: "Résultat" }, "fr")).toEqual([]);
   });
+  it("flags unaccented French forms the dictionary pass misses", async () => {
+    const found = async (v: string) => (await findIssues({ a: v }, "fr")).length;
+    expect(await found("Dernière mise a jour")).toBe(1);
+    expect(await found("Carburant et efficacite")).toBe(1);
+    expect(await found("Les specifications")).toBe(1);
+    expect(await found("Dernière mise à jour, efficacité, spécifications")).toBe(0);
+  });
   it("flags ß in de, even non-strict", async () => {
     expect(await findIssues({ a: "Straße" }, "de")).toHaveLength(1);
   });

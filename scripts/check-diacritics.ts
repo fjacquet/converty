@@ -36,6 +36,14 @@ const IGNORE: Record<Locale, Set<string>> = {
   de: new Set(["sae", "range"]),
   it: new Set(["abilita", "gratuita", "meta"]),
 };
+// Unaccented French forms the dictionary pass misses (more than MAX_POSITIONS candidate letters, or a multi-word phrase).
+// Whole-word (unicode-aware: \b would match inside "mètres"), case-insensitive; only forms that are never correct French.
+const FR_UNACCENTED: [RegExp, string][] = [
+  [/(?<!\p{L})(?:mise a jour|a jour)(?!\p{L})/giu, "à jour"],
+  [/(?<!\p{L})d[eé]bit estime(?!\p{L})/giu, "débit estimé"],
+  [/(?<!\p{L})efficacite(?!\p{L})/giu, "efficacité"],
+  [/(?<!\p{L})specifications?(?!\p{L})/giu, "spécification(s)"],
+];
 const MAX_POSITIONS = 6; // shortcut: longer words with more candidate letters are skipped, raise if misses appear
 
 function variants(word: string): string[] {
@@ -89,6 +97,10 @@ export async function findIssues(
           word: node.match(/[\p{L}]*ß[\p{L}]*/u)?.[0] ?? "ß",
           suggestion: "ss",
         });
+      if (locale === "fr")
+        for (const [re, fix] of FR_UNACCENTED)
+          for (const m of node.matchAll(re))
+            issues.push({ key: path, word: m[0], suggestion: fix });
       // Strip ICU placeholders / tags before tokenising.
       const text = node.replace(/\{[^}]*\}|<[^>]*>/g, " ");
       for (const word of new Set(text.match(/[\p{L}]{3,}/gu) ?? [])) {
