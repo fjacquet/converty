@@ -11,6 +11,11 @@ describe("ResultHero", () => {
     expect(screen.getByText("soit 1 ml")).toBeTruthy();
   });
 
+  it("marks its root for the page sweep", () => {
+    const { container } = render(<ResultHero label="x" value="1" />);
+    expect((container.firstChild as HTMLElement).hasAttribute("data-result-hero")).toBe(true);
+  });
+
   it("announces changes politely", () => {
     const { container } = render(<ResultHero label="Résultat" value="1" />);
     expect((container.firstChild as HTMLElement).getAttribute("aria-live")).toBe("polite");
