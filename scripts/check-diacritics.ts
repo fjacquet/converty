@@ -34,7 +34,7 @@ const VARIANTS: Record<string, string> = {
 const IGNORE: Record<Locale, Set<string>> = {
   fr: new Set(["email", "emoji"]),
   de: new Set(["sae", "range"]),
-  it: new Set(),
+  it: new Set(["abilita", "gratuita", "meta"]),
 };
 const MAX_POSITIONS = 6; // shortcut: longer words with more candidate letters are skipped, raise if misses appear
 
@@ -82,7 +82,6 @@ export async function findIssues(
   const issues: Issue[] = [];
   const walk = (node: unknown, path: string) => {
     if (typeof node === "string") {
-      // Strip ICU placeholders / tags before tokenising.
       // Swiss spelling: ß is never used in de (always gated, not only strict).
       if (locale === "de" && node.includes("ß"))
         issues.push({
@@ -90,9 +89,10 @@ export async function findIssues(
           word: node.match(/[\p{L}]*ß[\p{L}]*/u)?.[0] ?? "ß",
           suggestion: "ss",
         });
+      // Strip ICU placeholders / tags before tokenising.
       const text = node.replace(/\{[^}]*\}|<[^>]*>/g, " ");
       for (const word of new Set(text.match(/[\p{L}]{3,}/gu) ?? [])) {
-        if (strict && !/\P{ASCII}/u.test(word)) {
+        if (strict && !/\P{ASCII}/u.test(word) && !IGNORE[locale].has(word.toLowerCase())) {
           const alt =
             locale === "de"
               ? umlautVariants(word)

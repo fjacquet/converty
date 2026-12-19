@@ -12,7 +12,7 @@
     "build:next": "next build",
     "build": "npm run prebuild && next build && node scripts/generate-sw.js",
     "start": "next start",
-    "lint": "eslint .",
+    "lint": "eslint . && npm run i18n:diacritics",
     "lint:biome": "biome lint .",
     "format": "biome format --write .",
     "format:check": "biome format .",
@@ -27,7 +27,7 @@
     "test:run": "vitest run",
     "test:coverage": "vitest run --coverage",
     "i18n:diacritics": "for l in fr de it; do npx tsx scripts/check-diacritics.ts $l || exit 1; done",
-    "i18n:diacritics:strict": "for l in fr de it; do npx tsx scripts/check-diacritics.ts $l --strict || exit 1; done"
+    "i18n:diacritics:strict": "for l in fr de it; do npx tsx scripts/check-diacritics.ts $l --strict || rc=1; done; exit ${rc:-0}"
   },
   "keywords": [
     "calculator",
