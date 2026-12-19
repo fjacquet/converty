@@ -1,24 +1,35 @@
 // @vitest-environment jsdom
 import { fireEvent, render, screen } from "@testing-library/react";
 import { NextIntlClientProvider } from "next-intl";
+import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { parseLocaleNumber, SliderField } from "@/components/converter/slider-field";
 import fr from "@/messages/fr.json";
 
 const fmt = (n: number) => String(n);
 
+function Harness({ onValueChange }: { onValueChange: (n: number) => void }) {
+  const [v, setV] = useState(60);
+  return (
+    <SliderField
+      id="hr"
+      label="Rythme"
+      value={v}
+      min={30}
+      max={200}
+      formatValue={fmt}
+      onValueChange={(n) => {
+        setV(n);
+        onValueChange(n);
+      }}
+    />
+  );
+}
+
 function setup(onValueChange = vi.fn()) {
   render(
     <NextIntlClientProvider locale="fr" messages={fr}>
-      <SliderField
-        id="hr"
-        label="Rythme"
-        value={60}
-        min={30}
-        max={200}
-        formatValue={fmt}
-        onValueChange={onValueChange}
-      />
+      <Harness onValueChange={onValueChange} />
     </NextIntlClientProvider>
   );
   return onValueChange;

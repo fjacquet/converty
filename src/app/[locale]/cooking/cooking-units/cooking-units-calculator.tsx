@@ -2,11 +2,11 @@
 
 import { Minus, Plus, RotateCcw } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useEffect, useRef, useState } from "react";
+import { useEffect } from "react";
 import { EquivalentsGrid } from "@/components/converter/equivalents-grid";
+import { NumberField } from "@/components/converter/number-field";
 import { ResultHero } from "@/components/converter/result-hero";
 import { SegmentedControl } from "@/components/converter/segmented-control";
-import { parseLocaleNumber } from "@/components/converter/slider-field";
 import { SwapButton } from "@/components/converter/swap-button";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -35,7 +35,6 @@ type Mode = "volume" | "weight";
 
 export function CookingUnitsCalculator() {
   const t = useTranslations("calculator.cooking.units");
-  const tv = useTranslations("common.validation");
   const commonT = useTranslations("common");
   const fmt = useFormatNumber();
 
@@ -63,41 +62,11 @@ export function CookingUnitsCalculator() {
   const needsIngredient = isVolumeUnit(fromUnit) !== isVolumeUnit(toUnit);
   const unitLabel = (u: string) => t(`unit.${u}`);
 
-  // Quantity field: text state so a half-typed "1," is not clobbered; follows external changes.
-  const [text, setText] = useState(() => fmt.value(amount));
-  const [fieldError, setFieldError] = useState<string | null>(null);
-  const committed = useRef(amount);
-  useEffect(() => {
-    if (amount !== committed.current) {
-      committed.current = amount;
-      setText(fmt.value(amount));
-      setFieldError(null);
-    }
-  }, [amount, fmt]);
-
-  function commit(n: number) {
-    committed.current = n;
-    setAmount(n);
-  }
-  function onText(raw: string) {
-    setText(raw);
-    const n = parseLocaleNumber(raw);
-    if (n === null || !Number.isFinite(n)) setFieldError(tv("invalidNumber"));
-    else if (n <= 0) setFieldError(tv("positiveNumber"));
-    else if (n > MAX_AMOUNT)
-      setFieldError(tv("outOfRange", { min: fmt.value(0), max: fmt.value(MAX_AMOUNT) }));
-    else {
-      setFieldError(null);
-      commit(n);
-    }
-  }
   const step = COARSE_UNITS.includes(fromUnit) ? 1 : 0.25;
   function bump(dir: 1 | -1) {
     const next = Math.round((amount + dir * step) * 100) / 100;
     if (next <= 0 || next > MAX_AMOUNT) return;
-    setText(fmt.value(next));
-    setFieldError(null);
-    commit(next);
+    setAmount(next);
   }
 
   function onModeChange(m: Mode) {
@@ -167,7 +136,7 @@ export function CookingUnitsCalculator() {
 
       <div className="space-y-1.5">
         <Label htmlFor="cooking-amount">{t("quantity")}</Label>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <Button
             type="button"
             variant="outline"
@@ -177,17 +146,14 @@ export function CookingUnitsCalculator() {
           >
             <Minus className="h-5 w-5" aria-hidden="true" />
           </Button>
-          <input
+          <NumberField
             id="cooking-amount"
-            inputMode="decimal"
-            value={text}
-            onChange={(e) => onText(e.target.value)}
-            onBlur={() => {
-              if (!fieldError) setText(fmt.value(amount));
-            }}
-            aria-invalid={fieldError ? "true" : undefined}
-            aria-describedby={fieldError ? "cooking-amount-error" : undefined}
-            className="h-11 min-w-0 flex-1 rounded-md border bg-card px-2 text-center tabular-nums"
+            label={t("quantity")}
+            value={amount}
+            min={0.01}
+            max={MAX_AMOUNT}
+            onCommit={setAmount}
+            className="flex-1 text-center"
           />
           <Button
             type="button"
@@ -199,11 +165,6 @@ export function CookingUnitsCalculator() {
             <Plus className="h-5 w-5" aria-hidden="true" />
           </Button>
         </div>
-        {fieldError && (
-          <p id="cooking-amount-error" role="alert" className="text-sm text-destructive">
-            {fieldError}
-          </p>
-        )}
       </div>
 
       <div className="flex items-end gap-2">
