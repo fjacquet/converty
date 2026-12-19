@@ -136,7 +136,7 @@
     },
     "physics": {
       "name": "Fisica",
-      "description": "Convertitori unita fisiche"
+      "description": "Convertitori unità fisiche"
     },
     "realestate": {
       "name": "Immobiliare",
@@ -165,13 +165,13 @@
       "payments": "Pagamenti e Debiti",
       "investments": "Pensione e Investimenti",
       "taxes": "Reddito e Tasse",
-      "business": "Attivita",
+      "business": "Attività",
       "everyday": "Quotidiano",
       "conversion": "Conversione",
       "body": "Composizione Corporea",
       "nutrition": "Nutrizione",
       "fitness": "Fitness",
-      "pregnancy": "Gravidanza e Fertilita",
+      "pregnancy": "Gravidanza e Fertilità",
       "medical": "Medico",
       "basic": "Matematica di Base",
       "algebra": "Algebra",
@@ -185,7 +185,7 @@
       "network": "Rete",
       "subnet": "Subnetting",
       "ip": "Indirizzo IP",
-      "dof": "Profondita di Campo",
+      "dof": "Profondità di Campo",
       "exposure": "Esposizione e Luce",
       "resolution": "Risoluzione e Formato",
       "composition": "Composizione e Inquadratura",
@@ -212,7 +212,7 @@
     "corpulence": {
       "name": "Corpulenza",
       "description": "Calcola il tuo Indice di Corpulenza (Indice Ponderale)",
-      "metaDescription": "Calcola il tuo Indice Ponderale per una valutazione piu accurata della composizione corporea"
+      "metaDescription": "Calcola il tuo Indice Ponderale per una valutazione più accurata della composizione corporea"
     },
     "cpu-comparison-calculator": {
       "name": "Confronto CPU",
@@ -345,7 +345,7 @@
     },
     "duration-converter": {
       "name": "Convertitore di Durata",
-      "description": "Converti tra unita di tempo (secondi, minuti, ore, giorni, settimane, mesi, anni)",
+      "description": "Converti tra unità di tempo (secondi, minuti, ore, giorni, settimane, mesi, anni)",
       "metaDescription": "Converti le durate tra secondi, minuti, ore, giorni, settimane, mesi e anni con output leggibile"
     },
     "rgb": {
@@ -361,12 +361,12 @@
     "bandwidth": {
       "name": "Convertitore Banda",
       "description": "Converti Mbps in KB/s, GB/giorno, TB/settimana e altro",
-      "metaDescription": "Converti la banda tra diverse unita"
+      "metaDescription": "Converti la banda tra diverse unità"
     },
     "download-calculator": {
       "name": "Download",
       "description": "Calcola il tempo di download da banda e dimensione file",
-      "metaDescription": "Calcola quanto tempo impieghera un download"
+      "metaDescription": "Calcola quanto tempo impiegherà un download"
     },
     "subnet-calculator": {
       "name": "Subnet Visuale",
@@ -389,9 +389,9 @@
       "metaDescription": "Calcolatore di throughput di rete gratuito. Calcola la velocità di trasferimento effettiva dalla dimensione del file e dal tempo di trasferimento."
     },
     "speed": {
-      "name": "Convertitore Velocita",
+      "name": "Convertitore Velocità",
       "description": "Converti tra m/s, km/h, mph, nodi e altro",
-      "metaDescription": "Converti la velocita tra metri al secondo, km/h, mph e altro"
+      "metaDescription": "Converti la velocità tra metri al secondo, km/h, mph e altro"
     },
     "aspect-ratio": {
       "name": "Rapporto Aspetto",
@@ -409,9 +409,9 @@
       "metaDescription": "Calcola il campo visivo fotografico e la composizione"
     },
     "depth-of-field": {
-      "name": "Profondita di Campo",
+      "name": "Profondità di Campo",
       "description": "Calcola la PdC da apertura, lunghezza focale e distanza",
-      "metaDescription": "Calcola la profondita di campo per la fotografia"
+      "metaDescription": "Calcola la profondità di campo per la fotografia"
     },
     "dpi": {
       "name": "DPI",
@@ -465,13 +465,13 @@
     },
     "hyperfocal": {
       "name": "Distanza Iperfocale",
-      "description": "Calcola la distanza iperfocale per la massima profondita di campo",
+      "description": "Calcola la distanza iperfocale per la massima profondità di campo",
       "metaDescription": "Calcola la distanza iperfocale per la fotografia paesaggistica"
     },
     "nd-filter": {
       "name": "Filtro ND",
       "description": "Calcola il tempo di esposizione con filtri ND",
-      "metaDescription": "Calcola i tempi di esposizione con filtri a densita neutra"
+      "metaDescription": "Calcola i tempi di esposizione con filtri a densità neutra"
     },
     "golden-hour": {
       "name": "Guida Ora d'Oro",
@@ -480,8 +480,8 @@
     },
     "cooking-units": {
       "name": "Unita di Cucina",
-      "description": "Converti tra misure metriche e imperiali con densita degli ingredienti",
-      "metaDescription": "Convertitore gratuito di unita di cucina. Converti tazze, cucchiai, cucchiaini in ml, grammi con conversioni basate sulla densita per farina, zucchero e altro."
+      "description": "Converti tra misure metriche e imperiali con densità degli ingredienti",
+      "metaDescription": "Convertitore gratuito di unità di cucina. Converti tazze, cucchiai, cucchiaini in ml, grammi con conversioni basate sulla densità per farina, zucchero e altro."
     },
     "exchange-rate": {
       "name": "Tasso di cambio",
@@ -526,22 +526,22 @@
     "circle-of-confusion": {
       "name": "Cerchio di Confusione",
       "description": "Calcola il CdC da sensore, dimensione stampa e distanza di visione",
-      "metaDescription": "Calcola il cerchio di confusione per la profondita di campo"
+      "metaDescription": "Calcola il cerchio di confusione per la profondità di campo"
     },
     "advanced-dof": {
       "name": "PdC Avanzato",
-      "description": "Profondita di campo con CdC regolabile per dimensione stampa e visione",
-      "metaDescription": "Calcoli avanzati di profondita di campo"
+      "description": "Profondità di campo con CdC regolabile per dimensione stampa e visione",
+      "metaDescription": "Calcoli avanzati di profondità di campo"
     },
     "macro-dof": {
       "name": "PdC Macro",
-      "description": "Profondita di campo precisa per la macrofotografia",
-      "metaDescription": "Calcola la profondita di campo per la macrofotografia"
+      "description": "Profondità di campo precisa per la macrofotografia",
+      "metaDescription": "Calcola la profondità di campo per la macrofotografia"
     },
     "dof-table": {
       "name": "Tabella PdC",
       "description": "Tabella interattiva che mostra la PdC attraverso aperture e distanze",
-      "metaDescription": "Tabella di riferimento per la profondita di campo"
+      "metaDescription": "Tabella di riferimento per la profondità di campo"
     },
     "diffraction": {
       "name": "Diffrazione",
@@ -556,7 +556,7 @@
     "bpm": {
       "name": "BPM",
       "description": "Converti BPM in Hz, durata battuta e durate delle note",
-      "metaDescription": "Converti i battiti al minuto in altre unita temporali musicali"
+      "metaDescription": "Converti i battiti al minuto in altre unità temporali musicali"
     },
     "video-file-size": {
       "name": "Dimensione File Video",
@@ -581,7 +581,7 @@
     "foot-lambert": {
       "name": "Foot-Lambert",
       "description": "Calcola la luminanza dello schermo per la proiezione cinematografica",
-      "metaDescription": "Calcola la luminosita dello schermo per la proiezione cinematografica"
+      "metaDescription": "Calcola la luminosità dello schermo per la proiezione cinematografica"
     },
     "screen-size": {
       "name": "Dimensione Schermo",
@@ -625,13 +625,13 @@
     },
     "html-encoder": {
       "name": "Codificatore HTML",
-      "description": "Codifica e decodifica entita HTML",
+      "description": "Codifica e decodifica entità HTML",
       "metaDescription": "Codifica e decodifica caratteri speciali HTML"
     },
     "html-chars": {
       "name": "Mappa Caratteri HTML",
-      "description": "Sfoglia e copia entita caratteri HTML",
-      "metaDescription": "Guida di riferimento per le entita caratteri HTML"
+      "description": "Sfoglia e copia entità caratteri HTML",
+      "metaDescription": "Guida di riferimento per le entità caratteri HTML"
     },
     "emoji-chars": {
       "name": "Mappa Caratteri Emoji",
@@ -665,7 +665,7 @@
     },
     "tip": {
       "name": "Mancia",
-      "description": "Calcola la mancia e dividi il conto tra piu persone",
+      "description": "Calcola la mancia e dividi il conto tra più persone",
       "metaDescription": "Calcola le mance e dividi i conti facilmente"
     },
     "savings-goal": {
@@ -685,8 +685,8 @@
     },
     "break-even": {
       "name": "Punto di Pareggio",
-      "description": "Calcola il punto di pareggio per la tua attivita",
-      "metaDescription": "Trova il punto di pareggio della tua attivita"
+      "description": "Calcola il punto di pareggio per la tua attività",
+      "metaDescription": "Trova il punto di pareggio della tua attività"
     },
     "profit-margin": {
       "name": "Margine di Profitto",
@@ -786,7 +786,7 @@
     "tdee-calculator": {
       "name": "TDEE",
       "description": "Calcola il dispendio energetico totale giornaliero",
-      "metaDescription": "Calcola il tuo dispendio energetico totale in base al livello di attivita"
+      "metaDescription": "Calcola il tuo dispendio energetico totale in base al livello di attività"
     },
     "calorie-calculator": {
       "name": "Calorie",
@@ -795,7 +795,7 @@
     },
     "calories-burned": {
       "name": "Calorie Bruciate",
-      "description": "Calcola le calorie bruciate durante varie attivita",
+      "description": "Calcola le calorie bruciate durante varie attività",
       "metaDescription": "Calcola le calorie bruciate durante l'esercizio con i valori MET"
     },
     "target-heart-rate": {
@@ -856,7 +856,7 @@
     "protein-calculator": {
       "name": "Proteine",
       "description": "Calcola il tuo fabbisogno giornaliero di proteine",
-      "metaDescription": "Calcola il tuo fabbisogno proteico in base agli obiettivi e attivita"
+      "metaDescription": "Calcola il tuo fabbisogno proteico in base agli obiettivi e attività"
     },
     "water-intake": {
       "name": "Idratazione",
@@ -950,18 +950,18 @@
     },
     "gcd-calculator": {
       "name": "MCD",
-      "description": "Calcola il Massimo Comune Divisore di piu numeri",
-      "metaDescription": "Calcola il MCD di due o piu numeri"
+      "description": "Calcola il Massimo Comune Divisore di più numeri",
+      "metaDescription": "Calcola il MCD di due o più numeri"
     },
     "lcm-calculator": {
       "name": "MCM",
-      "description": "Calcola il Minimo Comune Multiplo di piu numeri",
-      "metaDescription": "Calcola il MCM di due o piu numeri"
+      "description": "Calcola il Minimo Comune Multiplo di più numeri",
+      "metaDescription": "Calcola il MCM di due o più numeri"
     },
     "gcd-lcm": {
       "name": "MCD & MCM",
-      "description": "Calcola MCD e MCM di piu numeri",
-      "metaDescription": "Calcola MCD e MCM di due o piu numeri"
+      "description": "Calcola MCD e MCM di più numeri",
+      "metaDescription": "Calcola MCD e MCM di due o più numeri"
     },
     "prime-factorization": {
       "name": "Scomposizione in Fattori Primi",
@@ -970,7 +970,7 @@
     },
     "triangle-calculator": {
       "name": "Triangoli",
-      "description": "Calcola proprieta del triangolo da lati e angoli",
+      "description": "Calcola proprietà del triangolo da lati e angoli",
       "metaDescription": "Calcola area, perimetro, angoli e lati di un triangolo"
     },
     "right-triangle": {
@@ -985,7 +985,7 @@
     },
     "circle-calculator": {
       "name": "Cerchi",
-      "description": "Calcola proprieta del cerchio da raggio, diametro o circonferenza",
+      "description": "Calcola proprietà del cerchio da raggio, diametro o circonferenza",
       "metaDescription": "Calcola area, circonferenza, diametro e raggio di un cerchio"
     },
     "area-calculator": {
@@ -1173,9 +1173,9 @@
       "metaDescription": "Calcola media, mediana, moda, quartili, asimmetria e curtosi"
     },
     "probability-calculator": {
-      "name": "Probabilita",
-      "description": "Calcola probabilita di eventi e combinazioni",
-      "metaDescription": "Calcola probabilita di eventi, probabilita condizionata e teorema di Bayes"
+      "name": "Probabilità",
+      "description": "Calcola probabilità di eventi e combinazioni",
+      "metaDescription": "Calcola probabilità di eventi, probabilità condizionata e teorema di Bayes"
     },
     "sample-size": {
       "name": "Dimensione Campione",
@@ -1184,8 +1184,8 @@
     },
     "z-score-calculator": {
       "name": "Punteggio Z",
-      "description": "Calcola punteggio Z e probabilita di distribuzione normale",
-      "metaDescription": "Calcola punteggio Z e trova probabilita dalla distribuzione normale"
+      "description": "Calcola punteggio Z e probabilità di distribuzione normale",
+      "metaDescription": "Calcola punteggio Z e trova probabilità dalla distribuzione normale"
     },
     "p-value-calculator": {
       "name": "P-Value",
@@ -1239,8 +1239,8 @@
     },
     "half-life-calculator": {
       "name": "Tempo di Dimezzamento",
-      "description": "Calcola decadimento radioattivo e quantita rimanente",
-      "metaDescription": "Calcola decadimento radioattivo, quantita rimanente e datazione al carbonio"
+      "description": "Calcola decadimento radioattivo e quantità rimanente",
+      "metaDescription": "Calcola decadimento radioattivo, quantità rimanente e datazione al carbonio"
     },
     "distance-calculator": {
       "name": "Distanza",
@@ -1419,7 +1419,7 @@
       "small": "Piccola",
       "medium": "Media",
       "large": "Grande",
-      "activityLevel": "Livello di Attivita",
+      "activityLevel": "Livello di Attività",
       "sedentary": "Sedentario (poco o nessun esercizio)",
       "light": "Leggero (esercizio 1-3 giorni/settimana)",
       "moderate": "Moderato (esercizio 3-5 giorni/settimana)",
@@ -1431,7 +1431,7 @@
       "gainWeight": "Aumentare Peso",
       "targetWeight": "Peso Obiettivo (kg)",
       "weeksToGoal": "Settimane all'Obiettivo",
-      "activity": "Attivita",
+      "activity": "Attività",
       "duration": "Durata (minuti)",
       "restingHeartRate": "Frequenza Cardiaca a Riposo (opzionale)",
       "calculate": "Calcola",
@@ -1468,7 +1468,7 @@
       "wine": "Vino",
       "spirits": "Liquori",
       "hoursSinceDrinking": "Ore dal consumo",
-      "calculationMode": "Modalita di calcolo",
+      "calculationMode": "Modalità di calcolo",
       "calculationMethod": "Metodo di calcolo",
       "lastPeriodDate": "Data ultima mestruazione",
       "cycleLength": "Durata ciclo (giorni)",
@@ -1542,7 +1542,7 @@
       "significantFigures": "Cifre significative",
       "urlEncoded": "URL codificato",
       "base64": "Base64",
-      "htmlEntities": "Entita HTML",
+      "htmlEntities": "Entità HTML",
       "tempo": "Tempo",
       "current-mortgage-balance": "Saldo Ipotecario Attuale",
       "heloc": "Linea di Credito Ipotecaria",
@@ -1577,8 +1577,8 @@
       "paymentFrequency": "Frequenza di Pagamento",
       "payoutPeriod": "Periodo di Erogazione (anni)",
       "period": "Periodo",
-      "perUnit": "per unita",
-      "plusTotalInterest": "piu interessi totali",
+      "perUnit": "per unità",
+      "plusTotalInterest": "più interessi totali",
       "principal-at-repayment": "Capitale al Rimborso",
       "principalAmount": "Importo Principale",
       "profitAnalysis": "Analisi del Profitto",
@@ -1592,7 +1592,7 @@
       "totalPaid": "Totale Pagato",
       "units": "Unita",
       "variableCostPerUnit": "Costo Variabile per Unita",
-      "variableCostPerUnitHint": "Costo per unita prodotta",
+      "variableCostPerUnitHint": "Costo per unità prodotta",
       "yearsToMaturity": "Anni alla Scadenza",
       "category": "Categoria",
       "timeToPayoff": "Tempo di rimborso",
@@ -2984,7 +2984,7 @@
       "dataValuesHelp": "Inserisci numeri separati da virgole, spazi o nuove righe",
       "diceRoll": "Lancio Dadi",
       "enterNumbers": "Inserisci Numeri",
-      "generatorMode": "Modalita Generatore",
+      "generatorMode": "Modalità Generatore",
       "matrix": "Matrici",
       "maximum": "Massimo",
       "minimum": "Minimo",
@@ -3099,7 +3099,7 @@
       "sunPosition": "Posizione del Sole",
       "sunrise": "Alba",
       "sunset": "Tramonto",
-      "solarNoon": "Mezzodi solare",
+      "solarNoon": "Mezzodì solare",
       "goldenHour": "Ora Dorata",
       "blueHour": "Ora Blu",
       "twilight": "Crepuscolo",
@@ -3716,7 +3716,7 @@
         "hoursAgo": "{hours} ore fa",
         "fallback": "dati di riserva",
         "stalePriceTitle": "I dati sui prezzi potrebbero essere obsoleti",
-        "stalePriceDescription": "I dati sui prezzi hanno piu di 24 ore. Ricostruisci il sito per ottenere prezzi freschi da CoinGecko."
+        "stalePriceDescription": "I dati sui prezzi hanno più di 24 ore. Ricostruisci il sito per ottenere prezzi freschi da CoinGecko."
       },
       "mining": {
         "minerPresets": "Preset di miner",
@@ -3753,8 +3753,8 @@
     "cooking": {
       "units": {
         "input": "Ingresso",
-        "inputDescription": "Inserisci la quantita e seleziona le unita da convertire",
-        "amount": "Quantita",
+        "inputDescription": "Inserisci la quantità e seleziona le unità da convertire",
+        "amount": "Quantità",
         "from": "Da Unita",
         "to": "A Unita",
         "volumeMetric": "Volume (Metrico)",
@@ -3763,7 +3763,7 @@
         "weightImperial": "Peso (Imperiale)",
         "ingredient": "Ingrediente",
         "selectIngredient": "Seleziona un ingrediente...",
-        "ingredientHint": "Richiesto per le conversioni volume-peso a causa delle diverse densita degli ingredienti",
+        "ingredientHint": "Richiesto per le conversioni volume-peso a causa delle diverse densità degli ingredienti",
         "ingredientCategories": {
           "flour": "Farine",
           "sugar": "Zuccheri e Dolcificanti",
@@ -3775,7 +3775,7 @@
         "result": "Risultato",
         "forIngredient": "Per ingrediente",
         "conversionSteps": "Passaggi di Conversione",
-        "selectIngredientNotice": "Seleziona un ingrediente sopra per convertire tra unita di volume e peso"
+        "selectIngredientNotice": "Seleziona un ingrediente sopra per convertire tra unità di volume e peso"
       },
       "foodCost": {
         "recipeInfo": "Informazioni sulla ricetta",
@@ -3786,18 +3786,18 @@
         "servingsLabel": "porzioni",
         "currency": "Valuta",
         "ingredients": "Ingredienti",
-        "ingredientsDescription": "Aggiungi ingredienti con il loro costo e la quantita utilizzata",
+        "ingredientsDescription": "Aggiungi ingredienti con il loro costo e la quantità utilizzata",
         "ingredientName": "Ingrediente",
         "ingredientPlaceholder": "es: Farina",
         "costPerUnit": "Costo per",
         "unit": "Unita",
-        "amountUsed": "Quantita",
+        "amountUsed": "Quantità",
         "amountUnit": "Unita",
         "addIngredient": "Aggiungi ingrediente",
         "result": "Analisi dei costi",
         "totalCost": "Costo totale ricetta",
         "costPerServing": "Costo per porzione",
-        "mostExpensive": "Piu costoso",
+        "mostExpensive": "Più costoso",
         "leastExpensive": "Meno costoso",
         "costBreakdown": "Ripartizione costi per ingrediente",
         "calculationSteps": "Passaggi di calcolo"
@@ -3816,7 +3816,7 @@
         "ingredientsDescription": "Aggiungi ingredienti con il loro tipo per una scalatura intelligente",
         "ingredientName": "Ingrediente",
         "ingredientPlaceholder": "es: Farina",
-        "amount": "Quantita",
+        "amount": "Quantità",
         "unit": "Unita",
         "type": "Tipo",
         "addIngredient": "Aggiungi ingrediente",
@@ -4962,7 +4962,7 @@
         "annualCost": "Costo annuale carburante",
         "tripFuel": "Carburante necessario",
         "tripCost": "Costo del viaggio",
-        "moreEfficient": "Piu efficiente",
+        "moreEfficient": "Più efficiente",
         "vehicleNumber": "Veicolo {number}",
         "savingsPer100km": "Risparmio per 100km",
         "annualSavings": "Risparmio annuale",
@@ -5042,7 +5042,7 @@
         "aspectRatio": "Rapporto d'aspetto (%)",
         "rimDiameter": "Diametro cerchio (in)",
         "loadIndex": "Indice di carico",
-        "speedRating": "Indice di velocita",
+        "speedRating": "Indice di velocità",
         "compareMode": "Confronta misure",
         "compareModeDescription": "Confronta con un'altra misura di pneumatico",
         "compareTire": "Misura pneumatico di confronto",

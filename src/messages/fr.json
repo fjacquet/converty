@@ -6,7 +6,7 @@
     "home": "Accueil",
     "search": {
       "placeholder": "Rechercher des calculatrices...",
-      "noResults": "Aucune calculatrice trouvee",
+      "noResults": "Aucune calculatrice trouvée",
       "calculators": "Calculatrices",
       "loading": "Chargement de la recherche...",
       "hint": "pour rechercher"
@@ -24,16 +24,16 @@
     "selectLanguage": "Choisir la langue",
     "footer": {
       "builtWith": "Construit avec Next.js et Tailwind CSS",
-      "copyright": "Tous droits reserves"
+      "copyright": "Tous droits réservés"
     },
     "navigation": {
-      "categories": "Categories",
+      "categories": "Catégories",
       "featured": "En vedette",
       "moreTools": "Plus d'outils"
     },
     "at": "a",
-    "duration": "Duree",
-    "start": "Debut",
+    "duration": "Durée",
+    "start": "Début",
     "end": "Fin",
     "toast": {
       "copySuccess": "Copié dans le presse-papiers",
@@ -49,7 +49,7 @@
       "invalidNumber": "Veuillez entrer un nombre valide",
       "positiveNumber": "Veuillez entrer un nombre positif",
       "invalidDate": "Veuillez entrer une date valide",
-      "endDateAfterStart": "La date de fin doit etre apres la date de debut",
+      "endDateAfterStart": "La date de fin doit être après la date de début",
       "invalidUrl": "Veuillez entrer une URL valide"
     },
     "metadata": {
@@ -71,29 +71,29 @@
       "description": "Outils de cryptomonnaie et blockchain"
     },
     "data": {
-      "name": "Donnees",
+      "name": "Données",
       "description": "Calculateurs de bande passante et taille de fichier"
     },
     "datetime": {
       "name": "Date et Heure",
-      "description": "Calculateurs de date, heure et duree"
+      "description": "Calculateurs de date, heure et durée"
     },
     "finance": {
       "name": "Finance",
       "description": "Calculateurs et convertisseurs financiers"
     },
     "health": {
-      "name": "Sante",
-      "description": "Calculateurs de sante et de condition physique"
+      "name": "Santé",
+      "description": "Calculateurs de santé et de condition physique"
     },
     "infrastructure": {
       "name": "Infrastructure",
-      "description": "Outils de virtualisation, Kubernetes et centres de donnees",
+      "description": "Outils de virtualisation, Kubernetes et centres de données",
       "subcategories": {
         "vmware": "VMware",
         "hyperv": "Hyper-V",
         "kubernetes": "Kubernetes",
-        "cost": "Analyse des Couts",
+        "cost": "Analyse des Coûts",
         "cpu": "Performance CPU"
       }
     },
@@ -108,12 +108,12 @@
       }
     },
     "math": {
-      "name": "Mathematiques",
-      "description": "Calculateurs mathematiques"
+      "name": "Mathématiques",
+      "description": "Calculateurs mathématiques"
     },
     "music": {
       "name": "Musique",
-      "description": "Theorie musicale et outils audio",
+      "description": "Théorie musicale et outils audio",
       "comingSoon": "Calculateurs de musique a venir!"
     },
     "network": {
@@ -126,23 +126,23 @@
     },
     "physics": {
       "name": "Physique",
-      "description": "Convertisseurs d'unites physiques"
+      "description": "Convertisseurs d'unités physiques"
     },
     "realestate": {
       "name": "Immobilier",
-      "description": "Calculateurs d'evaluation immobiliere et hypotheques"
+      "description": "Calculateurs d'évaluation immobilière et hypothèques"
     },
     "video": {
-      "name": "Video",
-      "description": "Calculateurs video et media"
+      "name": "Vidéo",
+      "description": "Calculateurs vidéo et media"
     },
     "web": {
       "name": "Web",
-      "description": "Outils de developpement web"
+      "description": "Outils de développement web"
     },
     "automotive": {
       "name": "Automobile",
-      "description": "Calculateurs pour carburant, pneus, entretien et financement de vehicules"
+      "description": "Calculateurs pour carburant, pneus, entretien et financement de véhicules"
     },
     "chemistry": {
       "name": "Chimie",
@@ -158,40 +158,40 @@
       "date-time": "Date et Heure",
       "hashing": "Hachage",
       "wallet": "Portefeuille",
-      "exchange": "Echange",
+      "exchange": "Échange",
       "mining": "Minage",
-      "loans": "Prets et Hypotheques",
-      "interest": "Interets et TAEG",
+      "loans": "Prêts et Hypothèques",
+      "interest": "Intérêts et TAEG",
       "payments": "Paiements et Dettes",
       "investments": "Retraite et Investissements",
-      "taxes": "Revenus et Impots",
+      "taxes": "Revenus et Impôts",
       "business": "Entreprise",
       "everyday": "Quotidien",
       "conversion": "Conversion",
       "body": "Composition Corporelle",
       "nutrition": "Nutrition",
       "fitness": "Condition Physique",
-      "pregnancy": "Grossesse et Fertilite",
-      "medical": "Medical",
-      "basic": "Mathematiques de Base",
-      "algebra": "Algebre",
-      "geometry": "Geometrie",
+      "pregnancy": "Grossesse et Fertilité",
+      "medical": "Médical",
+      "basic": "Mathématiques de Base",
+      "algebra": "Algèbre",
+      "geometry": "Géométrie",
       "statistics": "Statistiques",
-      "numbers": "Systemes Numeriques",
+      "numbers": "Systèmes Numériques",
       "advanced": "Avance",
-      "valuation": "Evaluation immobiliere",
+      "valuation": "Évaluation immobilière",
       "investment": "Analyse d'investissement",
       "storage": "Stockage et Fichiers",
-      "network": "Reseau",
+      "network": "Réseau",
       "subnet": "Sous-réseautage",
       "ip": "Adresse IP",
       "dof": "Profondeur de Champ",
-      "exposure": "Exposition et Lumiere",
-      "resolution": "Resolution et Format",
+      "exposure": "Exposition et Lumière",
+      "resolution": "Résolution et Format",
       "composition": "Composition et Cadrage",
       "astro": "Astrophotographie",
       "optics": "Optique",
-      "uncategorized": "General",
+      "uncategorized": "Général",
       "fuel": "Carburant et efficacite",
       "tires": "Pneus et roues",
       "maintenance": "Entretien",
@@ -206,18 +206,18 @@
   "converter": {
     "bmi": {
       "name": "IMC",
-      "description": "Calculez votre indice de masse corporelle et votre categorie de sante",
-      "metaDescription": "Calculez votre indice de masse corporelle (IMC) et comprenez votre categorie de sante"
+      "description": "Calculez votre indice de masse corporelle et votre catégorie de santé",
+      "metaDescription": "Calculez votre indice de masse corporelle (IMC) et comprenez votre catégorie de santé"
     },
     "corpulence": {
       "name": "Corpulence",
-      "description": "Calculez votre indice de corpulence (indice ponderal)",
-      "metaDescription": "Calculez votre indice ponderal pour une evaluation plus precise de la composition corporelle"
+      "description": "Calculez votre indice de corpulence (indice pondéral)",
+      "metaDescription": "Calculez votre indice pondéral pour une évaluation plus précise de la composition corporelle"
     },
     "cpu-comparison-calculator": {
       "name": "Comparaison CPU",
       "description": "Comparez jusqu'à 4 processeurs par score SPECint2017, performance par cœur et par watt",
-      "metaDescription": "Calculateur de comparaison CPU gratuit. Comparez Intel Xeon, AMD EPYC et Ampere Altra par score SPECint2017, performance par cœur et par watt.",
+      "metaDescription": "Calculateur de comparaison CPU gratuit. Comparez Intel Xeon, AMD EPYC et Ampère Altra par score SPECint2017, performance par cœur et par watt.",
       "filterPanel": "Filtres",
       "vendorFilter": "Fabricant",
       "generationFilter": "Génération",
@@ -225,7 +225,7 @@
         "all": "Tous les fabricants",
         "intel": "Intel",
         "amd": "AMD",
-        "arm": "ARM / Ampere"
+        "arm": "ARM / Ampère"
       },
       "generations": {
         "all": "Toutes générations",
@@ -310,8 +310,8 @@
     },
     "date": {
       "name": "Date",
-      "description": "Ajoutez ou soustrayez des jours, semaines, mois et annees a une date",
-      "metaDescription": "Ajoutez ou soustrayez des periodes a n'importe quelle date"
+      "description": "Ajoutez ou soustrayez des jours, semaines, mois et années à une date",
+      "metaDescription": "Ajoutez ou soustrayez des périodes a n'importe quelle date"
     },
     "time": {
       "name": "Temps",
@@ -324,29 +324,29 @@
       "metaDescription": "Calculez le nombre d'heures entre deux moments ou dates"
     },
     "time-duration": {
-      "name": "Duree",
-      "description": "Calculez la duree entre deux dates et heures",
-      "metaDescription": "Calculez la duree exacte entre deux dates et heures"
+      "name": "Durée",
+      "description": "Calculez la durée entre deux dates et heures",
+      "metaDescription": "Calculez la durée exacte entre deux dates et heures"
     },
     "time-zone": {
       "name": "Fuseau Horaire",
-      "description": "Convertissez les heures entre differents fuseaux horaires",
-      "metaDescription": "Convertissez les heures entre differents fuseaux horaires dans le monde"
+      "description": "Convertissez les heures entre différents fuseaux horaires",
+      "metaDescription": "Convertissez les heures entre différents fuseaux horaires dans le monde"
     },
     "day-counter": {
       "name": "Compteur de Jours",
       "description": "Comptez les jours entre des dates ou jusqu'a une date future",
-      "metaDescription": "Comptez les jours entre deux dates ou jusqu'a un evenement a venir"
+      "metaDescription": "Comptez les jours entre deux dates ou jusqu'a un événement a venir"
     },
     "day-of-week": {
       "name": "Jour de la Semaine",
       "description": "Trouvez quel jour de la semaine tombe n'importe quelle date",
-      "metaDescription": "Decouvrez quel jour de la semaine tombe n'importe quelle date"
+      "metaDescription": "Découvrez quel jour de la semaine tombe n'importe quelle date"
     },
     "duration-converter": {
-      "name": "Convertisseur de Duree",
-      "description": "Convertissez entre les unites de temps (secondes, minutes, heures, jours, semaines, mois, annees)",
-      "metaDescription": "Convertissez les durees entre secondes, minutes, heures, jours, semaines, mois et annees avec un format lisible"
+      "name": "Convertisseur de Durée",
+      "description": "Convertissez entre les unités de temps (secondes, minutes, heures, jours, semaines, mois, années)",
+      "metaDescription": "Convertissez les durées entre secondes, minutes, heures, jours, semaines, mois et années avec un format lisible"
     },
     "rgb": {
       "name": "Convertisseur RVB",
@@ -354,19 +354,19 @@
       "metaDescription": "Convertissez les couleurs entre les formats RVB, HEX, TSL et CMJN"
     },
     "data-size": {
-      "name": "Taille de Donnees",
+      "name": "Taille de Données",
       "description": "Convertissez entre octets, Ko, Mo, Go, To et plus",
-      "metaDescription": "Convertissez les tailles de donnees entre octets, kilo-octets, mega-octets et plus"
+      "metaDescription": "Convertissez les tailles de données entre octets, kilo-octets, méga-octets et plus"
     },
     "bandwidth": {
       "name": "Convertisseur de Bande Passante",
       "description": "Convertissez Mbps en Ko/s, Go/jour, To/semaine et plus",
-      "metaDescription": "Convertissez la bande passante entre differentes unites"
+      "metaDescription": "Convertissez la bande passante entre différentes unités"
     },
     "download-calculator": {
-      "name": "Telechargement",
-      "description": "Calculez le temps de telechargement a partir de la bande passante et de la taille du fichier",
-      "metaDescription": "Calculez combien de temps prendra le telechargement d'un fichier"
+      "name": "Téléchargement",
+      "description": "Calculez le temps de téléchargement a partir de la bande passante et de la taille du fichier",
+      "metaDescription": "Calculez combien de temps prendra le téléchargement d'un fichier"
     },
     "subnet-calculator": {
       "name": "Sous-réseau Visuelle",
@@ -391,16 +391,16 @@
     "speed": {
       "name": "Convertisseur de Vitesse",
       "description": "Convertissez entre m/s, km/h, mph, noeuds et plus",
-      "metaDescription": "Convertissez la vitesse entre metres par seconde, km/h, mph et plus"
+      "metaDescription": "Convertissez la vitesse entre mètres par seconde, km/h, mph et plus"
     },
     "aspect-ratio": {
       "name": "Ratio d'Aspect",
       "description": "Calculez les ratios d'aspect a partir de la largeur et de la hauteur",
-      "metaDescription": "Calculez et convertissez les ratios d'aspect pour images et video"
+      "metaDescription": "Calculez et convertissez les ratios d'aspect pour images et vidéo"
     },
     "aspect-fit": {
       "name": "Ajustement d'Aspect",
-      "description": "Ajustez une image sur un ecran avec letterboxing",
+      "description": "Ajustez une image sur un écran avec letterboxing",
       "metaDescription": "Calculez le letterboxing et le pillarboxing pour l'ajustement d'image"
     },
     "composition": {
@@ -415,53 +415,53 @@
     },
     "dpi": {
       "name": "DPI",
-      "description": "Calculez les megapixels a partir de la taille d'impression et du DPI",
-      "metaDescription": "Calculez le DPI et la resolution pour l'impression"
+      "description": "Calculez les mégapixels a partir de la taille d'impression et du DPI",
+      "metaDescription": "Calculez le DPI et la résolution pour l'impression"
     },
     "image-filesize": {
       "name": "Taille de Fichier Image",
       "description": "Estimez la taille de fichier image pour JPEG, PNG, RAW",
-      "metaDescription": "Estimez les tailles de fichiers image pour differents formats"
+      "metaDescription": "Estimez les tailles de fichiers image pour différents formats"
     },
     "light-ev": {
-      "name": "EV de Lumiere",
-      "description": "Calculez la valeur d'exposition a partir des reglages de l'appareil",
-      "metaDescription": "Calculez la valeur d'exposition a partir des reglages de l'appareil"
+      "name": "EV de Lumière",
+      "description": "Calculez la valeur d'exposition a partir des réglages de l'appareil",
+      "metaDescription": "Calculez la valeur d'exposition a partir des réglages de l'appareil"
     },
     "megapixels": {
-      "name": "Megapixels",
-      "description": "Calculez les megapixels a partir de la largeur et de la hauteur",
-      "metaDescription": "Calculez les megapixels a partir des dimensions de l'image"
+      "name": "Mégapixels",
+      "description": "Calculez les mégapixels a partir de la largeur et de la hauteur",
+      "metaDescription": "Calculez les mégapixels a partir des dimensions de l'image"
     },
     "megapixel-aspects": {
-      "name": "Aspects Megapixels",
-      "description": "Visualisez les megapixels dans differents ratios d'aspect",
-      "metaDescription": "Visualisez les nombres de megapixels dans differents ratios d'aspect"
+      "name": "Aspects Mégapixels",
+      "description": "Visualisez les mégapixels dans différents ratios d'aspect",
+      "metaDescription": "Visualisez les nombres de mégapixels dans différents ratios d'aspect"
     },
     "portrait-distance": {
       "name": "Distance Portrait",
-      "description": "Calculez la distance de prise de vue ideale pour les portraits",
-      "metaDescription": "Calculez la distance ideale pour la photographie de portrait"
+      "description": "Calculez la distance de prise de vue idéale pour les portraits",
+      "metaDescription": "Calculez la distance idéale pour la photographie de portrait"
     },
     "star-trails": {
-      "name": "Trainee d'Etoiles",
-      "description": "Calculez le temps d'exposition pour la rotation des trainees d'etoiles",
-      "metaDescription": "Calculez les temps d'exposition pour la photographie de trainees d'etoiles"
+      "name": "Traînée d'Étoiles",
+      "description": "Calculez le temps d'exposition pour la rotation des traînées d'étoiles",
+      "metaDescription": "Calculez les temps d'exposition pour la photographie de traînées d'étoiles"
     },
     "spot-stars": {
-      "name": "Etoiles Fixes",
-      "description": "Calculez l'exposition max pour eviter les trainees d'etoiles (Regle NPF)",
-      "metaDescription": "Calculez le temps d'exposition maximum pour des etoiles nettes"
+      "name": "Étoiles Fixes",
+      "description": "Calculez l'exposition max pour éviter les traînées d'étoiles (Règle NPF)",
+      "metaDescription": "Calculez le temps d'exposition maximum pour des étoiles nettes"
     },
     "time-lapse": {
       "name": "Time Lapse",
-      "description": "Calculez l'intervalle, la duree du clip et la memoire pour time lapse",
+      "description": "Calculez l'intervalle, la durée du clip et la mémoire pour time lapse",
       "metaDescription": "Planifiez vos projets de photographie time lapse"
     },
     "focal-equivalent": {
-      "name": "Equivalent de Focale",
-      "description": "Correspondez les reglages entre differentes tailles de capteur",
-      "metaDescription": "Calculez les focales equivalentes entre differentes tailles de capteur"
+      "name": "Équivalent de Focale",
+      "description": "Correspondez les réglages entre différentes tailles de capteur",
+      "metaDescription": "Calculez les focales équivalentes entre différentes tailles de capteur"
     },
     "hyperfocal": {
       "name": "Distance Hyperfocale",
@@ -471,17 +471,17 @@
     "nd-filter": {
       "name": "Filtre ND",
       "description": "Calculez le temps d'exposition avec les filtres ND",
-      "metaDescription": "Calculez les temps d'exposition avec les filtres a densite neutre"
+      "metaDescription": "Calculez les temps d'exposition avec les filtres a densité neutre"
     },
     "golden-hour": {
-      "name": "Guide de l'Heure Doree",
-      "description": "Calculez les heures dorees selon votre emplacement",
-      "metaDescription": "Trouvez les heures dorees et bleues pour votre emplacement"
+      "name": "Guide de l'Heure Dorée",
+      "description": "Calculez les heures dorées selon votre emplacement",
+      "metaDescription": "Trouvez les heures dorées et bleues pour votre emplacement"
     },
     "cooking-units": {
-      "name": "Unites de Cuisine",
-      "description": "Convertir entre mesures metriques et imperiales avec densites d'ingredients",
-      "metaDescription": "Convertisseur d'unites de cuisine gratuit. Convertissez tasses, cuilleres a soupe, cuilleres a the en ml, grammes avec conversions de densite pour farine, sucre et plus."
+      "name": "Unités de Cuisine",
+      "description": "Convertir entre mesures métriques et impériales avec densités d'ingrédients",
+      "metaDescription": "Convertisseur d'unités de cuisine gratuit. Convertissez tasses, cuillères à soupe, cuillères à thé en ml, grammes avec conversions de densité pour farine, sucre et plus."
     },
     "exchange-rate": {
       "name": "Taux de change",
@@ -491,22 +491,22 @@
     "hash-calculator": {
       "name": "Calculateur de hash",
       "description": "Calculer les valeurs de hachage MD5, SHA-1, SHA-256, SHA-512",
-      "metaDescription": "Calculateur de hash en ligne gratuit. Generez des hachages cryptographiques MD5, SHA-1, SHA-256, SHA-512 a partir de texte."
+      "metaDescription": "Calculateur de hash en ligne gratuit. Générez des hachages cryptographiques MD5, SHA-1, SHA-256, SHA-512 a partir de texte."
     },
     "mining-calculator": {
-      "name": "Rentabilite du minage",
-      "description": "Calculer la rentabilite du minage Bitcoin selon le taux de hachage et le cout de l'electricite",
-      "metaDescription": "Calculateur gratuit de rentabilite du minage Bitcoin. Calculez les profits quotidiens, mensuels et annuels selon le taux de hachage, la consommation electrique et les couts d'electricite en CHF, EUR ou USD."
+      "name": "Rentabilité du minage",
+      "description": "Calculer la rentabilité du minage Bitcoin selon le taux de hachage et le coût de l'electricite",
+      "metaDescription": "Calculateur gratuit de rentabilité du minage Bitcoin. Calculez les profits quotidiens, mensuels et annuels selon le taux de hachage, la consommation électrique et les coûts d'electricite en CHF, EUR ou USD."
     },
     "wallet-validator": {
       "name": "Validateur de portefeuille",
       "description": "Valider les adresses de portefeuille Bitcoin, Ethereum et Litecoin",
-      "metaDescription": "Validateur d'adresse de portefeuille en ligne gratuit. Verifiez si les adresses Bitcoin, Ethereum ou Litecoin sont valides avec detection de format."
+      "metaDescription": "Validateur d'adresse de portefeuille en ligne gratuit. Vérifiez si les adresses Bitcoin, Ethereum ou Litecoin sont valides avec détection de format."
     },
     "mortgage-swiss": {
-      "name": "Calculateur hypothecaire suisse",
-      "description": "Calculez les paiements hypothecaires avec support CHF/EUR et taux suisses",
-      "metaDescription": "Calculateur hypothecaire suisse gratuit avec support CHF et EUR. Calculez les mensualites, plans d'amortissement et couts totaux."
+      "name": "Calculateur hypothécaire suisse",
+      "description": "Calculez les paiements hypothécaires avec support CHF/EUR et taux suisses",
+      "metaDescription": "Calculateur hypothécaire suisse gratuit avec support CHF et EUR. Calculez les mensualités, plans d'amortissement et coûts totaux."
     },
     "rental-yield": {
       "name": "Calculateur de rendement locatif",
@@ -514,14 +514,14 @@
       "metaDescription": "Calculateur de rendement locatif gratuit pour les investisseurs immobiliers suisses. Calculez les rendements bruts et nets."
     },
     "property-valuation": {
-      "name": "Calculateur d'evaluation immobiliere",
-      "description": "Estimez la valeur des biens immobiliers suisses avec la methode hedonique",
-      "metaDescription": "Calculateur d'evaluation immobiliere suisse gratuit. Estimez la valeur des appartements et maisons selon l'emplacement, la taille et l'etat."
+      "name": "Calculateur d'évaluation immobilière",
+      "description": "Estimez la valeur des biens immobiliers suisses avec la méthode hédonique",
+      "metaDescription": "Calculateur d'évaluation immobilière suisse gratuit. Estimez la valeur des appartements et maisons selon l'emplacement, la taille et l'état."
     },
     "sun-position": {
       "name": "Position du Soleil",
-      "description": "Calculez la position du soleil, les heures de crepuscule et les phases de lumiere pour la photographie",
-      "metaDescription": "Calculez l'altitude, l'azimut du soleil, les heures de crepuscule, l'heure doree et l'heure bleue pour la planification photo"
+      "description": "Calculez la position du soleil, les heures de crépuscule et les phases de lumière pour la photographie",
+      "metaDescription": "Calculez l'altitude, l'azimut du soleil, les heures de crépuscule, l'heure dorée et l'heure bleue pour la planification photo"
     },
     "circle-of-confusion": {
       "name": "Cercle de Confusion",
@@ -535,13 +535,13 @@
     },
     "macro-dof": {
       "name": "PdC Macro",
-      "description": "Profondeur de champ precise pour la macrophotographie",
+      "description": "Profondeur de champ précise pour la macrophotographie",
       "metaDescription": "Calculez la profondeur de champ pour la macrophotographie"
     },
     "dof-table": {
       "name": "Table PdC",
       "description": "Tableau interactif montrant la PdC a travers les ouvertures et distances",
-      "metaDescription": "Tableau de reference pour la profondeur de champ"
+      "metaDescription": "Tableau de référence pour la profondeur de champ"
     },
     "diffraction": {
       "name": "Diffraction",
@@ -555,113 +555,113 @@
     },
     "bpm": {
       "name": "BPM",
-      "description": "Convertissez BPM en Hz, longueur de mesure et durees de notes",
-      "metaDescription": "Convertissez les battements par minute en autres unites de timing musical"
+      "description": "Convertissez BPM en Hz, longueur de mesure et durées de notes",
+      "metaDescription": "Convertissez les battements par minute en autres unités de timing musical"
     },
     "video-file-size": {
-      "name": "Taille de Fichier Video",
-      "description": "Estimez la taille de fichier video a partir de la resolution et de la duree",
-      "metaDescription": "Estimez les tailles de fichiers video selon les reglages"
+      "name": "Taille de Fichier Vidéo",
+      "description": "Estimez la taille de fichier vidéo a partir de la résolution et de la durée",
+      "metaDescription": "Estimez les tailles de fichiers vidéo selon les réglages"
     },
     "audio-filesize": {
       "name": "Taille de Fichier Audio",
-      "description": "Estimez la taille de fichier audio a partir de la duree et du format",
-      "metaDescription": "Estimez les tailles de fichiers audio pour differents formats"
+      "description": "Estimez la taille de fichier audio a partir de la durée et du format",
+      "metaDescription": "Estimez les tailles de fichiers audio pour différents formats"
     },
     "common-bitrates": {
-      "name": "Reference des Debits Communs",
-      "description": "Guide de reference pour les debits ProRes, DNxHD, DCP et MPEG",
-      "metaDescription": "Guide de reference pour les debits de codecs video"
+      "name": "Référence des Débits Communs",
+      "description": "Guide de référence pour les débits ProRes, DNxHD, DCP et MPEG",
+      "metaDescription": "Guide de référence pour les débits de codecs vidéo"
     },
     "dcp-filesize": {
       "name": "Taille de Fichier DCP",
-      "description": "Calculez les tailles de fichiers Digital Cinema Package",
-      "metaDescription": "Calculez les tailles de fichiers DCP pour la distribution cinema"
+      "description": "Calculez les tailles de fichiers Digital Cinéma Package",
+      "metaDescription": "Calculez les tailles de fichiers DCP pour la distribution cinéma"
     },
     "foot-lambert": {
       "name": "Foot-Lambert",
-      "description": "Calculez la luminance de l'ecran pour la projection cinema",
-      "metaDescription": "Calculez la luminosite de l'ecran pour la projection cinema"
+      "description": "Calculez la luminance de l'écran pour la projection cinéma",
+      "metaDescription": "Calculez la luminosité de l'écran pour la projection cinéma"
     },
     "screen-size": {
-      "name": "Taille d'Ecran",
-      "description": "Calculez les dimensions d'ecran a partir de la diagonale et du ratio d'aspect",
-      "metaDescription": "Calculez les dimensions d'ecran a partir de la taille diagonale"
+      "name": "Taille d'Écran",
+      "description": "Calculez les dimensions d'écran a partir de la diagonale et du ratio d'aspect",
+      "metaDescription": "Calculez les dimensions d'écran a partir de la taille diagonale"
     },
     "video-bitrate": {
-      "name": "Debit Video",
-      "description": "Estimez le debit video base sur la resolution et le codec",
-      "metaDescription": "Calculez les debits video optimaux"
+      "name": "Débit Vidéo",
+      "description": "Estimez le débit vidéo base sur la résolution et le codec",
+      "metaDescription": "Calculez les débits vidéo optimaux"
     },
     "frame-rate": {
-      "name": "Convertisseur de Frequence d'Images",
-      "description": "Convertissez entre les frequences d'images avec les commandes ffmpeg",
-      "metaDescription": "Convertissez la video entre les frequences d'images"
+      "name": "Convertisseur de Fréquence d'Images",
+      "description": "Convertissez entre les fréquences d'images avec les commandes ffmpeg",
+      "metaDescription": "Convertissez la vidéo entre les fréquences d'images"
     },
     "url-encoder": {
       "name": "Encodeur d'URL",
-      "description": "Encodez et decodez les URLs et les caracteres speciaux",
-      "metaDescription": "Encodez et decodez les URLs et les composants URI"
+      "description": "Encodez et décodez les URLs et les caractères spéciaux",
+      "metaDescription": "Encodez et décodez les URLs et les composants URI"
     },
     "csp": {
-      "name": "Generateur CSP",
-      "description": "Generez les en-tetes Content Security Policy",
-      "metaDescription": "Generez les en-tetes Content Security Policy pour la securite web"
+      "name": "Générateur CSP",
+      "description": "Générez les en-têtes Content Security Policy",
+      "metaDescription": "Générez les en-têtes Content Security Policy pour la sécurité web"
     },
     "redirect-check": {
       "name": "Verificateur de Redirection",
-      "description": "Verifiez les chaines de redirection HTTP et les codes de statut",
-      "metaDescription": "Verifiez les chaines de redirection URL et les codes de statut HTTP"
+      "description": "Vérifiez les chaînes de redirection HTTP et les codes de statut",
+      "metaDescription": "Vérifiez les chaînes de redirection URL et les codes de statut HTTP"
     },
     "spf-check": {
       "name": "Verificateur d'Enregistrement SPF",
       "description": "Analysez les enregistrements SPF pour l'authentification email",
-      "metaDescription": "Analysez les enregistrements SPF pour la securite email"
+      "metaDescription": "Analysez les enregistrements SPF pour la sécurité email"
     },
     "https-check": {
-      "name": "Verificateur de Securite HTTPS",
-      "description": "Verifiez les en-tetes de securite et la configuration TLS",
-      "metaDescription": "Verifiez le HTTPS du site web et les en-tetes de securite"
+      "name": "Verificateur de Sécurité HTTPS",
+      "description": "Vérifiez les en-têtes de sécurité et la configuration TLS",
+      "metaDescription": "Vérifiez le HTTPS du site web et les en-têtes de sécurité"
     },
     "html-encoder": {
       "name": "Encodeur HTML",
-      "description": "Encodez et decodez les entites HTML",
-      "metaDescription": "Encodez et decodez les caracteres speciaux HTML"
+      "description": "Encodez et décodez les entités HTML",
+      "metaDescription": "Encodez et décodez les caractères spéciaux HTML"
     },
     "html-chars": {
-      "name": "Table des Caracteres HTML",
-      "description": "Parcourez et copiez les entites de caracteres HTML",
-      "metaDescription": "Guide de reference pour les entites de caracteres HTML"
+      "name": "Table des Caractères HTML",
+      "description": "Parcourez et copiez les entités de caractères HTML",
+      "metaDescription": "Guide de référence pour les entités de caractères HTML"
     },
     "emoji-chars": {
-      "name": "Table des Caracteres Emoji",
+      "name": "Table des Caractères Emoji",
       "description": "Parcourez et copiez les emoji avec les codes",
-      "metaDescription": "Parcourez et copiez les caracteres emoji"
+      "metaDescription": "Parcourez et copiez les caractères emoji"
     },
     "seo-performance": {
       "name": "Analyseur de Performance SEO",
-      "description": "Analysez les metriques SEO de la page et obtenez des recommandations",
+      "description": "Analysez les métriques SEO de la page et obtenez des recommandations",
       "metaDescription": "Analysez la performance SEO et obtenez des conseils d'optimisation"
     },
     "mortgage": {
-      "name": "Hypotheque",
-      "description": "Calculez les paiements mensuels, visualisez le calendrier d'amortissement et votre pret",
-      "metaDescription": "Calculez les paiements hypothecaires avec le calendrier d'amortissement"
+      "name": "Hypothèque",
+      "description": "Calculez les paiements mensuels, visualisez le calendrier d'amortissement et votre prêt",
+      "metaDescription": "Calculez les paiements hypothécaires avec le calendrier d'amortissement"
     },
     "compound-interest": {
-      "name": "Interets Composes",
-      "description": "Calculez les interets composes sur les investissements avec contributions regulieres",
-      "metaDescription": "Calculez la croissance des interets composes au fil du temps"
+      "name": "Intérêts Composes",
+      "description": "Calculez les intérêts composes sur les investissements avec contributions régulières",
+      "metaDescription": "Calculez la croissance des intérêts composes au fil du temps"
     },
     "loan": {
-      "name": "Pret",
-      "description": "Calculez les paiements mensuels pour prets personnels, auto ou tout type de pret",
-      "metaDescription": "Calculez les paiements et l'amortissement des prets"
+      "name": "Prêt",
+      "description": "Calculez les paiements mensuels pour prêts personnels, auto ou tout type de prêt",
+      "metaDescription": "Calculez les paiements et l'amortissement des prêts"
     },
     "retirement": {
       "name": "Retraite",
-      "description": "Planifiez votre retraite avec des projections d'epargne et de revenus",
-      "metaDescription": "Planifiez votre epargne-retraite et vos revenus"
+      "description": "Planifiez votre retraite avec des projections d'épargne et de revenus",
+      "metaDescription": "Planifiez votre épargne-retraite et vos revenus"
     },
     "tip": {
       "name": "Pourboire",
@@ -669,9 +669,9 @@
       "metaDescription": "Calculez les pourboires et partagez les additions facilement"
     },
     "savings-goal": {
-      "name": "Objectif d'Epargne",
-      "description": "Calculez le temps necessaire pour atteindre votre objectif d'epargne",
-      "metaDescription": "Planifiez votre epargne et atteignez vos objectifs financiers"
+      "name": "Objectif d'Épargne",
+      "description": "Calculez le temps nécessaire pour atteindre votre objectif d'épargne",
+      "metaDescription": "Planifiez votre épargne et atteignez vos objectifs financiers"
     },
     "inflation": {
       "name": "Inflation",
@@ -684,9 +684,9 @@
       "metaDescription": "Calculez vos rendements d'investissement"
     },
     "break-even": {
-      "name": "Seuil de Rentabilite",
-      "description": "Calculez le seuil de rentabilite de votre entreprise",
-      "metaDescription": "Trouvez le seuil de rentabilite de votre entreprise"
+      "name": "Seuil de Rentabilité",
+      "description": "Calculez le seuil de rentabilité de votre entreprise",
+      "metaDescription": "Trouvez le seuil de rentabilité de votre entreprise"
     },
     "profit-margin": {
       "name": "Marge Beneficiaire",
@@ -695,7 +695,7 @@
     },
     "discount": {
       "name": "Remise",
-      "description": "Calculez les remises, prix de vente et economies",
+      "description": "Calculez les remises, prix de vente et économies",
       "metaDescription": "Calculez les remises et prix de vente"
     },
     "currency": {
@@ -704,44 +704,44 @@
       "metaDescription": "Convertissez les devises avec les taux de change"
     },
     "auto-loan": {
-      "name": "Pret Auto",
-      "description": "Calculez les paiements, interets et cout total de votre pret auto",
-      "metaDescription": "Calculez vos mensualites et le cout total de votre pret auto"
+      "name": "Prêt Auto",
+      "description": "Calculez les paiements, intérêts et coût total de votre prêt auto",
+      "metaDescription": "Calculez vos mensualités et le coût total de votre prêt auto"
     },
     "personal-loan": {
-      "name": "Pret Personnel",
-      "description": "Calculez les paiements de pret personnel avec frais et TAE",
-      "metaDescription": "Calculez les paiements de pret personnel incluant les frais"
+      "name": "Prêt Personnel",
+      "description": "Calculez les paiements de prêt personnel avec frais et TAE",
+      "metaDescription": "Calculez les paiements de prêt personnel incluant les frais"
     },
     "student-loan": {
-      "name": "Pret Etudiant",
-      "description": "Calculez les paiements de pret etudiant avec periode de grace",
-      "metaDescription": "Calculez les paiements et echeanciers de pret etudiant"
+      "name": "Prêt Étudiant",
+      "description": "Calculez les paiements de prêt étudiant avec période de grâce",
+      "metaDescription": "Calculez les paiements et echeanciers de prêt étudiant"
     },
     "home-equity": {
-      "name": "Valeur Nette Immobiliere",
-      "description": "Calculez les paiements de pret sur valeur domiciliaire ou HELOC",
-      "metaDescription": "Calculez les paiements de pret sur valeur domiciliaire"
+      "name": "Valeur Nette Immobilière",
+      "description": "Calculez les paiements de prêt sur valeur domiciliaire ou HELOC",
+      "metaDescription": "Calculez les paiements de prêt sur valeur domiciliaire"
     },
     "debt-payoff": {
       "name": "Remboursement de Dette",
-      "description": "Calculez le temps de remboursement avec des paiements supplementaires",
-      "metaDescription": "Calculez le temps de remboursement et les economies avec des paiements supplementaires"
+      "description": "Calculez le temps de remboursement avec des paiements supplémentaires",
+      "metaDescription": "Calculez le temps de remboursement et les économies avec des paiements supplémentaires"
     },
     "credit-card": {
-      "name": "Carte de Credit",
-      "description": "Calculez le temps de remboursement et les interets de carte de credit",
-      "metaDescription": "Calculez le temps de remboursement et le cout total des interets de carte"
+      "name": "Carte de Crédit",
+      "description": "Calculez le temps de remboursement et les intérêts de carte de crédit",
+      "metaDescription": "Calculez le temps de remboursement et le coût total des intérêts de carte"
     },
     "down-payment": {
       "name": "Apport Personnel",
-      "description": "Calculez combien epargner pour un apport personnel",
-      "metaDescription": "Calculez l'epargne mensuelle necessaire pour votre objectif d'apport"
+      "description": "Calculez combien épargner pour un apport personnel",
+      "metaDescription": "Calculez l'épargne mensuelle nécessaire pour votre objectif d'apport"
     },
     "retirement-401k": {
       "name": "401(k)",
-      "description": "Calculez l'epargne retraite avec abondement employeur",
-      "metaDescription": "Calculez l'epargne retraite 401k avec abondement et projections"
+      "description": "Calculez l'épargne retraite avec abondement employeur",
+      "metaDescription": "Calculez l'épargne retraite 401k avec abondement et projections"
     },
     "ira-calculator": {
       "name": "IRA",
@@ -751,7 +751,7 @@
     "bond-calculator": {
       "name": "Obligations",
       "description": "Calculez les prix, rendements et retours des obligations",
-      "metaDescription": "Calculez le prix des obligations, le rendement actuel et le rendement a echeance"
+      "metaDescription": "Calculez le prix des obligations, le rendement actuel et le rendement a échéance"
     },
     "annuity-calculator": {
       "name": "Rente",
@@ -760,33 +760,33 @@
     },
     "body-fat": {
       "name": "Masse Grasse",
-      "description": "Calculez le pourcentage de graisse corporelle avec la methode US Navy",
-      "metaDescription": "Calculez votre pourcentage de graisse corporelle avec la methode US Navy"
+      "description": "Calculez le pourcentage de graisse corporelle avec la méthode US Navy",
+      "metaDescription": "Calculez votre pourcentage de graisse corporelle avec la méthode US Navy"
     },
     "lean-body-mass": {
       "name": "Masse Maigre",
       "description": "Calculez la masse maigre avec plusieurs formules",
-      "metaDescription": "Calculez votre masse maigre (masse sans graisse) avec plusieurs formules medicales"
+      "metaDescription": "Calculez votre masse maigre (masse sans graisse) avec plusieurs formules médicales"
     },
     "body-surface-area": {
       "name": "Surface Corporelle",
-      "description": "Calculez la SC avec plusieurs formules medicales",
-      "metaDescription": "Calculez la surface corporelle pour le dosage medical avec plusieurs formules"
+      "description": "Calculez la SC avec plusieurs formules médicales",
+      "metaDescription": "Calculez la surface corporelle pour le dosage médical avec plusieurs formules"
     },
     "ideal-weight": {
-      "name": "Poids Ideal",
-      "description": "Calculez le poids ideal avec plusieurs formules",
-      "metaDescription": "Calculez votre poids ideal avec les formules Robinson, Miller, Devine et Hamwi"
+      "name": "Poids Idéal",
+      "description": "Calculez le poids idéal avec plusieurs formules",
+      "metaDescription": "Calculez votre poids idéal avec les formules Robinson, Miller, Devine et Hamwi"
     },
     "bmr-calculator": {
-      "name": "Metabolisme Basal",
-      "description": "Calculez le metabolisme basal pour planifier vos calories",
-      "metaDescription": "Calculez votre metabolisme basal avec Harris-Benedict et Mifflin-St Jeor"
+      "name": "Métabolisme Basal",
+      "description": "Calculez le métabolisme basal pour planifier vos calories",
+      "metaDescription": "Calculez votre métabolisme basal avec Harris-Benedict et Mifflin-St Jeor"
     },
     "tdee-calculator": {
       "name": "TDEE",
-      "description": "Calculez la depense energetique totale quotidienne",
-      "metaDescription": "Calculez votre depense energetique totale selon votre niveau d'activite"
+      "description": "Calculez la dépense énergétique totale quotidienne",
+      "metaDescription": "Calculez votre dépense énergétique totale selon votre niveau d'activité"
     },
     "calorie-calculator": {
       "name": "Calories",
@@ -794,89 +794,89 @@
       "metaDescription": "Calculez vos besoins caloriques et macros pour perdre ou prendre du poids"
     },
     "calories-burned": {
-      "name": "Calories Brulees",
-      "description": "Calculez les calories brulees pendant diverses activites",
-      "metaDescription": "Calculez les calories brulees pendant l'exercice avec les valeurs MET"
+      "name": "Calories Brûlées",
+      "description": "Calculez les calories brûlées pendant diverses activités",
+      "metaDescription": "Calculez les calories brûlées pendant l'exercice avec les valeurs MET"
     },
     "target-heart-rate": {
-      "name": "Frequence Cardiaque Cible",
-      "description": "Calculez les zones de frequence cardiaque pour l'exercice",
-      "metaDescription": "Calculez vos zones de frequence cardiaque pour bruler les graisses et le cardio"
+      "name": "Fréquence Cardiaque Cible",
+      "description": "Calculez les zones de fréquence cardiaque pour l'exercice",
+      "metaDescription": "Calculez vos zones de fréquence cardiaque pour brûler les graisses et le cardio"
     },
     "one-rep-max": {
       "name": "1RM",
-      "description": "Calculez votre maximum a une repetition a partir de charges sous-maximales",
+      "description": "Calculez votre maximum à une répétition à partir de charges sous-maximales",
       "metaDescription": "Calculez votre 1RM avec diverses formules a partir de vos charges sous-maximales"
     },
     "pace-calculator": {
       "name": "Allure",
-      "description": "Calculez l'allure de course, les temps intermediaires et les predictions de temps",
-      "metaDescription": "Calculez l'allure de course, les temps intermediaires et predisez les temps de course"
+      "description": "Calculez l'allure de course, les temps intermediaires et les prédictions de temps",
+      "metaDescription": "Calculez l'allure de course, les temps intermediaires et prédisez les temps de course"
     },
     "macro-calculator": {
       "name": "Macros",
       "description": "Calculez vos besoins quotidiens en macronutriments",
-      "metaDescription": "Calculez vos cibles de proteines, glucides et lipides selon vos objectifs"
+      "metaDescription": "Calculez vos cibles de protéines, glucides et lipides selon vos objectifs"
     },
     "bac-calculator": {
       "name": "Taux d'Alcoolemie",
-      "description": "Estimez votre taux d'alcoolemie et le temps d'elimination",
-      "metaDescription": "Calculez votre taux d'alcool dans le sang et le temps d'elimination"
+      "description": "Estimez votre taux d'alcoolemie et le temps d'élimination",
+      "metaDescription": "Calculez votre taux d'alcool dans le sang et le temps d'élimination"
     },
     "due-date": {
       "name": "Date d'Accouchement",
-      "description": "Calculez la date d'accouchement prevue de grossesse",
-      "metaDescription": "Calculez la date d'accouchement avec differentes methodes"
+      "description": "Calculez la date d'accouchement prévue de grossesse",
+      "metaDescription": "Calculez la date d'accouchement avec différentes méthodes"
     },
     "ovulation-calculator": {
       "name": "Ovulation",
-      "description": "Predisez l'ovulation et la fenetre de fertilite",
-      "metaDescription": "Predisez vos jours d'ovulation et votre fenetre de fertilite"
+      "description": "Prédisez l'ovulation et la fenêtre de fertilité",
+      "metaDescription": "Prédisez vos jours d'ovulation et votre fenêtre de fertilité"
     },
     "pregnancy-weight-gain": {
       "name": "Prise de Poids Grossesse",
-      "description": "Calculez la prise de poids recommandee pendant la grossesse",
+      "description": "Calculez la prise de poids recommandée pendant la grossesse",
       "metaDescription": "Calculez la prise de poids saine pendant la grossesse selon votre IMC"
     },
     "gfr-calculator": {
       "name": "DFG",
-      "description": "Calculez le debit de filtration glomerulaire pour la fonction renale",
-      "metaDescription": "Calculez votre DFG pour evaluer la fonction renale"
+      "description": "Calculez le débit de filtration glomérulaire pour la fonction rénale",
+      "metaDescription": "Calculez votre DFG pour évaluer la fonction rénale"
     },
     "body-type": {
       "name": "Type Corporel",
-      "description": "Determinez votre somatotype (ecto, meso, endomorphe)",
-      "metaDescription": "Decouvrez votre type corporel et recevez des conseils d'entrainement personnalises"
+      "description": "Déterminez votre somatotype (ecto, meso, endomorphe)",
+      "metaDescription": "Découvrez votre type corporel et recevez des conseils d'entraînement personnalises"
     },
     "healthy-weight": {
-      "name": "Poids Sante",
+      "name": "Poids Santé",
       "description": "Trouvez votre plage de poids saine selon votre taille",
       "metaDescription": "Calculez votre plage de poids saine selon votre taille"
     },
     "protein-calculator": {
-      "name": "Proteines",
-      "description": "Calculez vos besoins quotidiens en proteines",
-      "metaDescription": "Calculez vos besoins en proteines selon vos objectifs et activite"
+      "name": "Protéines",
+      "description": "Calculez vos besoins quotidiens en protéines",
+      "metaDescription": "Calculez vos besoins en protéines selon vos objectifs et activité"
     },
     "water-intake": {
       "name": "Hydratation",
       "description": "Calculez vos besoins quotidiens en eau",
-      "metaDescription": "Calculez la quantite d'eau a boire chaque jour"
+      "metaDescription": "Calculez la quantité d'eau a boire chaque jour"
     },
     "sleep-calculator": {
       "name": "Sommeil",
       "description": "Trouvez les heures optimales de coucher et de lever",
-      "metaDescription": "Calculez les heures de sommeil et reveil optimales selon les cycles"
+      "metaDescription": "Calculez les heures de sommeil et réveil optimales selon les cycles"
     },
     "army-body-fat": {
-      "name": "Masse Grasse Armee US",
-      "description": "Calculez la masse grasse avec la methode du ruban de l'armee americaine",
-      "metaDescription": "Calculez votre pourcentage de masse grasse selon les normes de l'armee US"
+      "name": "Masse Grasse Armée US",
+      "description": "Calculez la masse grasse avec la méthode du ruban de l'armée americaine",
+      "metaDescription": "Calculez votre pourcentage de masse grasse selon les normes de l'armée US"
     },
     "period-calculator": {
-      "name": "Regles",
-      "description": "Suivez votre cycle menstruel et predisez les prochaines regles",
-      "metaDescription": "Suivez et predisez votre cycle menstruel"
+      "name": "Règles",
+      "description": "Suivez votre cycle menstruel et prédisez les prochaines règles",
+      "metaDescription": "Suivez et prédisez votre cycle menstruel"
     },
     "fat-intake": {
       "name": "Lipides",
@@ -890,38 +890,38 @@
     },
     "basic-calculator": {
       "name": "Base",
-      "description": "Effectuez des calculs arithmetiques avec expressions",
-      "metaDescription": "Calculatrice en ligne gratuite pour operations arithmetiques et expressions"
+      "description": "Effectuez des calculs arithmétiques avec expressions",
+      "metaDescription": "Calculatrice en ligne gratuite pour opérations arithmétiques et expressions"
     },
     "fraction-calculator": {
       "name": "Fractions",
       "description": "Additionnez, soustrayez, multipliez, divisez et simplifiez les fractions",
-      "metaDescription": "Calculez les fractions avec solutions detaillees et nombres mixtes"
+      "metaDescription": "Calculez les fractions avec solutions détaillées et nombres mixtes"
     },
     "percentage-calculator": {
       "name": "Pourcentage",
-      "description": "Calculez les pourcentages, variations et differences",
-      "metaDescription": "Calculez les pourcentages, variations et differences en pourcentage"
+      "description": "Calculez les pourcentages, variations et différences",
+      "metaDescription": "Calculez les pourcentages, variations et différences en pourcentage"
     },
     "percent-error": {
       "name": "Erreur en Pourcentage",
-      "description": "Calculez l'erreur entre valeurs experimentales et reelles",
-      "metaDescription": "Calculez l'erreur en pourcentage pour experiences scientifiques"
+      "description": "Calculez l'erreur entre valeurs expérimentales et réelles",
+      "metaDescription": "Calculez l'erreur en pourcentage pour expériences scientifiques"
     },
     "rounding-calculator": {
       "name": "Arrondissement",
-      "description": "Arrondissez les nombres avec differentes methodes et precisions",
-      "metaDescription": "Arrondissez aux decimales, chiffres significatifs ou precision personnalisee"
+      "description": "Arrondissez les nombres avec différentes méthodes et précisions",
+      "metaDescription": "Arrondissez aux décimales, chiffres significatifs ou précision personnalisée"
     },
     "average-calculator": {
       "name": "Moyenne",
-      "description": "Calculez moyenne, mediane, mode et autres moyennes",
-      "metaDescription": "Calculez moyenne arithmetique, ponderee, geometrique et harmonique"
+      "description": "Calculez moyenne, médiane, mode et autres moyennes",
+      "metaDescription": "Calculez moyenne arithmétique, pondérée, géométrique et harmonique"
     },
     "long-division": {
       "name": "Division Longue",
-      "description": "Effectuez une division longue avec solution etape par etape",
-      "metaDescription": "Apprenez la division longue avec solutions detaillees et restes"
+      "description": "Effectuez une division longue avec solution étape par étape",
+      "metaDescription": "Apprenez la division longue avec solutions détaillées et restes"
     },
     "exponent-calculator": {
       "name": "Exposants",
@@ -930,18 +930,18 @@
     },
     "root-calculator": {
       "name": "Racines",
-      "description": "Calculez racines carrees, cubiques et niemes",
-      "metaDescription": "Calculez racines carrees, cubiques et toute racine nieme"
+      "description": "Calculez racines carrées, cubiques et niemes",
+      "metaDescription": "Calculez racines carrées, cubiques et toute racine nieme"
     },
     "logarithm-calculator": {
       "name": "Logarithmes",
       "description": "Calculez les logarithmes avec n'importe quelle base",
-      "metaDescription": "Calculez logarithmes base 10, logarithme naturel ou base personnalisee"
+      "metaDescription": "Calculez logarithmes base 10, logarithme naturel ou base personnalisée"
     },
     "quadratic-calculator": {
       "name": "Formule Quadratique",
-      "description": "Resolvez les equations quadratiques et trouvez les racines",
-      "metaDescription": "Resolvez equations quadratiques avec solutions detaillees"
+      "description": "Résolvez les équations quadratiques et trouvez les racines",
+      "metaDescription": "Résolvez équations quadratiques avec solutions détaillées"
     },
     "factor-calculator": {
       "name": "Facteurs",
@@ -970,38 +970,38 @@
     },
     "triangle-calculator": {
       "name": "Triangle",
-      "description": "Calculez les proprietes du triangle a partir des cotes et angles",
-      "metaDescription": "Calculez aire, perimetre, angles et cotes d'un triangle"
+      "description": "Calculez les propriétés du triangle a partir des cotes et angles",
+      "metaDescription": "Calculez aire, périmètre, angles et cotes d'un triangle"
     },
     "right-triangle": {
       "name": "Triangle Rectangle",
       "description": "Calculez les cotes et angles d'un triangle rectangle",
-      "metaDescription": "Calculez dimensions d'un triangle rectangle avec trigonometrie"
+      "metaDescription": "Calculez dimensions d'un triangle rectangle avec trigonométrie"
     },
     "pythagorean-calculator": {
-      "name": "Theoreme de Pythagore",
-      "description": "Calculez le cote manquant avec le theoreme de Pythagore",
+      "name": "Théorème de Pythagore",
+      "description": "Calculez le cote manquant avec le théorème de Pythagore",
       "metaDescription": "Trouvez le cote manquant d'un triangle rectangle avec Pythagore"
     },
     "circle-calculator": {
       "name": "Cercle",
-      "description": "Calculez les proprietes du cercle a partir du rayon, diametre ou circonference",
-      "metaDescription": "Calculez aire, circonference, diametre et rayon d'un cercle"
+      "description": "Calculez les propriétés du cercle a partir du rayon, diamètre ou circonference",
+      "metaDescription": "Calculez aire, circonference, diamètre et rayon d'un cercle"
     },
     "area-calculator": {
       "name": "Aire",
       "description": "Calculez l'aire de diverses formes",
-      "metaDescription": "Calculez aire de rectangle, carre, cercle, triangle, trapeze et plus"
+      "metaDescription": "Calculez aire de rectangle, carre, cercle, triangle, trapèze et plus"
     },
     "surface-area-calculator": {
       "name": "Surface",
       "description": "Calculez la surface des formes 3D",
-      "metaDescription": "Calculez surface de cube, sphere, cylindre, cone et pyramide"
+      "metaDescription": "Calculez surface de cube, sphère, cylindre, cône et pyramide"
     },
     "volume-calculator": {
       "name": "Volume",
       "description": "Calculez le volume des formes 3D",
-      "metaDescription": "Calculez volume de cube, sphere, cylindre, cone, prisme et plus"
+      "metaDescription": "Calculez volume de cube, sphère, cylindre, cône, prisme et plus"
     },
     "moment-of-inertia": {
       "name": "Calculateur de Moment d'Inertie",
@@ -1114,37 +1114,37 @@
     },
     "slope-calculator": {
       "name": "Pente",
-      "description": "Calculez pente, equation et angle d'une droite",
-      "metaDescription": "Calculez pente, ordonnee a l'origine et equation lineaire"
+      "description": "Calculez pente, équation et angle d'une droite",
+      "metaDescription": "Calculez pente, ordonnée a l'origine et équation linéaire"
     },
     "standard-deviation": {
-      "name": "Ecart Type",
-      "description": "Calculez ecart type et variance",
-      "metaDescription": "Calculez ecart type de population et echantillon, variance et moyenne"
+      "name": "Écart Type",
+      "description": "Calculez écart type et variance",
+      "metaDescription": "Calculez écart type de population et échantillon, variance et moyenne"
     },
     "statistics-calculator": {
       "name": "Statistique",
-      "description": "Calculez des statistiques completes pour un ensemble de donnees",
-      "metaDescription": "Calculez moyenne, mediane, mode, quartiles, asymetrie et aplatissement"
+      "description": "Calculez des statistiques complètes pour un ensemble de données",
+      "metaDescription": "Calculez moyenne, médiane, mode, quartiles, asymétrie et aplatissement"
     },
     "probability-calculator": {
-      "name": "Probabilite",
-      "description": "Calculez la probabilite d'evenements et combinaisons",
-      "metaDescription": "Calculez probabilite d'evenements, probabilite conditionnelle et Bayes"
+      "name": "Probabilité",
+      "description": "Calculez la probabilité d'événements et combinaisons",
+      "metaDescription": "Calculez probabilité d'événements, probabilité conditionnelle et Bayes"
     },
     "sample-size": {
-      "name": "Taille d'Echantillon",
-      "description": "Calculez la taille d'echantillon requise pour sondages et etudes",
-      "metaDescription": "Calculez taille d'echantillon avec niveau de confiance et marge d'erreur"
+      "name": "Taille d'Échantillon",
+      "description": "Calculez la taille d'échantillon requise pour sondages et études",
+      "metaDescription": "Calculez taille d'échantillon avec niveau de confiance et marge d'erreur"
     },
     "z-score-calculator": {
       "name": "Score Z",
-      "description": "Calculez le score Z et probabilites de distribution normale",
-      "metaDescription": "Calculez score Z et trouvez probabilites de la distribution normale"
+      "description": "Calculez le score Z et probabilités de distribution normale",
+      "metaDescription": "Calculez score Z et trouvez probabilités de la distribution normale"
     },
     "p-value-calculator": {
       "name": "P-Valeur",
-      "description": "Calculez les p-valeurs pour tests d'hypotheses statistiques",
+      "description": "Calculez les p-valeurs pour tests d'hypothèses statistiques",
       "metaDescription": "Calculez p-valeurs a partir de scores z, t, chi-carre et F"
     },
     "confidence-interval": {
@@ -1154,68 +1154,68 @@
     },
     "permutation-combination": {
       "name": "Permutations et Combinaisons",
-      "description": "Calculez permutations et combinaisons avec ou sans repetition",
-      "metaDescription": "Calculez nPr et nCr pour problemes de denombrement"
+      "description": "Calculez permutations et combinaisons avec ou sans répétition",
+      "metaDescription": "Calculez nPr et nCr pour problèmes de dénombrement"
     },
     "ratio-calculator": {
       "name": "Ratio",
-      "description": "Calculez et simplifiez les ratios, trouvez les equivalents",
-      "metaDescription": "Simplifiez ratios, trouvez ratios equivalents et proportions"
+      "description": "Calculez et simplifiez les ratios, trouvez les équivalents",
+      "metaDescription": "Simplifiez ratios, trouvez ratios équivalents et proportions"
     },
     "binary-calculator": {
       "name": "Binaire",
-      "description": "Convertissez et effectuez des operations en binaire",
-      "metaDescription": "Convertissez entre binaire, decimal, octal et hexadecimal"
+      "description": "Convertissez et effectuez des opérations en binaire",
+      "metaDescription": "Convertissez entre binaire, décimal, octal et hexadécimal"
     },
     "hex-calculator": {
-      "name": "Hexadecimal",
-      "description": "Convertissez et calculez en hexadecimal",
-      "metaDescription": "Convertissez et effectuez operations arithmetiques en hexadecimal"
+      "name": "Hexadécimal",
+      "description": "Convertissez et calculez en hexadécimal",
+      "metaDescription": "Convertissez et effectuez opérations arithmétiques en hexadécimal"
     },
     "scientific-notation": {
       "name": "Notation Scientifique",
-      "description": "Convertissez vers/depuis la notation scientifique et effectuez des operations",
-      "metaDescription": "Convertissez nombres en notation scientifique et effectuez operations"
+      "description": "Convertissez vers/depuis la notation scientifique et effectuez des opérations",
+      "metaDescription": "Convertissez nombres en notation scientifique et effectuez opérations"
     },
     "big-number": {
       "name": "Grands Nombres",
-      "description": "Effectuez des operations sur des entiers arbitrairement grands",
-      "metaDescription": "Calculez avec de tres grands nombres au-dela des limites standard"
+      "description": "Effectuez des opérations sur des entiers arbitrairement grands",
+      "metaDescription": "Calculez avec de très grands nombres au-delà des limites standard"
     },
     "number-sequence": {
-      "name": "Suites Numeriques",
-      "description": "Analysez et generez des suites arithmetiques, geometriques et de Fibonacci",
-      "metaDescription": "Trouvez des motifs dans les suites et generez des series"
+      "name": "Suites Numériques",
+      "description": "Analysez et générez des suites arithmétiques, géométriques et de Fibonacci",
+      "metaDescription": "Trouvez des motifs dans les suites et générez des séries"
     },
     "matrix-calculator": {
       "name": "Matrices",
-      "description": "Effectuez operations matricielles: addition, multiplication, transposee, determinant",
-      "metaDescription": "Calculez addition, multiplication, determinant, inverse et transposee de matrices"
+      "description": "Effectuez opérations matricielles: addition, multiplication, transposée, déterminant",
+      "metaDescription": "Calculez addition, multiplication, déterminant, inverse et transposée de matrices"
     },
     "half-life-calculator": {
       "name": "Demi-Vie",
-      "description": "Calculez la desintegration radioactive et quantite restante",
-      "metaDescription": "Calculez desintegration radioactive, quantite restante et datation carbone"
+      "description": "Calculez la désintégration radioactive et quantité restante",
+      "metaDescription": "Calculez désintégration radioactive, quantité restante et datation carbone"
     },
     "distance-calculator": {
       "name": "Distance",
       "description": "Calculez distances entre points en 2D, 3D et sur Terre",
-      "metaDescription": "Calculez distance euclidienne, Manhattan et distances geographiques"
+      "metaDescription": "Calculez distance euclidienne, Manhattan et distances géographiques"
     },
     "random-number": {
-      "name": "Generateur de Nombres Aleatoires",
-      "description": "Generez des nombres aleatoires avec diverses distributions",
-      "metaDescription": "Generez nombres aleatoires, lancez des des et melangez des listes"
+      "name": "Générateur de Nombres Aléatoires",
+      "description": "Générez des nombres aléatoires avec diverses distributions",
+      "metaDescription": "Générez nombres aléatoires, lancez des des et mélangez des listes"
     },
     "tcp-throughput": {
-      "name": "Debit TCP",
-      "description": "Calculez le debit TCP theorique avec la formule de Mathis",
-      "metaDescription": "Calculez le debit TCP maximum base sur MSS, RTT et taux de perte de paquets"
+      "name": "Débit TCP",
+      "description": "Calculez le débit TCP théorique avec la formule de Mathis",
+      "metaDescription": "Calculez le débit TCP maximum base sur MSS, RTT et taux de perte de paquets"
     },
     "bandwidth-delay-product": {
-      "name": "Produit Bande Passante-Delai",
+      "name": "Produit Bande Passante-Délai",
       "description": "Calculez le BDP et la taille optimale du tampon TCP",
-      "metaDescription": "Calculez le produit bande passante-delai et la taille de fenetre TCP requise"
+      "metaDescription": "Calculez le produit bande passante-délai et la taille de fenêtre TCP requise"
     },
     "bb-credit-calculator": {
       "name": "Calculateur de crédits BB",
@@ -1228,39 +1228,39 @@
       "metaDescription": "Convertisseur de latence réseau gratuit. Convertissez les temps de ping entre secondes, millisecondes, microsecondes et nanosecondes."
     },
     "food-cost": {
-      "name": "Calculateur de cout alimentaire",
-      "description": "Calculer le cout total de la recette et le cout par portion a partir des prix des ingredients",
-      "metaDescription": "Calculateur de cout alimentaire gratuit. Calculez le cout des recettes, le cout par portion et la repartition des depenses en ingredients."
+      "name": "Calculateur de coût alimentaire",
+      "description": "Calculer le coût total de la recette et le coût par portion a partir des prix des ingrédients",
+      "metaDescription": "Calculateur de coût alimentaire gratuit. Calculez le coût des recettes, le coût par portion et la répartition des dépenses en ingrédients."
     },
     "recipe-scaler": {
-      "name": "Mise a l'echelle de recette",
-      "description": "Mettre a l'echelle les ingredients avec des ajustements intelligents pour le sel, les epices et les agents levants",
-      "metaDescription": "Mise a l'echelle de recettes gratuite. Doublez ou divisez par deux les recettes avec une mise a l'echelle intelligente."
+      "name": "Mise a l'échelle de recette",
+      "description": "Mettre a l'échelle les ingrédients avec des ajustements intelligents pour le sel, les épices et les agents levants",
+      "metaDescription": "Mise a l'échelle de recettes gratuite. Doublez ou divisez par deux les recettes avec une mise a l'échelle intelligente."
     },
     "nutrition-calculator": {
       "name": "Calculateur nutritionnel",
-      "description": "Calculer les calories, les macros et les valeurs nutritionnelles des aliments selectionnes",
-      "metaDescription": "Calculateur nutritionnel gratuit. Suivez les calories, proteines, glucides, lipides et autres nutriments."
+      "description": "Calculer les calories, les macros et les valeurs nutritionnelles des aliments sélectionnés",
+      "metaDescription": "Calculateur nutritionnel gratuit. Suivez les calories, protéines, glucides, lipides et autres nutriments."
     },
     "fuel-efficiency": {
       "name": "Calculateur de consommation de carburant",
-      "description": "Calculez la consommation en L/100km, km/L et MPG avec estimations de trajet et couts",
-      "metaDescription": "Calculateur gratuit de consommation de carburant - conversions L/100km, km/L, MPG, carburant necessaire et estimation des couts annuels."
+      "description": "Calculez la consommation en L/100km, km/L et MPG avec estimations de trajet et coûts",
+      "metaDescription": "Calculateur gratuit de consommation de carburant - conversions L/100km, km/L, MPG, carburant nécessaire et estimation des coûts annuels."
     },
     "vehicle-financing": {
-      "name": "Calculateur de financement vehicule",
-      "description": "Calculez les paiements de pret auto et de leasing avec comparaison achat vs location (CHF/EUR)",
-      "metaDescription": "Calculateur gratuit de financement vehicule - prets auto, leasing et comparaison achat vs location. Support CHF et EUR avec TVA suisse."
+      "name": "Calculateur de financement véhicule",
+      "description": "Calculez les paiements de prêt auto et de leasing avec comparaison achat vs location (CHF/EUR)",
+      "metaDescription": "Calculateur gratuit de financement véhicule - prêts auto, leasing et comparaison achat vs location. Support CHF et EUR avec TVA suisse."
     },
     "tire-sizing": {
       "name": "Calculateur de dimension de pneu",
-      "description": "Calculez les dimensions des pneus, comparez les tailles et verifiez l'erreur du compteur de vitesse",
-      "metaDescription": "Calculateur gratuit de dimension de pneu - dimensions, comparaison, erreur du compteur. Supporte la notation metrique europeenne."
+      "description": "Calculez les dimensions des pneus, comparez les tailles et vérifiez l'erreur du compteur de vitesse",
+      "metaDescription": "Calculateur gratuit de dimension de pneu - dimensions, comparaison, erreur du compteur. Supporte la notation métrique européenne."
     },
     "maintenance-intervals": {
       "name": "Calculateur d'intervalles d'entretien",
-      "description": "Suivez les plannings d'entretien du vehicule et calculez les prochaines echeances avec rappels MFK suisses",
-      "metaDescription": "Calculateur gratuit d'entretien vehicule - suivez les vidanges, filtres, freins et inspections MFK suisses. Intervalles en km."
+      "description": "Suivez les plannings d'entretien du véhicule et calculez les prochaines échéances avec rappels MFK suisses",
+      "metaDescription": "Calculateur gratuit d'entretien véhicule - suivez les vidanges, filtres, freins et inspections MFK suisses. Intervalles en km."
     },
     "column-buckling": {
       "name": "Calculateur de flambage de colonne",
@@ -1312,11 +1312,11 @@
     "labels": {
       "value": "Valeur",
       "amount": "Montant",
-      "result": "Resultat",
+      "result": "Résultat",
       "from": "De",
       "to": "A",
       "date": "Date",
-      "startDate": "Date de Debut",
+      "startDate": "Date de Début",
       "endDate": "Date de Fin",
       "birthDate": "Date de Naissance",
       "zodiacSign": "Signe du Zodiaque",
@@ -1332,16 +1332,16 @@
       "seconds": "Secondes",
       "humanReadable": "Format Lisible",
       "timezone": "Fuseau Horaire",
-      "operation": "Operation",
+      "operation": "Opération",
       "add": "Ajouter",
       "subtract": "Soustraire",
       "homePrice": "Prix du Logement",
       "downPayment": "Acompte",
-      "loanAmount": "Montant du Pret",
-      "interestRate": "Taux d'Interet",
-      "loanTerm": "Duree du Pret",
+      "loanAmount": "Montant du Prêt",
+      "interestRate": "Taux d'Intérêt",
+      "loanTerm": "Durée du Prêt",
       "monthlyPayment": "Paiement Mensuel",
-      "totalInterest": "Interets Totaux",
+      "totalInterest": "Intérêts Totaux",
       "totalPayment": "Paiement Total",
       "principal": "Capital",
       "interest": "Intérêts",
@@ -1354,14 +1354,14 @@
       "results": "Résultats",
       "initialAmount": "Montant Initial",
       "contribution": "Contribution",
-      "compoundFrequency": "Frequence de Capitalisation",
+      "compoundFrequency": "Fréquence de Capitalisation",
       "currentAge": "Age Actuel",
       "retirementAge": "Age de la Retraite",
-      "currentSavings": "Epargne Actuelle",
-      "monthlySavings": "Epargne Mensuelle",
+      "currentSavings": "Épargne Actuelle",
+      "monthlySavings": "Épargne Mensuelle",
       "expectedReturn": "Rendement Attendu",
       "salary": "Salaire",
-      "payFrequency": "Frequence de Paiement",
+      "payFrequency": "Fréquence de Paiement",
       "seoTitleLength": "Longueur du titre",
       "seoDescriptionLength": "Longueur de la description",
       "seoH1Tags": "Balises H1",
@@ -1401,8 +1401,8 @@
       "timePM": "PM",
       "filingStatus": "Statut Fiscal",
       "state": "Canton",
-      "preTaxDeductions": "Deductions Avant Impots",
-      "postTaxDeductions": "Deductions Apres Impots",
+      "preTaxDeductions": "Déductions Avant Impôts",
+      "postTaxDeductions": "Déductions Après Impôts",
       "gender": "Sexe",
       "male": "Homme",
       "female": "Femme",
@@ -1419,21 +1419,21 @@
       "small": "Petite",
       "medium": "Moyenne",
       "large": "Grande",
-      "activityLevel": "Niveau d'Activite",
-      "sedentary": "Sedentaire (peu ou pas d'exercice)",
-      "light": "Leger (exercice 1-3 jours/semaine)",
-      "moderate": "Modere (exercice 3-5 jours/semaine)",
+      "activityLevel": "Niveau d'Activité",
+      "sedentary": "Sédentaire (peu ou pas d'exercice)",
+      "light": "Léger (exercice 1-3 jours/semaine)",
+      "moderate": "Modéré (exercice 3-5 jours/semaine)",
       "active": "Actif (exercice intense 6-7 jours/semaine)",
-      "veryActive": "Tres Actif (exercice tres intense et travail physique)",
+      "veryActive": "Très Actif (exercice très intense et travail physique)",
       "goal": "Objectif",
       "loseWeight": "Perdre du Poids",
       "maintain": "Maintenir le Poids",
       "gainWeight": "Prendre du Poids",
       "targetWeight": "Poids Cible (kg)",
       "weeksToGoal": "Semaines pour l'Objectif",
-      "activity": "Activite",
-      "duration": "Duree (minutes)",
-      "restingHeartRate": "Frequence Cardiaque au Repos (optionnel)",
+      "activity": "Activité",
+      "duration": "Durée (minutes)",
+      "restingHeartRate": "Fréquence Cardiaque au Repos (optionnel)",
       "calculate": "Calculer",
       "every": "Tous les",
       "or": "ou",
@@ -1442,37 +1442,37 @@
       "longitude": "Longitude",
       "time": "Heure",
       "useMyLocation": "Utiliser Ma Position",
-      "precision": "Precision",
+      "precision": "Précision",
       "numberOfTerms": "Nombre de Termes",
       "findNthTerm": "Trouver le n-ieme Terme",
       "sequenceType": "Type de Suite",
       "firstTerm": "Premier Terme",
-      "commonDifference": "Raison (difference)",
+      "commonDifference": "Raison (différence)",
       "commonRatio": "Raison (rapport)",
       "maintenance": "Maintien",
       "muscleGain": "Prise de muscle",
       "fatLoss": "Perte de graisse",
-      "athlete": "Athlete",
+      "athlete": "Athlète",
       "endurance": "Endurance",
       "mealsPerDay": "repas/jour",
       "food": "Aliment",
       "serving": "Portion",
-      "weightLifted": "Poids souleve",
-      "repetitions": "Repetitions",
+      "weightLifted": "Poids soulevé",
+      "repetitions": "Répétitions",
       "reps": "Reps",
-      "creatinine": "Creatinine",
-      "creatinineUnit": "Unite de creatinine",
+      "creatinine": "Créatinine",
+      "creatinineUnit": "Unité de créatinine",
       "numberOfDrinks": "Nombre de verres",
       "drinkType": "Type de boisson",
-      "beer": "Biere",
+      "beer": "Bière",
       "wine": "Vin",
       "spirits": "Spiritueux",
       "hoursSinceDrinking": "Heures depuis consommation",
       "calculationMode": "Mode de calcul",
-      "calculationMethod": "Methode de calcul",
-      "lastPeriodDate": "Date des dernieres regles",
-      "cycleLength": "Duree du cycle (jours)",
-      "periodLength": "Duree des regles (jours)",
+      "calculationMethod": "Méthode de calcul",
+      "lastPeriodDate": "Date des dernières règles",
+      "cycleLength": "Durée du cycle (jours)",
+      "periodLength": "Durée des règles (jours)",
       "prePregnancyWeight": "Poids avant grossesse",
       "currentWeight": "Poids actuel",
       "weeksPregnant": "Semaines de grossesse",
@@ -1482,10 +1482,10 @@
       "hipCircumference": "Tour de hanches (cm)",
       "ageGroup": "Groupe d'age",
       "wristCircumference": "Tour de poignet (cm)",
-      "shoulderWidth": "Largeur d'epaules (cm)",
+      "shoulderWidth": "Largeur d'épaules (cm)",
       "hipWidth": "Largeur de hanches (cm)",
       "dailyCalories": "Calories quotidiennes",
-      "cutting": "Seche (Perte de poids)",
+      "cutting": "Sèche (Perte de poids)",
       "bulking": "Prise de masse",
       "keto": "Keto",
       "highProtein": "Hyperproteine",
@@ -1493,13 +1493,13 @@
       "weightLoss": "Perte de poids",
       "lowCarb": "Faible en glucides",
       "lowFat": "Faible en gras",
-      "iWantToWakeUpAt": "Je veux me reveiller a",
+      "iWantToWakeUpAt": "Je veux me réveiller a",
       "iWantToGoToBedAt": "Je veux me coucher a",
-      "wakeUpTime": "Heure de reveil",
+      "wakeUpTime": "Heure de réveil",
       "bedTime": "Heure de coucher",
-      "lastMenstrualPeriod": "Dernieres regles",
+      "lastMenstrualPeriod": "Dernières règles",
       "conceptionDate": "Date de conception",
-      "ultrasoundDate": "Date de l'echographie",
+      "ultrasoundDate": "Date de l'échographie",
       "ivfTransferDate": "Date du transfert FIV",
       "gestationalWeeks": "Semaines de gestation",
       "gestationalDays": "Jours de gestation",
@@ -1509,7 +1509,7 @@
       "distanceKm": "Distance (km)",
       "pacePerKm": "Allure par km",
       "climate": "Climat",
-      "temperate": "Tempere",
+      "temperate": "Tempéré",
       "hot": "Chaud",
       "humid": "Humide",
       "cold": "Froid",
@@ -1519,82 +1519,82 @@
       "focalLength": "Longueur focale",
       "aperture": "Ouverture",
       "subjectDistance": "Distance du sujet",
-      "recommendedDistance": "Distance recommandee",
-      "estimatedFileSize": "Taille estimee",
+      "recommendedDistance": "Distance recommandée",
+      "estimatedFileSize": "Taille estimée",
       "aspectRatio": "Format d'image",
-      "decimal": "Decimal",
-      "targetMegapixels": "Megapixels cibles",
+      "decimal": "Décimal",
+      "targetMegapixels": "Mégapixels cibles",
       "printWidth": "Largeur d'impression",
       "printHeight": "Hauteur d'impression",
       "dpiLabel": "PPP",
-      "requiredResolution": "Resolution requise",
+      "requiredResolution": "Résolution requise",
       "exposureValue": "Valeur d'exposition",
       "evAtIso100": "EV a ISO 100",
-      "megapixels": "Megapixels",
-      "videoBitrate": "Debit video",
-      "audioBitrate": "Debit audio",
+      "megapixels": "Mégapixels",
+      "videoBitrate": "Débit vidéo",
+      "audioBitrate": "Débit audio",
       "totalDcpSize": "Taille DCP totale",
       "diagonal": "Diagonale",
-      "screenWidth": "Largeur ecran",
-      "screenHeight": "Hauteur ecran",
-      "estimatedBitrate": "Debit estime",
+      "screenWidth": "Largeur écran",
+      "screenHeight": "Hauteur écran",
+      "estimatedBitrate": "Débit estime",
       "corpulenceIndex": "Indice de corpulence",
       "significantFigures": "Chiffres significatifs",
-      "urlEncoded": "URL encodee",
+      "urlEncoded": "URL encodée",
       "base64": "Base64",
-      "htmlEntities": "Entites HTML",
+      "htmlEntities": "Entités HTML",
       "tempo": "Tempo",
-      "current-mortgage-balance": "Solde Hypothecaire Actuel",
-      "heloc": "MCVD (Marge de Credit sur Valeur Domiciliaire)",
-      "heloc-description": "Taux variable, paiements d'interets uniquement pendant la periode de tirage",
+      "current-mortgage-balance": "Solde Hypothécaire Actuel",
+      "heloc": "MCVD (Marge de Crédit sur Valeur Domiciliaire)",
+      "heloc-description": "Taux variable, paiements d'intérêts uniquement pendant la période de tirage",
       "down-payment-month": "Mois",
       "down-payment-annual-return-rate": "Taux de Rendement Annuel (%)",
-      "down-payment-amount-needed": "Montant Necessaire",
-      "down-payment-savings-milestones": "Etapes d'Epargne",
+      "down-payment-amount-needed": "Montant Nécessaire",
+      "down-payment-savings-milestones": "Étapes d'Épargne",
       "annuityType": "Type de Rente",
-      "breakEvenPoint": "Seuil de Rentabilite",
+      "breakEvenPoint": "Seuil de Rentabilité",
       "cmRatio": "Ratio MC",
       "contributionMargin": "Marge de Contribution",
       "couponRate": "Taux du Coupon (%)",
-      "equalsTotalRepayment": "egale le remboursement total",
+      "equalsTotalRepayment": "égale le remboursement total",
       "exchangeRate": "Taux de Change",
-      "exchangeRateNote": "Le taux peut ne pas refleter les taux du marche en temps reel",
-      "extraPayment": "Paiement Supplementaire Mensuel",
-      "extraPaymentHelp": "Montant supplementaire a payer chaque mois",
+      "exchangeRateNote": "Le taux peut ne pas refléter les taux du marche en temps réel",
+      "extraPayment": "Paiement Supplémentaire Mensuel",
+      "extraPaymentHelp": "Montant supplémentaire a payer chaque mois",
       "faceValue": "Valeur Nominale",
-      "fixedCosts": "Couts Fixes",
-      "fixedCostsHint": "Total des couts fixes par periode",
+      "fixedCosts": "Coûts Fixes",
+      "fixedCostsHint": "Total des coûts fixes par période",
       "frequencyAnnual": "Annuel",
       "frequencyQuarterly": "Trimestriel",
       "frequencySemiAnnual": "Semestriel",
-      "interest-capitalized": "Interets Capitalises",
-      "interestSaved": "Interets Economises",
+      "interest-capitalized": "Intérêts Capitalises",
+      "interestSaved": "Intérêts Économisés",
       "inverseRate": "Taux Inverse",
       "marketRate": "Taux du Marche (%)",
       "minimumPayment": "Paiement Minimum",
-      "original-loan": "Pret Initial",
+      "original-loan": "Prêt Initial",
       "originalDebt": "Dette Initiale",
-      "paymentFrequency": "Frequence de Paiement",
-      "payoutPeriod": "Periode de Versement (annees)",
-      "period": "Periode",
-      "perUnit": "par unite",
-      "plusTotalInterest": "plus interets totaux",
+      "paymentFrequency": "Fréquence de Paiement",
+      "payoutPeriod": "Période de Versement (années)",
+      "period": "Période",
+      "perUnit": "par unité",
+      "plusTotalInterest": "plus intérêts totaux",
       "principal-at-repayment": "Capital au Remboursement",
       "principalAmount": "Montant Principal",
       "profitAnalysis": "Analyse de Profit",
       "revenue": "Chiffre d'Affaires",
       "search": "Rechercher",
-      "sellingPricePerUnit": "Prix de Vente par Unite",
-      "swapCurrencies": "Echanger les Devises",
-      "timeSaved": "Temps Economise",
+      "sellingPricePerUnit": "Prix de Vente par Unité",
+      "swapCurrencies": "Échanger les Devises",
+      "timeSaved": "Temps Économisé",
       "total-repayment": "Remboursement Total",
       "totalDebt": "Dette Totale",
       "totalPaid": "Total Paye",
-      "units": "Unites",
-      "variableCostPerUnit": "Cout Variable par Unite",
-      "variableCostPerUnitHint": "Cout par unite produite",
-      "yearsToMaturity": "Annees jusqu'a l'Echeance",
-      "category": "Categorie",
+      "units": "Unités",
+      "variableCostPerUnit": "Coût Variable par Unité",
+      "variableCostPerUnitHint": "Coût par unité produite",
+      "yearsToMaturity": "Années jusqu'a l'Échéance",
+      "category": "Catégorie",
       "timeToPayoff": "Temps de remboursement",
       "dimensions": "Dimensions",
       "diameter": "Diamètre",
@@ -1617,22 +1617,22 @@
     },
     "options": {
       "annual": "Annuel",
-      "deferred": "Differe",
-      "immediate": "Immediat",
+      "deferred": "Différé",
+      "immediate": "Immédiat",
       "monthly": "Mensuel",
       "periodic": "Periodique",
       "quarterly": "Trimestriel"
     },
     "descriptions": {
-      "couponRateHelper": "Taux d'interet annuel paye par l'obligation",
-      "marketRateHelper": "Taux d'interet du marche pour des obligations similaires",
-      "principalAmountHelp": "Investissement initial ou montant du pret",
+      "couponRateHelper": "Taux d'intérêt annuel paye par l'obligation",
+      "marketRateHelper": "Taux d'intérêt du marche pour des obligations similaires",
+      "principalAmountHelp": "Investissement initial ou montant du prêt",
       "totalReturnHelper": "Rendement total incluant tous les paiements",
       "deferralPeriodHelp": "Années avant le début des paiements",
       "enterValidValues": "Saisir des valeurs valides pour voir les résultats"
     },
     "hints": {
-      "down-payment-annual-return": "Rendement attendu sur l'epargne/investissements"
+      "down-payment-annual-return": "Rendement attendu sur l'épargne/investissements"
     },
     "export": {
       "exportPdf": "Exporter PDF",
@@ -1646,12 +1646,12 @@
       "results": "Résultats",
       "details": "Détails",
       "breakdown": "Répartition",
-      "loanDetails": "Details du Pret",
+      "loanDetails": "Détails du Prêt",
       "paymentSchedule": "Echeancier des Paiements",
       "amortization": "Tableau d'Amortissement",
-      "incomeDetails": "Details des Revenus",
+      "incomeDetails": "Détails des Revenus",
       "taxInfo": "Informations Fiscales",
-      "deductions": "Deductions",
+      "deductions": "Déductions",
       "takeHomePay": "Salaire Net",
       "summary": "Résumé",
       "output": "Sortie"
@@ -2000,24 +2000,24 @@
       "grossIncome": "Revenu Brut",
       "netIncome": "Revenu Net",
       "taxableIncome": "Revenu Imposable",
-      "federalTax": "Impot Federal",
-      "stateTax": "Impot Cantonal",
-      "socialSecurity": "Securite Sociale",
+      "federalTax": "Impôt Fédéral",
+      "stateTax": "Impôt Cantonal",
+      "socialSecurity": "Sécurité Sociale",
       "medicare": "Assurance Maladie",
-      "totalTax": "Impots Totaux",
+      "totalTax": "Impôts Totaux",
       "effectiveTaxRate": "Taux d'Imposition Effectif",
       "marginalTaxRate": "Taux d'Imposition Marginal",
-      "projectedSavings": "Epargne Projetee",
+      "projectedSavings": "Épargne Projetée",
       "monthlyIncome": "Revenu Mensuel",
-      "yearsUntilRetirement": "Annees Avant la Retraite",
-      "incomeBreakdown": "Repartition des Revenus",
-      "taxBreakdown": "Repartition des Impots",
+      "yearsUntilRetirement": "Années Avant la Retraite",
+      "incomeBreakdown": "Répartition des Revenus",
+      "taxBreakdown": "Répartition des Impôts",
       "bodyFatPercentage": "Pourcentage de Graisse Corporelle",
       "fatMass": "Masse Grasse",
       "leanMass": "Masse Maigre",
-      "category": "Categorie",
+      "category": "Catégorie",
       "essential": "Graisse Essentielle",
-      "athletes": "Athletes",
+      "athletes": "Athlètes",
       "fitness": "Forme Physique",
       "average": "Moyenne",
       "obese": "Obèse",
@@ -2162,37 +2162,37 @@
       "borderlinePass": "Limite (Test de Ruban Requis)",
       "failsStandard": "Non Conforme",
       "bodySurfaceArea": "Surface Corporelle",
-      "idealWeight": "Poids Ideal",
-      "bmr": "Metabolisme Basal",
-      "tdee": "Depense Energetique Totale",
+      "idealWeight": "Poids Idéal",
+      "bmr": "Métabolisme Basal",
+      "tdee": "Dépense Énergétique Totale",
       "targetCalories": "Calories Cibles",
-      "proteinGrams": "Proteines",
+      "proteinGrams": "Protéines",
       "carbsGrams": "Glucides",
       "fatGrams": "Lipides",
-      "caloriesBurned": "Calories Brulees",
+      "caloriesBurned": "Calories Brûlées",
       "caloriesPerMinute": "Calories par Minute",
       "fatBurned": "Graisse Brûlée",
       "activity": "Activité",
       "metValue": "Valeur MET",
       "equivalentWalking": "Marche équivalente",
       "maxHeartRate": "Fréquence Cardiaque Max",
-      "heartRateReserve": "Reserve de Frequence Cardiaque",
-      "heartRateZones": "Zones de Frequence Cardiaque",
-      "heartRateZone": "Zone de Frequence Cardiaque",
-      "fatBurningZone": "Zone Brule-Graisse",
+      "heartRateReserve": "Réserve de Fréquence Cardiaque",
+      "heartRateZones": "Zones de Fréquence Cardiaque",
+      "heartRateZone": "Zone de Fréquence Cardiaque",
+      "fatBurningZone": "Zone Brûle-Graisse",
       "cardioZone": "Zone Cardio",
       "bpm": "bpm",
       "kcal": "kcal",
-      "dailyProtein": "Apport Quotidien en Proteines",
-      "proteinRange": "Plage de Proteines",
-      "proteinPerKg": "Proteines par kg",
+      "dailyProtein": "Apport Quotidien en Protéines",
+      "proteinRange": "Plage de Protéines",
+      "proteinPerKg": "Protéines par kg",
       "percentOfCalories": "% des Calories",
-      "perMealBreakdown": "Repartition par Repas",
-      "foodSources": "Sources de Proteines",
-      "protein": "Proteines",
-      "servingsNeeded": "Portions Necessaires",
+      "perMealBreakdown": "Répartition par Repas",
+      "foodSources": "Sources de Protéines",
+      "protein": "Protéines",
+      "servingsNeeded": "Portions Nécessaires",
       "yourBmi": "Votre IMC",
-      "healthyWeightRange": "Poids sante",
+      "healthyWeightRange": "Poids santé",
       "weightToGain": "Poids a prendre",
       "weightToLose": "Poids à perdre",
       "bmiScale": "Échelle d'IMC",
@@ -2300,42 +2300,42 @@
       "combo_ecto_meso": "Traits ecto-mésomorphe",
       "combo_meso_endo": "Traits méso-endomorphe",
       "available-equity": "Capitaux Propres Disponibles",
-      "available-equity-description": "80% de la valeur de la maison moins l'hypotheque",
-      "current-ltv": "Ratio Pret/Valeur Actuel",
-      "combined-ltv": "Ratio Pret/Valeur Combine",
-      "mortgage-balance-label": "Solde Hypothecaire",
+      "available-equity-description": "80% de la valeur de la maison moins l'hypothèque",
+      "current-ltv": "Ratio Prêt/Valeur Actuel",
+      "combined-ltv": "Ratio Prêt/Valeur Combine",
+      "mortgage-balance-label": "Solde Hypothécaire",
       "current-equity": "Capitaux Propres Actuels",
-      "new-loan-amount": "Nouveau Montant de Pret",
-      "loanTermMonths": "Duree du Pret (mois)",
-      "interest-only-during-draw": "Interets uniquement pendant le tirage:",
+      "new-loan-amount": "Nouveau Montant de Prêt",
+      "loanTermMonths": "Durée du Prêt (mois)",
+      "interest-only-during-draw": "Intérêts uniquement pendant le tirage:",
       "above": "au-dessus",
       "afterYearsOfGrowth": "Après {years} ans de croissance",
       "annualCoupon": "Coupon Annuel",
-      "annualSummary": "Resume Annuel",
+      "annualSummary": "Résumé Annuel",
       "below": "en dessous",
       "bondPrice": "Prix de l'Obligation",
       "currentYield": "Rendement Actuel",
       "discount": "Remise",
       "effectiveAnnualRate": "Taux Annuel Effectif",
-      "faceValueAtMaturity": "Valeur Nominale a l'Echeance",
+      "faceValueAtMaturity": "Valeur Nominale a l'Échéance",
       "forYears": "pour {years} ans",
       "growthDuringDeferral": "Croissance pendant le report",
       "initialInvestment": "Investissement Initial",
-      "interestDuringPayout": "Interets Pendant le Versement",
-      "interestEarned": "Interets Gagnes",
-      "moreYears": "+{count} annees de plus",
+      "interestDuringPayout": "Intérêts Pendant le Versement",
+      "interestEarned": "Intérêts Gagnes",
+      "moreYears": "+{count} années de plus",
       "par": "Pair",
       "payment": "Paiement",
       "premium": "Prime",
       "purchasePrice": "Prix d'Achat",
       "totalCoupons": "Total des Coupons",
-      "totalCouponsReceived": "Total des Coupons Recus",
+      "totalCouponsReceived": "Total des Coupons Reçus",
       "totalPayments": "Total des Paiements",
-      "totalReceived": "Total Recu",
+      "totalReceived": "Total Reçu",
       "totalReturn": "Rendement Total",
       "valueAtPayoutStart": "Valeur au début du versement",
-      "yearLabel": "Annee {year}",
-      "yieldToMaturity": "Rendement a l'Echeance",
+      "yearLabel": "Année {year}",
+      "yieldToMaturity": "Rendement a l'Échéance",
       "result": "Résultat",
       "estimatedGFR": "DFG estimé",
       "gfrByFormula": "DFG par formule",
@@ -2362,7 +2362,7 @@
       "altitude": "Altitude",
       "azimuth": "Azimut",
       "sunTimes": "Heures du soleil",
-      "currentPhase": "Phase de lumiere actuelle"
+      "currentPhase": "Phase de lumière actuelle"
     },
     "time": {
       "yearsMonthsDays": "{years} ans, {months} mois, {days} jours",
@@ -2418,9 +2418,9 @@
       "expectedReturn": "Rendement attendu (%)",
       "expectedAnnualReturn": "Rendement Annuel Attendu (%)",
       "expectedInflation": "Inflation Attendue (%)",
-      "desiredAnnualIncome": "Revenu Annuel Souhaite a la Retraite",
-      "expectedSocialSecurity": "Securite Sociale Attendue (mensuel)",
-      "investmentPeriodYears": "Periode d'Investissement (annees)",
+      "desiredAnnualIncome": "Revenu Annuel Souhaité à la Retraite",
+      "expectedSocialSecurity": "Sécurité Sociale Attendue (mensuel)",
+      "investmentPeriodYears": "Période d'Investissement (années)",
       "projectedSavings": "Épargne projetée",
       "totalGrowth": "Croissance totale",
       "incomeDetails": "Détails des revenus",
@@ -2980,24 +2980,24 @@
       "calculate": "Calculer",
       "every": "Tous les",
       "or": "ou",
-      "dataValues": "Valeurs de Donnees",
-      "dataValuesHelp": "Entrez les nombres separes par des virgules, espaces ou nouvelles lignes",
+      "dataValues": "Valeurs de Données",
+      "dataValuesHelp": "Entrez les nombres séparés par des virgules, espaces ou nouvelles lignes",
       "diceRoll": "Lancer de Des",
       "enterNumbers": "Entrez les Nombres",
-      "generatorMode": "Mode de Generation",
+      "generatorMode": "Mode de Génération",
       "matrix": "Matrices",
       "maximum": "Maximum",
       "minimum": "Minimum",
       "multipleNumbers": "Nombres Multiples",
       "numberSequence": "Suite de Nombres",
-      "numbersHelp": "Entrez les entiers separes par des virgules, espaces ou nouvelles lignes",
-      "populationOrSample": "Population ou Echantillon",
-      "randomFloat": "Decimal Aleatoire",
-      "randomInteger": "Entier Aleatoire",
-      "sampleVariance": "Variance d'Echantillon",
+      "numbersHelp": "Entrez les entiers séparés par des virgules, espaces ou nouvelles lignes",
+      "populationOrSample": "Population ou Échantillon",
+      "randomFloat": "Décimal Aléatoire",
+      "randomInteger": "Entier Aléatoire",
+      "sampleVariance": "Variance d'Échantillon",
       "primeFactorizations": "Decompositions en Facteurs Premiers",
-      "gcdSteps": "Etapes du PGCD",
-      "lcmSteps": "Etapes du PPCM",
+      "gcdSteps": "Étapes du PGCD",
+      "lcmSteps": "Étapes du PPCM",
       "square": "Carré",
       "sector": "Secteur",
       "rhombus": "Losange",
@@ -3088,11 +3088,11 @@
       "azimuth": "Azimut",
       "sunTimes": "Heures du soleil",
       "sunPosition": "Position du Soleil",
-      "currentPhase": "Phase de lumiere actuelle"
+      "currentPhase": "Phase de lumière actuelle"
     },
     "color": {
       "colorConverter": "Convertisseur de Couleur",
-      "colorPreview": "Apercu de la Couleur",
+      "colorPreview": "Aperçu de la Couleur",
       "cssValues": "Valeurs CSS"
     },
     "photo": {
@@ -3100,46 +3100,46 @@
       "sunrise": "Lever du Soleil",
       "sunset": "Coucher du Soleil",
       "solarNoon": "Midi solaire",
-      "goldenHour": "Heure Doree",
+      "goldenHour": "Heure Dorée",
       "blueHour": "Heure Bleue",
-      "twilight": "Crepuscule",
-      "civilTwilight": "Crepuscule civil",
-      "nauticalTwilight": "Crepuscule nautique",
-      "astronomicalTwilight": "Crepuscule astronomique",
-      "dayLength": "Duree du jour",
-      "goldenBlueHour": "Heure doree et heure bleue",
-      "lightPhases": "Chronologie des phases de lumiere",
-      "morningGoldenHour": "Heure doree du matin",
-      "eveningGoldenHour": "Heure doree du soir",
+      "twilight": "Crépuscule",
+      "civilTwilight": "Crépuscule civil",
+      "nauticalTwilight": "Crépuscule nautique",
+      "astronomicalTwilight": "Crépuscule astronomique",
+      "dayLength": "Durée du jour",
+      "goldenBlueHour": "Heure dorée et heure bleue",
+      "lightPhases": "Chronologie des phases de lumière",
+      "morningGoldenHour": "Heure dorée du matin",
+      "eveningGoldenHour": "Heure dorée du soir",
       "morningBlueHour": "Heure bleue du matin",
       "eveningBlueHour": "Heure bleue du soir",
       "location": "Emplacement",
-      "dateSelection": "Selection de la date",
-      "cameraSettings": "Parametres de l'appareil photo",
+      "dateSelection": "Sélection de la date",
+      "cameraSettings": "Paramètres de l'appareil photo",
       "useMyLocation": "Utiliser ma position",
       "enterManually": "Entrer manuellement",
       "enableLocation": "Activer la localisation",
       "locationError": "Impossible d'obtenir votre position",
-      "locationPermissionDenied": "Permission de localisation refusee",
+      "locationPermissionDenied": "Permission de localisation refusée",
       "locationUnavailable": "Position non disponible",
-      "goldenHourGuide": "Guide de l'heure doree",
+      "goldenHourGuide": "Guide de l'heure dorée",
       "bestShootingTimes": "Meilleurs moments de prise",
-      "colorTemperature": "Temperature de couleur",
+      "colorTemperature": "Température de couleur",
       "gettingLocation": "Obtention de la localisation...",
       "updateLocation": "Mettre a jour la localisation",
       "useGeolocation": "Utiliser la geolocalisation",
       "currentPhase": "Phase actuelle",
       "sunAltitude": "Altitude du soleil",
-      "nextGoldenHour": "Heure doree suivante",
+      "nextGoldenHour": "Heure dorée suivante",
       "startsIn": "Commence dans",
-      "goldenHourNow": "Heure doree maintenant!",
-      "makeTheMostOfThis": "Profitez de cette lumiere magique",
+      "goldenHourNow": "Heure dorée maintenant!",
+      "makeTheMostOfThis": "Profitez de cette lumière magique",
       "sunTimesFor": "Heures du soleil pour",
-      "twilightPhase": "Phase de crepuscule",
-      "morningStart": "Debut du matin",
-      "eveningEnd": "Fin de la soiree",
-      "getAccurateSunTimes": "Obtenir des heures de soleil precises",
-      "getAccurateSunTimesDescription": "Utilisez votre emplacement pour calculer les heures dorees et crepusculaires precises de votre region.",
+      "twilightPhase": "Phase de crépuscule",
+      "morningStart": "Début du matin",
+      "eveningEnd": "Fin de la soirée",
+      "getAccurateSunTimes": "Obtenir des heures de soleil précises",
+      "getAccurateSunTimesDescription": "Utilisez votre emplacement pour calculer les heures dorées et crepusculaires précises de votre région.",
       "dof": {
         "camera-settings": "Paramètres de l'appareil photo",
         "viewing-conditions": "Conditions de visualisation",
@@ -3574,15 +3574,15 @@
     "inflation": {
       "currentAmount": "Montant Actuel",
       "inflationRate": "Taux d'Inflation Annuel (%)",
-      "numberOfYears": "Nombre d'Annees",
+      "numberOfYears": "Nombre d'Années",
       "inYearsNeed": "Dans {years} ans, vous aurez besoin de",
-      "samePurchasingPower": "pour avoir le meme pouvoir d'achat que {amount} aujourd'hui",
+      "samePurchasingPower": "pour avoir le même pouvoir d'achat que {amount} aujourd'hui",
       "purchasingPowerLoss": "Perte de Pouvoir d'Achat",
       "lossPercentage": "Pourcentage de Perte",
-      "todayEquivalent": "{amount} aujourd'hui equivaut a",
+      "todayEquivalent": "{amount} aujourd'hui équivaut a",
       "inTodaysDollars": "en valeur actuelle, dans {years} ans",
-      "yearByYearImpact": "Impact Annee par Annee",
-      "year": "Annee {year}",
+      "yearByYearImpact": "Impact Année par Année",
+      "year": "Année {year}",
       "enterValues": "Entrez les valeurs pour calculer",
       "period": "Période",
       "currencies": {
@@ -3663,44 +3663,44 @@
     },
     "crypto": {
       "hash": {
-        "input": "Entree",
+        "input": "Entrée",
         "algorithm": "Algorithme",
         "textToHash": "Texte a hacher",
         "placeholder": "Entrez le texte a hacher...",
-        "result": "Resultat du hash",
+        "result": "Résultat du hash",
         "hashOutput": "Sortie du hash",
         "calculating": "Calcul en cours...",
-        "inputLength": "Longueur d'entree",
+        "inputLength": "Longueur d'entrée",
         "hashLength": "Longueur du hash",
-        "characters": "caracteres",
-        "hexChars": "caracteres hexadecimaux",
+        "characters": "caractères",
+        "hexChars": "caractères hexadecimaux",
         "warnings": {
-          "md5Title": "Avertissement de securite",
-          "md5Description": "MD5 est cryptographiquement casse et ne devrait pas etre utilise a des fins de securite. Utilisez SHA-256 ou SHA-512 pour un hachage securise."
+          "md5Title": "Avertissement de sécurité",
+          "md5Description": "MD5 est cryptographiquement casse et ne devrait pas être utilise a des fins de sécurité. Utilisez SHA-256 ou SHA-512 pour un hachage sécurisé."
         }
       },
       "wallet": {
-        "input": "Entree",
+        "input": "Entrée",
         "walletType": "Type de portefeuille",
         "addressLabel": "Adresse de portefeuille",
         "addressPlaceholder": "Entrez l'adresse du portefeuille a valider...",
-        "publicAddressOnly": "Adresses publiques uniquement - ne jamais entrer de cles privees",
+        "publicAddressOnly": "Adresses publiques uniquement - ne jamais entrer de clés privées",
         "securityNotice": "Adresses publiques uniquement",
-        "securityDescription": "Les adresses de portefeuille peuvent etre partagees publiquement en toute securite. Ne jamais entrer ou partager de cles privees, de phrases de recuperation ou de mots de passe.",
-        "result": "Resultat de la validation",
+        "securityDescription": "Les adresses de portefeuille peuvent être partagées publiquement en toute sécurité. Ne jamais entrer ou partager de clés privées, de phrases de recuperation ou de mots de passe.",
+        "result": "Résultat de la validation",
         "validAddress": "Adresse valide",
         "invalidAddress": "Adresse invalide",
         "walletTypeLabel": "Type de portefeuille",
         "addressFormat": "Format d'adresse",
-        "networkType": "Type de reseau",
-        "checksumValid": "Somme de controle valide",
+        "networkType": "Type de réseau",
+        "checksumValid": "Somme de contrôle valide",
         "yes": "Oui",
         "no": "Non",
         "warnings": {
-          "privateKeyTitle": "Cle privee detectee !",
-          "privateKeyDescription": "Cela ressemble a une cle privee ! Ne jamais partager les cles privees publiquement. Les cles privees donnent un acces complet a vos fonds.",
+          "privateKeyTitle": "Clé privée détectée !",
+          "privateKeyDescription": "Cela ressemble à une clé privée ! Ne jamais partager les clés privées publiquement. Les clés privées donnent un accès complet à vos fonds.",
           "testnetTitle": "Adresse Testnet",
-          "testnetDescription": "Il s'agit d'une adresse testnet utilisee pour le developpement et les tests. Elle n'a aucune valeur reelle sur la blockchain principale."
+          "testnetDescription": "Il s'agit d'une adresse testnet utilisée pour le développement et les tests. Elle n'a aucune valeur réelle sur la blockchain principale."
         }
       },
       "exchange": {
@@ -3708,155 +3708,155 @@
         "amount": "Montant",
         "cryptocurrency": "Cryptomonnaie",
         "fiatCurrency": "Devise fiduciaire",
-        "result": "Resultat",
+        "result": "Résultat",
         "exchangeRate": "Taux de change",
         "inverseRate": "Taux inverse",
-        "priceDataFrom": "Donnees de prix de",
-        "lastUpdated": "Derniere mise a jour",
+        "priceDataFrom": "Données de prix de",
+        "lastUpdated": "Dernière mise a jour",
         "hoursAgo": "il y a {hours} heures",
-        "fallback": "donnees de secours",
-        "stalePriceTitle": "Les donnees de prix peuvent etre obsoletes",
-        "stalePriceDescription": "Les donnees de prix datent de plus de 24 heures. Reconstruisez le site pour recuperer les prix recents de CoinGecko."
+        "fallback": "données de secours",
+        "stalePriceTitle": "Les données de prix peuvent être obsolètes",
+        "stalePriceDescription": "Les données de prix datent de plus de 24 heures. Reconstruisez le site pour récupérer les prix récents de CoinGecko."
       },
       "mining": {
-        "minerPresets": "Preselections de mineurs",
-        "miningParameters": "Parametres de minage",
+        "minerPresets": "Présélections de mineurs",
+        "miningParameters": "Paramètres de minage",
         "hashRate": "Taux de hachage",
-        "hashRateUnit": "Unite",
-        "powerConsumption": "Consommation electrique",
-        "electricityCost": "Cout de l'electricite",
+        "hashRateUnit": "Unité",
+        "powerConsumption": "Consommation électrique",
+        "electricityCost": "Coût de l'electricite",
         "currency": "Devise",
-        "hardwareCost": "Cout du materiel",
+        "hardwareCost": "Coût du matériel",
         "profitable": "Rentable",
         "notProfitable": "Non rentable",
         "dailyProfit": "par jour",
-        "detailedResults": "Resultats detailles",
+        "detailedResults": "Résultats détaillés",
         "daily": "Quotidien",
         "monthly": "Mensuel",
         "yearly": "Annuel",
-        "electricityCostDaily": "Cout de l'electricite",
+        "electricityCostDaily": "Coût de l'electricite",
         "roiDays": "ROI (Jours)",
-        "breakEvenDate": "Date de rentabilite",
+        "breakEvenDate": "Date de rentabilité",
         "btcPrice": "Prix BTC",
-        "blockReward": "Recompense de bloc",
-        "dataFrom": "Donnees de",
-        "lastUpdated": "Derniere mise a jour",
+        "blockReward": "Récompense de bloc",
+        "dataFrom": "Données de",
+        "lastUpdated": "Dernière mise a jour",
         "hoursAgo": "il y a {hours} heures",
-        "staleDataTitle": "Les donnees de minage peuvent etre obsoletes",
-        "staleDataDescription": "Les donnees du reseau datent de plus de 24 heures. Reconstruisez le site pour recuperer les dernieres donnees de difficulte et de prix.",
+        "staleDataTitle": "Les données de minage peuvent être obsolètes",
+        "staleDataDescription": "Les données du réseau datent de plus de 24 heures. Reconstruisez le site pour récupérer les dernières données de difficulté et de prix.",
         "disclaimer": {
           "title": "Avertissement sur les estimations",
-          "description": "Ce calculateur fournit des estimations basees sur la difficulte actuelle du reseau et le prix BTC. La rentabilite reelle du minage varie avec les changements de difficulte, les fluctuations de prix, les frais de pool et l'efficacite du materiel. Verifiez toujours avec votre pool de minage et les specifications de votre materiel."
+          "description": "Ce calculateur fournit des estimations basées sur la difficulté actuelle du réseau et le prix BTC. La rentabilité réelle du minage varie avec les changements de difficulté, les fluctuations de prix, les frais de pool et l'efficacite du matériel. Vérifiez toujours avec votre pool de minage et les specifications de votre matériel."
         }
       }
     },
     "cooking": {
       "units": {
-        "input": "Entree",
-        "inputDescription": "Entrez la quantite et selectionnez les unites a convertir",
-        "amount": "Quantite",
-        "from": "De l'unite",
-        "to": "A l'unite",
-        "volumeMetric": "Volume (Metrique)",
-        "volumeImperial": "Volume (Imperial)",
-        "weightMetric": "Poids (Metrique)",
-        "weightImperial": "Poids (Imperial)",
-        "ingredient": "Ingredient",
-        "selectIngredient": "Selectionnez un ingredient...",
-        "ingredientHint": "Requis pour les conversions volume-poids en raison des differentes densites d'ingredients",
+        "input": "Entrée",
+        "inputDescription": "Entrez la quantité et sélectionnez les unités a convertir",
+        "amount": "Quantité",
+        "from": "De l'unité",
+        "to": "A l'unité",
+        "volumeMetric": "Volume (Métrique)",
+        "volumeImperial": "Volume (Impérial)",
+        "weightMetric": "Poids (Métrique)",
+        "weightImperial": "Poids (Impérial)",
+        "ingredient": "Ingrédient",
+        "selectIngredient": "Sélectionnez un ingrédient...",
+        "ingredientHint": "Requis pour les conversions volume-poids en raison des différentes densités d'ingrédients",
         "ingredientCategories": {
           "flour": "Farines",
-          "sugar": "Sucres et Edulcorants",
+          "sugar": "Sucres et Édulcorants",
           "liquid": "Liquides",
           "dairy": "Produits Laitiers",
           "fat": "Graisses et Huiles",
-          "other": "Autres Ingredients"
+          "other": "Autres Ingrédients"
         },
-        "result": "Resultat",
-        "forIngredient": "Pour l'ingredient",
-        "conversionSteps": "Etapes de Conversion",
-        "selectIngredientNotice": "Selectionnez un ingredient ci-dessus pour convertir entre les unites de volume et de poids"
+        "result": "Résultat",
+        "forIngredient": "Pour l'ingrédient",
+        "conversionSteps": "Étapes de Conversion",
+        "selectIngredientNotice": "Sélectionnez un ingrédient ci-dessus pour convertir entre les unités de volume et de poids"
       },
       "foodCost": {
         "recipeInfo": "Informations sur la recette",
-        "recipeInfoDescription": "Entrez les details de votre recette et la devise",
+        "recipeInfoDescription": "Entrez les détails de votre recette et la devise",
         "recipeName": "Nom de la recette",
-        "recipeNamePlaceholder": "ex: Gateau au chocolat",
+        "recipeNamePlaceholder": "ex: Gâteau au chocolat",
         "servings": "Nombre de portions",
         "servingsLabel": "portions",
         "currency": "Devise",
-        "ingredients": "Ingredients",
-        "ingredientsDescription": "Ajoutez les ingredients avec leur cout et la quantite utilisee",
-        "ingredientName": "Ingredient",
+        "ingredients": "Ingrédients",
+        "ingredientsDescription": "Ajoutez les ingrédients avec leur coût et la quantité utilisée",
+        "ingredientName": "Ingrédient",
         "ingredientPlaceholder": "ex: Farine",
         "costPerUnit": "Prix par",
-        "unit": "Unite",
-        "amountUsed": "Quantite",
-        "amountUnit": "Unite",
-        "addIngredient": "Ajouter un ingredient",
-        "result": "Analyse des couts",
-        "totalCost": "Cout total de la recette",
-        "costPerServing": "Cout par portion",
+        "unit": "Unité",
+        "amountUsed": "Quantité",
+        "amountUnit": "Unité",
+        "addIngredient": "Ajouter un ingrédient",
+        "result": "Analyse des coûts",
+        "totalCost": "Coût total de la recette",
+        "costPerServing": "Coût par portion",
         "mostExpensive": "Plus cher",
         "leastExpensive": "Moins cher",
-        "costBreakdown": "Repartition des couts par ingredient",
-        "calculationSteps": "Etapes de calcul"
+        "costBreakdown": "Répartition des coûts par ingrédient",
+        "calculationSteps": "Étapes de calcul"
       },
       "recipeScaler": {
         "recipeInfo": "Informations sur la recette",
-        "recipeInfoDescription": "Entrez les portions de votre recette pour calculer le facteur d'echelle",
+        "recipeInfoDescription": "Entrez les portions de votre recette pour calculer le facteur d'échelle",
         "recipeName": "Nom de la recette",
-        "recipeNamePlaceholder": "ex: Cookies aux pepites de chocolat",
+        "recipeNamePlaceholder": "ex: Cookies aux pépites de chocolat",
         "originalServings": "Portions originales",
-        "desiredServings": "Portions souhaitees",
-        "scaleFactor": "Facteur d'echelle",
+        "desiredServings": "Portions souhaitées",
+        "scaleFactor": "Facteur d'échelle",
         "scalingUp": "Augmentation",
-        "scalingDown": "Reduction",
-        "ingredients": "Ingredients",
-        "ingredientsDescription": "Ajoutez les ingredients avec leur type pour une mise a l'echelle intelligente",
-        "ingredientName": "Ingredient",
+        "scalingDown": "Réduction",
+        "ingredients": "Ingrédients",
+        "ingredientsDescription": "Ajoutez les ingrédients avec leur type pour une mise a l'échelle intelligente",
+        "ingredientName": "Ingrédient",
         "ingredientPlaceholder": "ex: Farine",
-        "amount": "Quantite",
-        "unit": "Unite",
+        "amount": "Quantité",
+        "unit": "Unité",
         "type": "Type",
-        "addIngredient": "Ajouter un ingredient",
-        "result": "Recette mise a l'echelle",
-        "resultDescription": "Mise a l'echelle de {original} a {desired} portions",
-        "scalingNotes": "Notes de mise a l'echelle",
+        "addIngredient": "Ajouter un ingrédient",
+        "result": "Recette mise a l'échelle",
+        "resultDescription": "Mise a l'échelle de {original} a {desired} portions",
+        "scalingNotes": "Notes de mise a l'échelle",
         "original": "Original",
-        "scaled": "Mis a l'echelle",
+        "scaled": "Mis a l'échelle",
         "fractional": "Fractionnel",
-        "calculationSteps": "Etapes de calcul",
+        "calculationSteps": "Étapes de calcul",
         "types": {
           "standard": "Standard",
           "salt": "Sel",
-          "spice": "Epice/Herbe",
+          "spice": "Épice/Herbe",
           "leavening": "Agent levant",
           "liquid": "Liquide",
           "extract": "Extrait"
         }
       },
       "nutrition": {
-        "selectFoods": "Selectionner les aliments",
+        "selectFoods": "Sélectionner les aliments",
         "selectFoodsDescription": "Recherchez et ajoutez des aliments pour calculer la nutrition totale",
         "searchPlaceholder": "Rechercher des aliments (ex: poulet, riz, pomme)...",
-        "selectedFoods": "Aliments selectionnes",
-        "noFoodsSelected": "Aucun aliment selectionne. Recherchez ci-dessus pour ajouter des aliments.",
+        "selectedFoods": "Aliments sélectionnés",
+        "noFoodsSelected": "Aucun aliment sélectionné. Recherchez ci-dessus pour ajouter des aliments.",
         "calories": "Calories",
-        "protein": "Proteines",
+        "protein": "Protéines",
         "carbs": "Glucides",
         "fat": "Lipides",
-        "calorieBreakdown": "Repartition des calories",
-        "detailedNutrition": "Nutrition detaillee",
-        "saturatedFat": "Graisses saturees",
+        "calorieBreakdown": "Répartition des calories",
+        "detailedNutrition": "Nutrition détaillée",
+        "saturatedFat": "Graisses saturées",
         "transFat": "Graisses trans",
-        "cholesterol": "Cholesterol",
+        "cholesterol": "Cholestérol",
         "sodium": "Sodium",
         "fiber": "Fibres alimentaires",
         "sugars": "Sucres totaux",
         "foodBreakdown": "Nutrition par aliment",
         "food": "Aliment",
-        "amount": "Quantite"
+        "amount": "Quantité"
       }
     },
     "health": {
@@ -4464,22 +4464,22 @@
       "lossRate": "Taux de Perte de Paquets (%)",
       "cFactor": "Facteur C (0.87-1.31)",
       "bandwidth": "Bande Passante (Mbps)",
-      "windowSize": "Taille Fenetre TCP (Ko)",
-      "maxThroughput": "Debit Maximum",
-      "throughputGbps": "Debit (Gbps)",
-      "throughputMbps": "Debit (Mbps)",
-      "throughputKbps": "Debit (Kbps)",
-      "throughputMBs": "Debit (Mo/s)",
+      "windowSize": "Taille Fenêtre TCP (Ko)",
+      "maxThroughput": "Débit Maximum",
+      "throughputGbps": "Débit (Gbps)",
+      "throughputMbps": "Débit (Mbps)",
+      "throughputKbps": "Débit (Kbps)",
+      "throughputMBs": "Débit (Mo/s)",
       "formula": "Formule",
-      "calculationSteps": "Etapes de Calcul",
+      "calculationSteps": "Étapes de Calcul",
       "recommendations": "Recommandations",
-      "bdp": "Produit Bande Passante-Delai",
+      "bdp": "Produit Bande Passante-Délai",
       "bdpBits": "BDP (bits)",
       "bdpBytes": "BDP (octets)",
-      "requiredWindow": "Taille Fenetre Requise",
-      "windowUtilization": "Utilisation Fenetre",
-      "windowSufficient": "La taille de fenetre actuelle est suffisante pour une utilisation maximale",
-      "windowInsufficient": "Taille de fenetre insuffisante - augmentez le tampon TCP",
+      "requiredWindow": "Taille Fenêtre Requise",
+      "windowUtilization": "Utilisation Fenêtre",
+      "windowSufficient": "La taille de fenêtre actuelle est suffisante pour une utilisation maximale",
+      "windowInsufficient": "Taille de fenêtre insuffisante - augmentez le tampon TCP",
       "ipAddress": "Adresse IP",
       "ipInput": "Adresse IP / CIDR",
       "subnetMask": "Masque de Sous-réseau",
@@ -4548,7 +4548,7 @@
         "dsl": "DSL (5 Mbps)",
         "3g": "3G Mobile (3 Mbps)",
         "4g": "4G LTE (25 Mbps)",
-        "cable": "Cable (100 Mbps)",
+        "cable": "Câble (100 Mbps)",
         "5g": "5G (100 Mbps)",
         "fiber": "Fibre Gigabit (1 Gbps)",
         "10g": "10 Gigabit (10 Gbps)"
@@ -4743,7 +4743,7 @@
         "note_dci_2d": "Standard de l'industrie pour le cinéma numérique 2D",
         "dci_3d": "Standard DCI 3D",
         "note_dci_3d": "Standard de l'industrie pour le cinéma numérique 3D",
-        "dolby": "Dolby Cinema",
+        "dolby": "Dolby Cinéma",
         "note_dolby": "Standard de cinéma premium de Dolby",
         "imax": "IMAX",
         "note_imax": "Standard de projection IMAX",
@@ -4799,23 +4799,23 @@
     },
     "automotive": {
       "fuelEfficiency": {
-        "input": "Entree",
-        "result": "Resultat",
+        "input": "Entrée",
+        "result": "Résultat",
         "modes": {
           "consumption": "Consommation",
           "tripPlanning": "Planification de trajet",
           "comparison": "Comparer"
         },
         "consumptionDescription": "Calculez la consommation a partir de la distance parcourue et du carburant utilise",
-        "tripPlanningDescription": "Planifiez le carburant necessaire pour un trajet selon la consommation connue",
-        "comparisonDescription": "Comparez l efficacite energetique entre deux vehicules",
+        "tripPlanningDescription": "Planifiez le carburant nécessaire pour un trajet selon la consommation connue",
+        "comparisonDescription": "Comparez l efficacite énergétique entre deux véhicules",
         "distanceTraveled": "Distance parcourue (km)",
         "fuelUsed": "Carburant utilise (litres)",
         "tripDistance": "Distance du trajet (km)",
         "consumption": "Consommation (L/100km)",
-        "vehicle1": "Vehicule 1 (L/100km)",
-        "vehicle2": "Vehicule 2 (L/100km)",
-        "costSettings": "Parametres de cout",
+        "vehicle1": "Véhicule 1 (L/100km)",
+        "vehicle2": "Véhicule 2 (L/100km)",
+        "costSettings": "Paramètres de coût",
         "currency": "Devise",
         "currencies": {
           "chf": "Franc suisse (CHF)",
@@ -4827,15 +4827,15 @@
         "kmPerL": "km/L",
         "mpgUS": "MPG (US)",
         "mpgUK": "MPG (UK)",
-        "costPer100km": "Cout par 100km",
-        "annualCost": "Cout annuel de carburant",
-        "tripFuel": "Carburant necessaire",
-        "tripCost": "Cout du trajet",
+        "costPer100km": "Coût par 100km",
+        "annualCost": "Coût annuel de carburant",
+        "tripFuel": "Carburant nécessaire",
+        "tripCost": "Coût du trajet",
         "moreEfficient": "Plus efficace",
-        "vehicleNumber": "Vehicule {number}",
-        "savingsPer100km": "Economies par 100km",
-        "annualSavings": "Economies annuelles",
-        "calculationSteps": "Etapes de calcul",
+        "vehicleNumber": "Véhicule {number}",
+        "savingsPer100km": "Économies par 100km",
+        "annualSavings": "Économies annuelles",
+        "calculationSteps": "Étapes de calcul",
         "ratings": {
           "excellent": "Excellent (<5 L/100km)",
           "good": "Bon (5-7 L/100km)",
@@ -4845,13 +4845,13 @@
       },
       "financing": {
         "modes": {
-          "loan": "Pret",
+          "loan": "Prêt",
           "lease": "Leasing",
           "compare": "Comparer"
         },
-        "vehicleDetails": "Details du vehicule",
-        "vehicleDetailsDescription": "Entrez le prix du vehicule et les details de paiement",
-        "vehiclePrice": "Prix du vehicule",
+        "vehicleDetails": "Détails du véhicule",
+        "vehicleDetailsDescription": "Entrez le prix du véhicule et les détails de paiement",
+        "vehiclePrice": "Prix du véhicule",
         "downPayment": "Acompte",
         "tradeInValue": "Valeur de reprise",
         "currency": "Devise",
@@ -4860,27 +4860,27 @@
           "eur": "Euro (EUR)"
         },
         "includeVAT": "Inclure TVA suisse",
-        "loanDetails": "Details du pret",
-        "leaseDetails": "Details du leasing",
-        "interestRate": "Taux d'interet (%)",
-        "loanTerm": "Duree du pret",
-        "leaseTerm": "Duree du leasing",
-        "residualValue": "Valeur residuelle (%)",
+        "loanDetails": "Détails du prêt",
+        "leaseDetails": "Détails du leasing",
+        "interestRate": "Taux d'intérêt (%)",
+        "loanTerm": "Durée du prêt",
+        "leaseTerm": "Durée du leasing",
+        "residualValue": "Valeur résiduelle (%)",
         "leaseAPR": "TAE leasing (%)",
         "annualKmLimit": "Limite km annuelle",
         "months": "mois",
         "years": "ans",
         "year": "an",
         "month": "mois",
-        "loanResult": "Resume du pret",
-        "leaseResult": "Resume du leasing",
+        "loanResult": "Résumé du prêt",
+        "leaseResult": "Résumé du leasing",
         "comparisonResult": "Comparaison achat vs location",
         "perMonth": "par mois",
-        "loanAmount": "Montant du pret",
+        "loanAmount": "Montant du prêt",
         "totalPayments": "Paiements totaux",
-        "totalInterest": "Interets totaux",
-        "totalCost": "Cout total",
-        "capitalizedCost": "Cout capitalise",
+        "totalInterest": "Intérêts totaux",
+        "totalCost": "Coût total",
+        "capitalizedCost": "Coût capitalise",
         "depreciation": "Depreciation",
         "financeCharge": "Frais financiers",
         "total": "total",
@@ -4889,16 +4889,16 @@
         "amortizationSchedule": "Tableau d'amortissement",
         "payment": "Paiement",
         "principal": "Capital",
-        "interest": "Interets",
+        "interest": "Intérêts",
         "balance": "Solde",
         "showingFirst12Months": "Affichage des 12 premiers mois",
-        "lowerMonthlyPayment": "Paiement mensuel inferieur",
-        "lowerTotalCost": "Cout total inferieur",
+        "lowerMonthlyPayment": "Paiement mensuel inférieur",
+        "lowerTotalCost": "Coût total inférieur",
         "recommendation": "Recommandation",
-        "calculationSteps": "Etapes de calcul"
+        "calculationSteps": "Étapes de calcul"
       },
       "tireSizing": {
-        "input": "Entree",
+        "input": "Entrée",
         "result": "Dimensions du pneu",
         "modes": {
           "notation": "Notation du pneu",
@@ -4909,7 +4909,7 @@
         "tireSize": "Taille du pneu",
         "width": "Largeur (mm)",
         "aspectRatio": "Rapport d'aspect (%)",
-        "rimDiameter": "Diametre de jante (po)",
+        "rimDiameter": "Diamètre de jante (po)",
         "loadIndex": "Indice de charge",
         "speedRating": "Indice de vitesse",
         "compareMode": "Comparer les tailles",
@@ -4917,44 +4917,44 @@
         "compareTire": "Taille du pneu de comparaison",
         "comparisonResult": "Comparaison des tailles",
         "sidewallHeight": "Hauteur du flanc",
-        "overallDiameter": "Diametre total",
+        "overallDiameter": "Diamètre total",
         "circumference": "Circonference",
         "revolutionsPerKm": "Tours/km",
-        "diameterDifference": "Difference de diametre",
+        "diameterDifference": "Différence de diamètre",
         "speedometerError": "Erreur du compteur",
-        "withinTolerance": "Dans la tolerance recommandee (3%)",
-        "exceedsTolerance": "Depasse la tolerance recommandee",
-        "calculationSteps": "Etapes de calcul"
+        "withinTolerance": "Dans la tolérance recommandée (3%)",
+        "exceedsTolerance": "Dépasse la tolérance recommandée",
+        "calculationSteps": "Étapes de calcul"
       },
       "maintenance": {
-        "vehicleInfo": "Informations du vehicule",
-        "vehicleInfoDescription": "Entrez les details de votre vehicule et vos habitudes de conduite",
+        "vehicleInfo": "Informations du véhicule",
+        "vehicleInfoDescription": "Entrez les détails de votre véhicule et vos habitudes de conduite",
         "currentOdometer": "Compteur actuel (km)",
         "averageKmPerMonth": "Moyenne km/mois",
-        "registrationYear": "Annee d'immatriculation",
+        "registrationYear": "Année d'immatriculation",
         "registrationMonth": "Mois d'immatriculation",
         "oilType": "Type d'huile",
         "oilTypes": {
-          "synthetic": "Synthetique (15 000 km)",
+          "synthetic": "Synthétique (15 000 km)",
           "conventional": "Conventionnelle (10 000 km)"
         },
         "estimateDefaults": "Estimer les derniers services",
         "servicesTracked": "Services a suivre",
-        "servicesTrackedDescription": "Selectionnez les services a surveiller",
+        "servicesTrackedDescription": "Sélectionnez les services a surveiller",
         "lastServiceRecords": "Derniers services effectues",
-        "lastServiceRecordsDescription": "Entrez quand chaque service a ete effectue",
+        "lastServiceRecordsDescription": "Entrez quand chaque service a été effectue",
         "lastKm": "Dernier service (km)",
         "lastDate": "Date du dernier service",
         "mfkInspection": "Inspection MFK suisse",
-        "dueDate": "Date d'echeance",
+        "dueDate": "Date d'échéance",
         "months": "mois",
         "overdue": "En retard",
         "overdueServices": "En retard",
-        "dueSoonServices": "Bientot du",
+        "dueSoonServices": "Bientôt du",
         "okServices": "OK",
         "serviceSchedule": "Calendrier d'entretien",
         "serviceTypes": {
-          "oil_synthetic": "Huile et filtre (Synthetique)",
+          "oil_synthetic": "Huile et filtre (Synthétique)",
           "oil_conventional": "Huile et filtre (Conventionnelle)",
           "air_filter": "Filtre a air",
           "cabin_filter": "Filtre d'habitacle",
@@ -4964,7 +4964,7 @@
           "transmission_fluid": "Huile de transmission",
           "timing_belt": "Courroie de distribution",
           "brake_pads_front": "Plaquettes de frein avant",
-          "brake_pads_rear": "Plaquettes de frein arriere",
+          "brake_pads_rear": "Plaquettes de frein arrière",
           "brake_discs_front": "Disques de frein avant",
           "tires": "Pneus",
           "battery": "Batterie",
