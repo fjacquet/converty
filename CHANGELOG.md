@@ -18,7 +18,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Cooking densities for cocoa, lard, shortening and rolled oats.
-- BMI category now comes from the unrounded value shown (24,98 is "normal").
+- BMI is rounded to 2 decimals before the category is chosen, so the badge always matches the number shown (64 kg / 160 cm is 25, "overweight").
+- Install banner no longer crashes the page when the browser blocks site storage.
+- Money fields accept `10'000`, `1,5` and `1.5`; empty or invalid input shows an error instead of becoming 0.
+- Gauge ticks and chart axis labels follow the Swiss locale format; axis labels are compact in every language.
+- Reduced-motion setting also stops looping animations.
+- German and Italian labels on the pilot pages spelled with their accents and umlauts.
 - Compound interest shows its result on first load; URL values outside the offered options fall back to monthly / end of period.
 - Swiss group separator (`'`) is the same in every browser, so server and client render identical numbers.
 - Content is centred on wide screens (Tailwind 4 `container`).
