@@ -58,8 +58,8 @@ export function calculateBMI(input: BMIInput): CalculationResult<BMIResult> {
     return { ok: false, error: "Height must be positive", code: "INVALID_INPUT" };
   }
 
-  // Unrounded: the category must come from the same number the page displays.
-  const bmi = weightKg / (heightM * heightM);
+  // Rounded to the 2 decimals the page displays: the category must match the shown number.
+  const bmi = math.round(weightKg / (heightM * heightM), 2);
 
   // Healthy range: BMI 18.5 to 25 (WHO: normal is below 25).
   const healthyWeightRange = { min: 18.5 * heightM * heightM, max: 25 * heightM * heightM };
