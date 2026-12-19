@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Poser l'instance mathjs, le formateur unique et les règles « compréhensible » dont dépendent les 167 migrations, et corriger les défauts déjà connus (« 1/8 L », accents, bandeau en anglais).
+**Goal:** Poser l'instance mathjs, le formateur unique et les règles « compréhensible » dont dépendent les 191 migrations, et corriger les défauts déjà connus (« 1/8 L », accents, bandeau en anglais).
 
 **Architecture:** `src/lib/math.ts` (calcul, importé par les convertisseurs seulement), `src/lib/format/` (affichage, sans dépendance React sauf le hook), convertisseurs purs sans locale. Les pages formatent via `useFormatNumber()`.
 
@@ -180,7 +180,7 @@ it("1 ml → l: 0.001, no fraction", () => {
 
 **Files:** Create `docs/v8-progress.md`, `scripts/v8-progress.ts` ; Modify `docs/CALCULATOR_GUIDE.md` (section « Tests de référence v8 »).
 
-- [ ] **Step 1:** `scripts/v8-progress.ts` lit le registre (`src/lib/registry/`) et génère `docs/v8-progress.md` : une ligne par calculateur (catégorie, slug) et les 7 colonnes de la liste de contrôle du spec § 5, vides. Vérif : 167 lignes (`grep -c '^| ' docs/v8-progress.md` − en-tête = 167). Si le registre n'en compte pas 167, s'arrêter et signaler l'écart.
+- [ ] **Step 1:** `scripts/v8-progress.ts` lit le registre (`src/lib/registry/`) et génère `docs/v8-progress.md` : une ligne par calculateur (catégorie, slug) et les 7 colonnes de la liste de contrôle du spec § 5, vides. Vérif : 191 lignes (`grep -c '^| ' docs/v8-progress.md` − en-tête = 191). Si le registre n'en compte pas 191, s'arrêter et signaler l'écart.
 - [ ] **Step 2:** Section guide : format d'un cas de référence (`it("<cas> — source: <URL ou référence>")`), interdiction d'un attendu calculé par notre code, test de la chaîne affichée via `formatValue`. Commit `docs: v8 progress tracker and reference-test convention`.
 
 ### Task 9: Contrôle du poids
