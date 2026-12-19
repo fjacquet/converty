@@ -2,7 +2,7 @@
 
 import { AlertCircle, DollarSign, Server } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { CsvExportButton, InputField, PdfExportButton, ResultGrid } from "@/components/converter";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
@@ -15,6 +15,8 @@ import {
 } from "@/components/ui/select";
 import {
   calculateWindowsLicensing,
+  getPricingWarning,
+  getPricingWarningSteps,
   type WindowsLicensingInput,
   type WindowsLicensingResult,
 } from "@/lib/converters/infrastructure/windows-licensing";
@@ -42,6 +44,9 @@ export function WindowsLicensingCalculator() {
   const format = useFormatter();
   const { values, setValue, result, calculationError } = useWindowsLicensingStore();
   useUrlHydration(useWindowsLicensingStore);
+  // Staleness depends on "now": computed after mount so the static HTML and the first client render match
+  const [pricingWarning, setPricingWarning] = useState<ReturnType<typeof getPricingWarning>>();
+  useEffect(() => setPricingWarning(getPricingWarning(new Date())), []);
 
   // PDF export sections
   const pdfSections: PdfSection[] = useMemo(() => {
@@ -320,7 +325,10 @@ export function WindowsLicensingCalculator() {
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-2 rounded-lg bg-muted p-4">
-                    {result.steps.map((step, index) => (
+                    {[
+                      ...result.steps,
+                      ...(pricingWarning ? getPricingWarningSteps(pricingWarning) : []),
+                    ].map((step, index) => (
                       <div key={`step-${index}-${step.slice(0, 20)}`} className="flex gap-3">
                         <span className="text-sm font-medium text-muted-foreground">
                           {index + 1}.
@@ -333,7 +341,7 @@ export function WindowsLicensingCalculator() {
               </Card>
 
               {/* Pricing Disclaimer Card */}
-              {result.pricingWarning && (
+              {pricingWarning && (
                 <Card className="border-blue-500/50 bg-blue-500/10">
                   <CardContent className="pt-6">
                     <div className="flex items-start gap-3">
@@ -343,7 +351,7 @@ export function WindowsLicensingCalculator() {
                           {t("pricingDisclaimer")}
                         </p>
                         <a
-                          href={result.pricingWarning.vendorUrl}
+                          href={pricingWarning.vendorUrl}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="text-sm text-blue-700 dark:text-blue-300 underline hover:no-underline"

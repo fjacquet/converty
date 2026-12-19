@@ -32,6 +32,8 @@ import {
   getSwissLoanTerms,
   getSwissMortgageRates,
 } from "@/lib/converters/realestate/mortgage-swiss";
+import { withoutUrlSync } from "@/lib/middleware/url-sync";
+import { todayLocalISO } from "@/lib/utils/format";
 import { useSwissMortgageStore } from "@/stores/mortgage-swiss-store";
 
 export function MortgageSwissCalculator() {
@@ -63,7 +65,13 @@ export function MortgageSwissCalculator() {
 
   // Calculate on mount
   useEffect(() => {
-    calculate();
+    // Pristine load must not write ?z=: the date default and first calculate stay out of the URL.
+    withoutUrlSync(() => {
+      if (!useSwissMortgageStore.getState().startDate) {
+        useSwissMortgageStore.setState({ startDate: todayLocalISO() });
+      }
+      calculate();
+    });
   }, [calculate]);
 
   const formatCurrency = (value: number) => formatCurrencyValue(value, currency);

@@ -18,7 +18,7 @@ import { InputField, ResultGrid } from "@/components/converter";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { calculateLoan, type LoanInput, type LoanResult } from "@/lib/converters/finance/loan";
 import { LoanFormSchema } from "@/lib/schemas/finance";
-import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
+import { createCalculatorStore, useTodayDefault, useUrlHydration } from "@/stores/calculator-store";
 
 const useLoanStore = createCalculatorStore<LoanInput, LoanResult>({
   name: "loan-calculator",
@@ -27,7 +27,7 @@ const useLoanStore = createCalculatorStore<LoanInput, LoanResult>({
     loanAmount: 25000,
     interestRate: 8.5,
     loanTerm: 60,
-    startDate: new Date().toISOString().split("T")[0],
+    startDate: "", // today after mount (useTodayDefault)
   },
   calculate: calculateLoan,
 });
@@ -37,6 +37,7 @@ export function LoanCalculator() {
   const format = useFormatter();
   const { values, setValue, result, errors, calculationError } = useLoanStore();
   useUrlHydration(useLoanStore);
+  useTodayDefault(useLoanStore, "startDate");
 
   const formatCurrency = (value: number) => {
     return format.number(value, {

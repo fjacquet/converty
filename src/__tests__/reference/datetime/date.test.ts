@@ -41,8 +41,7 @@ describe("date calculator (add/subtract)", () => {
     expect(r.formattedDate).toBe("Friday, February 28, 2025");
   });
 
-  it.fails("2024-01-01 + 100 days is the same date in America/Los_Angeles — source: ISO 8601 dates carry no timezone", () => {
-    // v8-bug: '2024-01-01' parsed as UTC midnight then read in local time: expected April 10, actual April 9 (Tuesday)
+  it("2024-01-01 + 100 days is the same date in America/Los_Angeles — source: ISO 8601 dates carry no timezone", () => {
     const r = run("America/Los_Angeles", "2024-01-01", "add", { days: "100" });
     expect(r.formattedDate).toBe("Wednesday, April 10, 2024");
   });

@@ -38,8 +38,7 @@ describe("hours calculator", () => {
     expect(r.totalHours).toBe(7);
   });
 
-  it.fails("2024-03-09 22:00 to 2024-03-10 06:00 in America/Los_Angeles = 7 h elapsed (US DST starts 2024-03-10) — source: Python zoneinfo", () => {
-    // v8-bug: UTC-parsed dates shifted one day back in UTC-8, so the DST jump is missed; expected 7, actual 8
+  it("2024-03-09 22:00 to 2024-03-10 06:00 in America/Los_Angeles = 7 h elapsed (US DST starts 2024-03-10) — source: Python zoneinfo", () => {
     const r = run("America/Los_Angeles", {
       startTime: "22:00",
       endTime: "06:00",

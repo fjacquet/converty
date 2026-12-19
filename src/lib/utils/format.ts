@@ -105,3 +105,23 @@ export function formatCurrency(value: number, currency = "USD", locale = "en-US"
     currency,
   }).format(value);
 }
+
+/** Visitor's calendar day as YYYY-MM-DD (toISOString would give the UTC day). Client-only: call after mount. */
+export function todayLocalISO(now = new Date()): string {
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+}
+
+/**
+ * Build-data timestamps: fixed zone so server and browser agree. Explicit fields only:
+ * dateStyle/timeStyle cannot be combined with timeZoneName (Intl throws, next-intl then falls back to Date#toString).
+ */
+export const ZURICH_DATE_TIME_FORMAT = {
+  year: "numeric",
+  month: "short",
+  day: "numeric",
+  hour: "2-digit",
+  minute: "2-digit",
+  timeZone: "Europe/Zurich",
+  timeZoneName: "short",
+} as const;

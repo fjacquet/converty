@@ -47,9 +47,9 @@ export function calculateDate(input: DateInput): CalculationResult<DateResult> {
   const multiplier = input.operation === "add" ? 1 : -1;
 
   const resultDate = new Date(startDate);
-  resultDate.setFullYear(resultDate.getFullYear() + years * multiplier);
-  resultDate.setMonth(resultDate.getMonth() + months * multiplier);
-  resultDate.setDate(resultDate.getDate() + (weeks * 7 + days) * multiplier);
+  resultDate.setUTCFullYear(resultDate.getUTCFullYear() + years * multiplier);
+  resultDate.setUTCMonth(resultDate.getUTCMonth() + months * multiplier);
+  resultDate.setUTCDate(resultDate.getUTCDate() + (weeks * 7 + days) * multiplier);
 
   const daysFromStart = Math.round(
     (resultDate.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24)
@@ -64,8 +64,9 @@ export function calculateDate(input: DateInput): CalculationResult<DateResult> {
         year: "numeric",
         month: "long",
         day: "numeric",
+        timeZone: "UTC",
       }),
-      dayOfWeekKey: DAY_OF_WEEK_KEYS[resultDate.getDay()],
+      dayOfWeekKey: DAY_OF_WEEK_KEYS[resultDate.getUTCDay()],
       daysFromStart: Math.abs(daysFromStart),
     },
   };

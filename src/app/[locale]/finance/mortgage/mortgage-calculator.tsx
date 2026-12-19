@@ -22,7 +22,7 @@ import {
   type MortgageResult,
 } from "@/lib/converters/finance/mortgage";
 import { MortgageFormSchema } from "@/lib/schemas/finance";
-import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
+import { createCalculatorStore, useTodayDefault, useUrlHydration } from "@/stores/calculator-store";
 
 const useMortgageStore = createCalculatorStore<MortgageInput, MortgageResult>({
   name: "mortgage-calculator",
@@ -37,7 +37,7 @@ const useMortgageStore = createCalculatorStore<MortgageInput, MortgageResult>({
     homeInsurance: 1200,
     pmi: 0,
     hoaFees: 0,
-    startDate: new Date().toISOString().split("T")[0],
+    startDate: "", // today after mount (useTodayDefault)
   },
   calculate: calculateMortgage,
 });
@@ -49,6 +49,7 @@ export function MortgageCalculator() {
   const format = useFormatter();
   const { values, setValue, result, errors, calculationError } = useMortgageStore();
   useUrlHydration(useMortgageStore);
+  useTodayDefault(useMortgageStore, "startDate");
 
   const formatCurrency = (value: number) => {
     return format.number(value, {

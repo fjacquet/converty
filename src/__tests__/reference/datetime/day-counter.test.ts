@@ -27,8 +27,7 @@ describe("day counter", () => {
     expect([r.totalDays, r.weeks, r.remainingDays]).toEqual([366, 52, 2]);
   });
 
-  it.fails("business days 2024-01-01..2024-01-31 identical in America/Los_Angeles — source: ISO 8601 dates are timezone-free", () => {
-    // v8-bug: UTC-midnight dates read via local getDay() shift one day back in UTC-8; weekdays counted wrongly
+  it("business days 2024-01-01..2024-01-31 identical in America/Los_Angeles — source: ISO 8601 dates are timezone-free", () => {
     const r = run("America/Los_Angeles", "2024-01-01", "2024-01-31", true);
     expect(r.businessDays).toBe(23);
   });

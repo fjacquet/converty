@@ -9,19 +9,17 @@ import {
   type OvulationResult,
 } from "@/lib/converters/health/ovulation-calculator";
 import { OvulationFormSchema } from "@/lib/schemas/health";
-import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
+import { createCalculatorStore, useTodayDefault, useUrlHydration } from "@/stores/calculator-store";
 
 interface FormValues {
   lastPeriodDate: string;
   cycleLength: string;
 }
 
-const today = new Date().toISOString().split("T")[0];
-
 const useStore = createCalculatorStore<FormValues, OvulationResult | null>({
   name: "ovulation-calculator",
   initialValues: {
-    lastPeriodDate: today,
+    lastPeriodDate: "", // set to the visitor's today after mount (build-time date would be frozen)
     cycleLength: "28",
   },
   schema: OvulationFormSchema,
@@ -40,6 +38,7 @@ export function OvulationCalculatorComponent() {
 
   const { values, setValue, result, errors, calculationError } = useStore();
   useUrlHydration(useStore);
+  useTodayDefault(useStore, "lastPeriodDate");
 
   const getFertilityColor = (fertility: string) => {
     switch (fertility) {

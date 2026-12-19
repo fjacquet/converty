@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { calculatePeriod } from "@/lib/converters/health/period-calculator";
 
 // Note: calculatePeriod internally uses new Date() for "today" — tests verify
@@ -126,5 +126,28 @@ describe("calculatePeriod", () => {
         0
       );
     });
+  });
+});
+
+describe("calculatePeriod across DST (any TZ)", () => {
+  it("lists upcoming periods as exact 28-day steps in every time zone", () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(2026, 11, 15, 12, 0, 0)); // local noon, 2026-12-15
+    try {
+      const r = calculatePeriod({ lastPeriodDate: "2026-12-01", cycleLength: 28, periodLength: 5 });
+      expect(r.ok).toBe(true);
+      const v = (r as { ok: true; value: any }).value;
+      expect(v.nextPeriodDate).toBe("2026-12-29");
+      expect(v.upcomingPeriods.map((p: any) => p.startDate)).toEqual([
+        "2026-12-29",
+        "2027-01-26",
+        "2027-02-23",
+        "2027-03-23",
+        "2027-04-20",
+        "2027-05-18",
+      ]);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

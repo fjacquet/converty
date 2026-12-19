@@ -1,6 +1,6 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
 import { useCallback, useEffect, useState } from "react";
 import {
   formatDuration,
@@ -10,6 +10,7 @@ import {
   getSunTimes,
   getTimeUntilGoldenHour,
 } from "@/lib/converters/photo/sun-position";
+import { todayLocalISO } from "@/lib/utils/format";
 import {
   CameraSettingsCards,
   ColorTemperatureTable,
@@ -29,19 +30,20 @@ export function GoldenHourGuide() {
   const t = useTranslations("calculator.labels");
   const tPhoto = useTranslations("calculator.photo");
   const tCommon = useTranslations("common");
+  const format = useFormatter();
 
   const [location, setLocation] = useState<LocationState>({ status: "idle" });
-  const [selectedDate, setSelectedDate] = useState(() => {
-    const today = new Date();
-    return today.toISOString().split("T")[0];
-  });
-  const [now, setNow] = useState(() => new Date());
+  // "Now" and today are set after mount: a build-time value would differ from the visitor's
+  const [selectedDate, setSelectedDate] = useState("");
+  const [now, setNow] = useState<Date | null>(null);
   const [manualMode, setManualMode] = useState(false);
   const [manualLat, setManualLat] = useState("40.7128");
   const [manualLng, setManualLng] = useState("-74.0060");
 
   // Update current time every minute
   useEffect(() => {
+    setSelectedDate(todayLocalISO());
+    setNow(new Date());
     const interval = setInterval(() => {
       setNow(new Date());
     }, 60000);
@@ -119,12 +121,12 @@ export function GoldenHourGuide() {
     return null;
   };
 
-  const coords = getCoordinates();
+  const coords = now && selectedDate ? getCoordinates() : null;
   const dateForCalc = new Date(`${selectedDate}T12:00:00`);
   const sunTimes = coords ? getSunTimes(dateForCalc, coords.lat, coords.lng) : null;
-  const sunPosition = coords ? getSunPosition(now, coords.lat, coords.lng) : null;
-  const currentPhase = coords ? getCurrentLightPhase(now, coords.lat, coords.lng) : null;
-  const nextGoldenHour = coords ? getTimeUntilGoldenHour(now, coords.lat, coords.lng) : null;
+  const sunPosition = coords && now ? getSunPosition(now, coords.lat, coords.lng) : null;
+  const currentPhase = coords && now ? getCurrentLightPhase(now, coords.lat, coords.lng) : null;
+  const nextGoldenHour = coords && now ? getTimeUntilGoldenHour(now, coords.lat, coords.lng) : null;
 
   return (
     <div className="space-y-6">
@@ -264,7 +266,7 @@ export function GoldenHourGuide() {
         <div className="space-y-4">
           <p className="text-sm font-medium">
             {tPhoto("sunTimesFor")}{" "}
-            {new Date(selectedDate).toLocaleDateString(undefined, { dateStyle: "full" })}
+            {format.dateTime(new Date(selectedDate), { dateStyle: "full", timeZone: "UTC" })}
           </p>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div className="p-3 rounded-lg border bg-orange-500/10">

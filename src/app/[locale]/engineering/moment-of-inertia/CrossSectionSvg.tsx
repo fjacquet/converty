@@ -409,7 +409,7 @@ export function CrossSectionSvg({
       className={`w-full h-full ${className}`}
       xmlns="http://www.w3.org/2000/svg"
     >
-      <title>Cross-section: {shape}</title>
+      <title>{`Cross-section: ${shape}`}</title>
       <desc>
         {shape} cross-section with {showCentroid ? "centroid" : ""} {showAxes ? "axes" : ""}
       </desc>
