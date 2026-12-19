@@ -17,7 +17,7 @@ Maths = mathjs, sans facteur maison · Réf. = 2–3 cas sourcés testés sur la
 | chemistry | ph-calculator |   |   |   |   |   |   |   |
 | chemistry | stoichiometry |   |   |   |   |   |   |   |
 | color | rgb |   |   |   |   |   |   |   |
-| cooking | cooking-units | x | x | x | x | x | x | x |
+| cooking | cooking-units | x | x | x | x | x | x |  (ingredient names / shared keys pending phase 3) |
 | cooking | food-cost |   |   |   |   |   |   |   |
 | cooking | nutrition-calculator |   |   |   |   |   |   |   |
 | cooking | recipe-scaler |   |   |   |   |   |   |   |
@@ -49,7 +49,7 @@ Maths = mathjs, sans facteur maison · Réf. = 2–3 cas sourcés testés sur la
 | finance | auto-loan |   |   |   |   |   |   |   |
 | finance | bond-calculator |   |   |   |   |   |   |   |
 | finance | break-even |   |   |   |   |   |   |   |
-| finance | compound-interest | x | x | x | x | x | x | x |
+| finance | compound-interest | x | x | x | x | x | x |  (ingredient names / shared keys pending phase 3) |
 | finance | credit-card |   |   |   |   |   |   |   |
 | finance | currency |   |   |   |   |   |   |   |
 | finance | debt-payoff |   |   |   |   |   |   |   |
@@ -70,7 +70,7 @@ Maths = mathjs, sans facteur maison · Réf. = 2–3 cas sourcés testés sur la
 | finance | tip |   |   |   |   |   |   |   |
 | health | army-body-fat |   |   |   |   |   |   |   |
 | health | bac-calculator |   |   |   |   |   |   |   |
-| health | bmi | x | x | x | x | x | x | x |
+| health | bmi | x | x | x | x | x | x |  (ingredient names / shared keys pending phase 3) |
 | health | bmr-calculator |   |   |   |   |   |   |   |
 | health | body-fat |   |   |   |   |   |   |   |
 | health | body-surface-area |   |   |   |   |   |   |   |
