@@ -17,3 +17,4 @@ jobs:
         with: { node-version: "24", cache: "npm" }
       - run: npm ci
       - run: npx biome check src/ --diagnostic-level=error
+      - run: npm run i18n:keys
