@@ -1,10 +1,11 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
+import { useState } from "react";
 import { InputField } from "@/components/converter/input-field";
 import { ResultHero } from "@/components/converter/result-hero";
 import { SegmentedControl } from "@/components/converter/segmented-control";
-import { SliderField } from "@/components/converter/slider-field";
+import { parseLocaleNumber, SliderField } from "@/components/converter/slider-field";
 import { TimeSeriesChart } from "@/components/converter/time-series-chart";
 import { Card, CardContent } from "@/components/ui/card";
 import { type Locale, localeFormats } from "@/i18n/config";
@@ -69,6 +70,45 @@ const useCompoundInterestStore = createCalculatorStore<
 
 const FREQUENCY_KEY = { annually: "annual", quarterly: "quarterly", monthly: "monthly" } as const;
 
+/** Money field: locale-aware text parsing; empty or unparsable input shows an error and is not stored. */
+function MoneyField(props: {
+  id: string;
+  label: string;
+  unit: string;
+  value: number;
+  storeError?: string;
+  onValue: (n: number) => void;
+}) {
+  const { id, label, unit, value, storeError, onValue } = props;
+  const tv = useTranslations("common.validation");
+  const [text, setText] = useState(String(value));
+  const [error, setError] = useState<string>();
+
+  function onText(raw: string) {
+    setText(raw);
+    const n = parseLocaleNumber(raw);
+    if (n === null || !Number.isFinite(n)) setError(tv("invalidNumber"));
+    else if (n < 0) setError(tv("positiveNumber"));
+    else {
+      setError(undefined);
+      onValue(n);
+    }
+  }
+
+  return (
+    <InputField
+      id={id}
+      label={label}
+      unit={unit}
+      type="text"
+      inputMode="decimal"
+      value={text}
+      onChange={onText}
+      error={error ?? storeError}
+    />
+  );
+}
+
 export function CompoundInterestCalculator() {
   const t = useTranslations("converter.compound-interest");
   const fmt = useFormatNumber();
@@ -126,23 +166,21 @@ export function CompoundInterestCalculator() {
         )}
 
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-          <InputField
+          <MoneyField
             id="principal"
             label={t("initial")}
             unit={currency}
             value={values.principal}
-            onChange={(v) => setValue("principal", Number.parseFloat(v) || 0)}
-            min={0}
-            error={errors.principal}
+            onValue={(n) => setValue("principal", n)}
+            storeError={errors.principal}
           />
-          <InputField
+          <MoneyField
             id="monthlyContribution"
             label={t("monthlyContribution")}
             unit={currency}
             value={values.monthlyContribution}
-            onChange={(v) => setValue("monthlyContribution", Number.parseFloat(v) || 0)}
-            min={0}
-            error={errors.monthlyContribution}
+            onValue={(n) => setValue("monthlyContribution", n)}
+            storeError={errors.monthlyContribution}
           />
         </div>
 

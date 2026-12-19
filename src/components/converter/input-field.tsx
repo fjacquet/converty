@@ -25,6 +25,7 @@ interface InputFieldProps {
   units?: UnitOption[];
   selectedUnit?: string;
   onUnitChange?: (unit: string) => void;
+  inputMode?: "decimal";
   type?: "text" | "number" | "date" | "time" | "datetime-local";
   min?: number | string;
   max?: number | string;
@@ -45,6 +46,7 @@ export function InputField({
   selectedUnit,
   onUnitChange,
   type = "number",
+  inputMode,
   min,
   max,
   step,
@@ -60,6 +62,7 @@ export function InputField({
         <Input
           id={id}
           type={type}
+          inputMode={inputMode}
           value={value}
           onChange={(e) => onChange(e.target.value)}
           min={min}
