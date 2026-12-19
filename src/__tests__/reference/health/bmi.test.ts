@@ -56,8 +56,8 @@ describe("BMI reference cases", () => {
   it(`64 kg / 160 cm = 25.00 is overweight; healthy max 63.97 kg, lose 0.03 kg — source: ${WHO}`, () => {
     const r = val(calculateBMI({ weight: 64, weightUnit: "kg", height: 160, heightUnit: "cm" }));
     expect(r.category).toBe("overweight");
-    expect(formatValue(r.healthyWeightRange.max, "en")).toBe("63.97");
-    expect(r.weightToHealthy).toBeCloseTo(0.03, 2);
+    expect(r.healthyWeightRange.max).toBe(63.97);
+    expect(r.weightToHealthy).toBe(0.03);
   });
   it(`70 kg / 175 cm is normal: nothing to lose or gain — source: ${WHO}`, () => {
     expect(

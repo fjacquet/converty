@@ -62,11 +62,14 @@ export function calculateBMI(input: BMIInput): CalculationResult<BMIResult> {
   const bmi = math.round(weightKg / (heightM * heightM), 2);
 
   // Healthy range: BMI 18.5 to 24.99 (WHO: normal is below 25; 25.00 displays as overweight).
-  const healthyWeightRange = { min: 18.5 * heightM * heightM, max: 24.99 * heightM * heightM };
+  const healthyWeightRange = {
+    min: math.round(18.5 * heightM * heightM, 2),
+    max: math.round(24.99 * heightM * heightM, 2),
+  };
 
   let weightToHealthy: number | null = null;
-  if (bmi < 18.5) weightToHealthy = healthyWeightRange.min - weightKg;
-  else if (bmi >= 25) weightToHealthy = weightKg - healthyWeightRange.max;
+  if (bmi < 18.5) weightToHealthy = math.round(healthyWeightRange.min - weightKg, 2);
+  else if (bmi >= 25) weightToHealthy = math.round(weightKg - healthyWeightRange.max, 2);
 
   return {
     ok: true,
