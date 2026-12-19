@@ -76,7 +76,11 @@ export function InstallPrompt() {
     // Detect if already installed (running in standalone mode)
     const standalone = window.matchMedia("(display-mode: standalone)").matches;
     setIsStandalone(standalone);
-    setDismissed(localStorage.getItem(DISMISS_KEY) === "1");
+    try {
+      setDismissed(localStorage.getItem(DISMISS_KEY) === "1");
+    } catch {
+      // Storage blocked (privacy mode): treat as not dismissed.
+    }
 
     // Listen for Chrome/Edge install prompt event
     const handleBeforeInstallPrompt = (e: Event) => {
@@ -122,7 +126,11 @@ export function InstallPrompt() {
   }
 
   const dismiss = () => {
-    localStorage.setItem(DISMISS_KEY, "1");
+    try {
+      localStorage.setItem(DISMISS_KEY, "1");
+    } catch {
+      // Storage blocked: dismiss for this page view only.
+    }
     setDismissed(true);
   };
 

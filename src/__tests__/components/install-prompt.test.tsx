@@ -53,4 +53,16 @@ describe("InstallPrompt banner", () => {
     await new Promise((r) => setTimeout(r, 0));
     expect(container.innerHTML).toBe("");
   });
+  it("renders and dismisses when localStorage throws", async () => {
+    vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
+      throw new Error("blocked");
+    });
+    vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+      throw new Error("blocked");
+    });
+    renderIOS("fr", fr);
+    fireEvent.click(await screen.findByLabelText("Fermer"));
+    expect(screen.queryByText("Installer Converty")).toBeNull();
+    vi.restoreAllMocks();
+  });
 });
