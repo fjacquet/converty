@@ -41,4 +41,16 @@ describe("BMI reference cases", () => {
     expect(formatValue(r.bmi, "en")).toBe("24.98");
     expect(r.category).toBe("normal");
   });
+  it.each([
+    [64, 160, 25, "overweight"],
+    [56, 174, 18.5, "normal"],
+    [73, 156, 30, "obese-1"],
+  ])(
+    "%i kg / %i cm shows %d and categorises on the shown number (float drift)",
+    (w, h, bmi, category) => {
+      const r = val(calculateBMI({ weight: w, weightUnit: "kg", height: h, heightUnit: "cm" }));
+      expect(r.bmi).toBe(bmi);
+      expect(r.category).toBe(category);
+    }
+  );
 });
