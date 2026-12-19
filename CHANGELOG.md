@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- v8 theme: OKLCH tokens from the approved mockups (blue palette, Inter, 8 px radius, compact density), light and dark, series and status colours, reduced-motion rule.
+- Header: dark bar with inline search and a single menu (language, theme, categories).
+- Converter components: `ResultHero`, `SegmentedControl`, `SliderField` (locale-aware number parsing, out-of-range message), `SwapButton`, `ArcGauge`, `EquivalentsGrid`, `TimeSeriesChart` (chart and table views).
+- Compact converter layout with translated "About" heading; install banner in the page flow, dismissal remembered.
+- Pilot pages on the v8 components: cooking units (US labelling values, conversions through mathjs units), BMI (WHO adult zones, gauge, healthy-weight range), compound interest (stacked growth chart, contribution timing).
+
+### Fixed
+
+- Cooking densities for cocoa, lard, shortening and rolled oats.
+- BMI category now comes from the unrounded value shown (24,98 is "normal").
+- Compound interest shows its result on first load; URL values outside the offered options fall back to monthly / end of period.
+- Swiss group separator (`'`) is the same in every browser, so server and client render identical numbers.
+- Content is centred on wide screens (Tailwind 4 `container`).
+- French labels: "Copié !", "Réinitialiser", "Intérêts composés", "À l'unité", "Poids à prendre".
+
 ### Changed
 
 - Whole-graph minor refresh; Biome 2.6.11.
