@@ -60,6 +60,7 @@
     "menu": "Menu",
     "chart": "Grafico",
     "table": "Tabella",
+    "highlighted": "Selezione",
     "swapUnits": "Inverti le unità",
     "about": "Informazioni su {title}",
     "theme": "Tema"

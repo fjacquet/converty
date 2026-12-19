@@ -60,6 +60,7 @@
     "menu": "Menu",
     "chart": "Chart",
     "table": "Table",
+    "highlighted": "Highlighted",
     "swapUnits": "Swap units",
     "about": "About {title}",
     "theme": "Theme"
