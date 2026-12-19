@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { formatMoney, formatValue } from "@/lib/format/number";
+import { formatCompact, formatMoney, formatValue } from "@/lib/format/number";
 
 // Expected strings: Intl/CLDR output (Node 26 ICU) for the Swiss locales.
 describe("formatValue", () => {
@@ -44,5 +44,27 @@ describe("group separator across ICU builds", () => {
     expect(formatMoney(95580.75, "fr-CH", "CHF")).toBe("95'580.75\u00a0CHF");
     expect(formatValue(1234.5, "de-CH")).toBe("1'234.5");
     spy.mockRestore();
+  });
+});
+
+describe("formatCompact", () => {
+  const sp = (s: string) => s.replace(/[\u00a0\u202f]/g, " ");
+  it.each([
+    ["fr-CH", 1250, "1,3 k"],
+    ["fr-CH", 2500, "2,5 k"],
+    ["fr-CH", 100000, "100 k"],
+    ["de-CH", 1250, "1.3 k"],
+    ["de-CH", 2500, "2.5 k"],
+    ["de-CH", 100000, "100 k"],
+    ["de-CH", 1500000, "1.5 Mio."],
+    ["de-CH", 950, "950"],
+    ["it-CH", 1250, "1.3K"],
+    ["it-CH", 2500, "2.5K"],
+    ["it-CH", 100000, "100K"],
+    ["en-CH", 1250, "1.3K"],
+    ["en-CH", 2500, "2.5K"],
+    ["en-CH", 100000, "100K"],
+  ])("%s %d -> %s", (locale, value, expected) => {
+    expect(sp(formatCompact(value, locale))).toBe(expected);
   });
 });
