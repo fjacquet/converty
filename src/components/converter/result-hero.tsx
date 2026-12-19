@@ -15,6 +15,7 @@ export function ResultHero({ label, value, unit, readable, status, children }: R
   const Icon = status?.tone === "good" ? CheckCircle2 : AlertTriangle;
   return (
     <div
+      data-result-hero
       aria-live="polite"
       className="sticky top-13 z-10 rounded-lg bg-card p-4 text-card-foreground shadow-sm md:static"
     >
