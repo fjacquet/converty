@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { val } from "../_helpers";
 import { calculateQuadratic } from "@/lib/converters/math/quadratic";
+import { val } from "../_helpers";
 
 describe("quadratic-calculator reference", () => {
   it("x²-5x+6 → roots 2,3, vertex (2.5,-0.25) — source: https://www.mathsisfun.com/algebra/quadratic-equation.html", () => {

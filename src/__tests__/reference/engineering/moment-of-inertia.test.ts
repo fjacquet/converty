@@ -14,7 +14,10 @@ describe("moment-of-inertia reference cases", () => {
   });
 
   it(`circle d=100 and hollow circle 100/80: I=pi d^4/64 — source: ${S}`, () => {
-    expect(val(calculateMomentOfInertia({ shape: "circle", diameter: 100 })).Ix).toBeCloseTo(4908738.52, 0);
+    expect(val(calculateMomentOfInertia({ shape: "circle", diameter: 100 })).Ix).toBeCloseTo(
+      4908738.52,
+      0
+    );
     expect(
       val(calculateMomentOfInertia({ shape: "hollow-circle", diameter: 100, innerDiameter: 80 })).Ix
     ).toBeCloseTo(2898119.22, 0);
@@ -43,7 +46,9 @@ describe("moment-of-inertia reference cases", () => {
   });
 
   it(`parallel axis theorem: rectangle 100x200, axis 150 mm away, Ix' = Ic + A d^2 — source: ${S}`, () => {
-    const r = val(calculateMomentOfInertia({ shape: "rectangle", width: 100, height: 200, offsetY: 150 }));
+    const r = val(
+      calculateMomentOfInertia({ shape: "rectangle", width: 100, height: 200, offsetY: 150 })
+    );
     expect(r.Ix).toBeCloseTo(516666666.667, 0);
   });
 
@@ -74,7 +79,9 @@ describe("moment-of-inertia reference cases", () => {
   // v8-bug: angle I is the sum of each leg about its own centre (not a common centroidal axis).
   // Equal angle 100x100x10 (no fillets): centroid 28.684 mm, Ix=Iy=1,800,044 mm4.
   it.fails(`angle 100x100x10: centroidal Ix=Iy=1.800e6 mm4 — source: parallel-axis theorem (python3); cf. EN 10056-1 L100x100x10 Ix=177 cm4 incl. fillets`, () => {
-    const r = val(calculateMomentOfInertia({ shape: "angle", legWidth1: 100, legWidth2: 100, thickness: 10 }));
+    const r = val(
+      calculateMomentOfInertia({ shape: "angle", legWidth1: 100, legWidth2: 100, thickness: 10 })
+    );
     expect(r.area).toBe(1900);
     expect(r.Ix).toBeCloseTo(1800043.86, -2);
     expect(r.Iy).toBeCloseTo(1800043.86, -2);
@@ -92,7 +99,9 @@ describe("moment-of-inertia reference cases", () => {
   });
   // v8-bug: Ix 373 in4 vs AISC 304 in4 (physical sharp-corner upper bound 324 in4).
   it.fails("HSS10x10x5/8 Ix = 304 in4 — source: AISC Shapes Database v16 (optimalbeam.com hss10x10x5-8)", () => {
-    const r = val(calculateMomentOfInertia({ shape: "rectangle", beamSectionId: "hss10x10x0-625" }));
+    const r = val(
+      calculateMomentOfInertia({ shape: "rectangle", beamSectionId: "hss10x10x0-625" })
+    );
     expect(r.Ix / IN4).toBeCloseTo(304, 0);
   });
   // v8-bug: Ix 615 in4 vs AISC 457 in4 (sharp-corner upper bound 476 in4).

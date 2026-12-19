@@ -18,12 +18,25 @@ describe("ph-calculator reference cases", () => {
   });
 
   it("acetic acid 0.1 M (pKa 4.76) pH 2.88; NH3 0.1 M (pKb 4.75) pH 11.12 — source: exact quadratic solution (python3); CRC Handbook pKa 4.76 / pKb 4.75", () => {
-    expect(val(calculatePh({ mode: "weak-acid", concentration: 0.1, compound: "ch3cooh" })).ph).toBeCloseTo(2.883, 1);
-    expect(val(calculatePh({ mode: "weak-base", concentration: 0.1, compound: "nh3" })).ph).toBeCloseTo(11.122, 1);
+    expect(
+      val(calculatePh({ mode: "weak-acid", concentration: 0.1, compound: "ch3cooh" })).ph
+    ).toBeCloseTo(2.883, 1);
+    expect(
+      val(calculatePh({ mode: "weak-base", concentration: 0.1, compound: "nh3" })).ph
+    ).toBeCloseTo(11.122, 1);
   });
 
   it("Henderson-Hasselbalch acetate buffer [A-]=0.2, [HA]=0.1, pKa 4.76 -> pH 5.061 — source: Henderson-Hasselbalch equation", () => {
-    expect(val(calculatePh({ mode: "buffer", compound: "ch3cooh", acidConcentration: 0.1, baseConcentration: 0.2 })).ph).toBeCloseTo(5.061, 3);
+    expect(
+      val(
+        calculatePh({
+          mode: "buffer",
+          compound: "ch3cooh",
+          acidConcentration: 0.1,
+          baseConcentration: 0.2,
+        })
+      ).ph
+    ).toBeCloseTo(5.061, 3);
   });
 
   // v8-bug: 1e-8 M HCl returns pH 8.00 ("basic"); water autoionisation gives pH 6.978 (acidic).

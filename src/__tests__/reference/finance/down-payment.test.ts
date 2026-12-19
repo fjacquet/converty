@@ -5,7 +5,12 @@ import { unwrap } from "../_helpers";
 // Sinking fund payment = FV*i/((1+i)^n-1); with an existing balance: (FV - PV(1+i)^n)*i/((1+i)^n-1)
 // https://en.wikipedia.org/wiki/Sinking_fund ; https://www.investopedia.com/terms/f/futurevalue.asp
 describe("down-payment reference", () => {
-  const base = { homePrice: 500000, downPaymentPercent: 20, savingsGoalMonths: 60, annualReturnRate: 4 };
+  const base = {
+    homePrice: 500000,
+    downPaymentPercent: 20,
+    savingsGoalMonths: 60,
+    annualReturnRate: 4,
+  };
 
   it("100,000 target in 60 months at 4% from zero = 1,508.32/month — source: sinking-fund formula, python", () => {
     const v = unwrap(calculateDownPayment({ ...base, currentSavings: 0 }));

@@ -43,8 +43,8 @@ Each converter exports:
 // Example: src/lib/converters/health/bmi.ts
 
 export interface BmiInput {
-  weight: number;  // kg
-  height: number;  // cm
+  weight: number; // kg
+  height: number; // cm
 }
 
 export interface BmiResult {
@@ -79,8 +79,8 @@ Defines category structure:
 ```typescript
 interface CategoryMeta {
   id: string;
-  slug: string;         // URL path segment
-  name: string;         // Display name (use translations in UI)
+  slug: string; // URL path segment
+  name: string; // Display name (use translations in UI)
   description: string;
   icon: LucideIcon;
   subcategories?: SubcategoryMeta[];
@@ -93,13 +93,13 @@ Defines converter metadata:
 
 ```typescript
 interface ConverterMeta {
-  id: string;           // kebab-case, unique
-  slug: string;         // URL path segment
-  name: string;         // Display name
+  id: string; // kebab-case, unique
+  slug: string; // URL path segment
+  name: string; // Display name
   description: string;
-  category: string;     // Parent category id
+  category: string; // Parent category id
   subcategory?: string; // Optional grouping
-  keywords: string[];   // Search terms
+  keywords: string[]; // Search terms
   icon: LucideIcon;
   featured?: boolean;
 }

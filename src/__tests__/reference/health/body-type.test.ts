@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import { calculateBodyType } from "@/lib/converters/health/body-type-calculator";
 import { val } from "./_helpers";
 
-const GRANT = "Grant JP et al., Am J Clin Nutr 1981;34:2531 (frame size r = height/wrist: men >10.4 small, 9.6-10.4 medium, <9.6 large; women >11.0, 10.1-11.0, <10.1)";
+const GRANT =
+  "Grant JP et al., Am J Clin Nutr 1981;34:2531 (frame size r = height/wrist: men >10.4 small, 9.6-10.4 medium, <9.6 large; women >11.0, 10.1-11.0, <10.1)";
 
 describe("Body type / frame size reference cases", () => {
   const f = (gender: "male" | "female", height: number, wrist: number) =>

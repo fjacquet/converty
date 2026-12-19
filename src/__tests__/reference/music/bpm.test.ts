@@ -32,7 +32,13 @@ describe("BPM calculator", () => {
   });
 
   it("tempo markings: 72 adagio, 100 andante, 140 allegro, 65 larghetto, 180 presto — source: Wikipedia 'Tempo' (Adagio 66-76, Andante 76-108, Allegro 120-156, Larghetto 60-66, Presto 168-200)", () => {
-    expect([72, 100, 140, 65, 180].map(getTempoMarking)).toEqual(["adagio", "andante", "allegro", "larghetto", "presto"]);
+    expect([72, 100, 140, 65, 180].map(getTempoMarking)).toEqual([
+      "adagio",
+      "andante",
+      "allegro",
+      "larghetto",
+      "presto",
+    ]);
   });
 
   it.fails("every BPM in 1..1000 has a tempo marking — source: continuous tempo scale", () => {

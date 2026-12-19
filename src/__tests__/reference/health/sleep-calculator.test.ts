@@ -2,8 +2,10 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { calculateSleep } from "@/lib/converters/health/sleep-calculator";
 import { val } from "./_helpers";
 
-const NSF = "National Sleep Foundation recommendations, Hirshkowitz et al., Sleep Health 2015;1:40 (adults 7-9 h, older 7-8 h, teens 8-10 h, school-age 9-11 h)";
-const CYC = "90-minute cycles + ~14-15 min to fall asleep (Sleep Foundation https://www.sleepfoundation.org/stages-of-sleep)";
+const NSF =
+  "National Sleep Foundation recommendations, Hirshkowitz et al., Sleep Health 2015;1:40 (adults 7-9 h, older 7-8 h, teens 8-10 h, school-age 9-11 h)";
+const CYC =
+  "90-minute cycles + ~14-15 min to fall asleep (Sleep Foundation https://www.sleepfoundation.org/stages-of-sleep)";
 const norm = (s: string) => s.replace(/\s/g, " ");
 
 describe("Sleep calculator reference cases", () => {
@@ -17,7 +19,8 @@ describe("Sleep calculator reference cases", () => {
     else process.env.TZ = tz;
   });
   it(`adult 30 y 7-9 h, 70 y 7-8 h, 16 y 8-10 h, 8 y 9-11 h — source: ${NSF}`, () => {
-    const h = (age: number) => val(calculateSleep({ mode: "wakeTime", targetTime: "07:00", age })).recommendedHours;
+    const h = (age: number) =>
+      val(calculateSleep({ mode: "wakeTime", targetTime: "07:00", age })).recommendedHours;
     expect(h(30)).toEqual({ min: 7, max: 9 });
     expect(h(70)).toEqual({ min: 7, max: 8 });
     expect(h(16)).toEqual({ min: 8, max: 10 });

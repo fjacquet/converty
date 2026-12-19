@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { getAllElements, getBySymbol, getElementById, searchElements } from "@/lib/converters/chemistry/periodic-table-lookup";
+import {
+  getAllElements,
+  getBySymbol,
+  getElementById,
+  searchElements,
+} from "@/lib/converters/chemistry/periodic-table-lookup";
 
 // Source: IUPAC Periodic Table of the Elements (2021) / CIAAW abridged atomic weights.
 describe("periodic-table reference cases (IUPAC)", () => {

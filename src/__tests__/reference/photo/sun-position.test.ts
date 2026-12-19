@@ -7,7 +7,8 @@ const LAT = 46.5197;
 const LNG = 6.6323;
 const utcMin = (d: Date | null) => (d ? d.getUTCHours() * 60 + d.getUTCMinutes() : Number.NaN);
 const hm = (h: number, m: number) => h * 60 + m;
-const REF = "NOAA Solar Calculator algorithm (https://gml.noaa.gov/grad/solcalc/), computed with python astral";
+const REF =
+  "NOAA Solar Calculator algorithm (https://gml.noaa.gov/grad/solcalc/), computed with python astral";
 
 describe("sun position, Lausanne", () => {
   it(`2024-06-21 10:00Z altitude 60.0 / azimuth 132.1 — source: ephem (pyephem, XEphem), ${REF}`, () => {

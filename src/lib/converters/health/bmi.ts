@@ -11,12 +11,7 @@ export interface BMIInput {
 }
 
 export type BMICategory =
-  | "underweight"
-  | "normal"
-  | "overweight"
-  | "obese-1"
-  | "obese-2"
-  | "obese-3";
+  "underweight" | "normal" | "overweight" | "obese-1" | "obese-2" | "obese-3";
 
 export interface BMIResult {
   bmi: number;

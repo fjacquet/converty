@@ -11,11 +11,7 @@ export interface PortraitDistanceResult {
 }
 
 export type PortraitType =
-  | "headshot"
-  | "head-shoulders"
-  | "half-body"
-  | "full-body"
-  | "environmental";
+  "headshot" | "head-shoulders" | "half-body" | "full-body" | "environmental";
 
 const PORTRAIT_COVERAGE: Record<PortraitType, { height: number; name: string }> = {
   headshot: { height: 0.3, name: "Headshot" },

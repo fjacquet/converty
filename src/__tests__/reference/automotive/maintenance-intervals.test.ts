@@ -1,7 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { calculateMFKDue, calculateNextService, getServiceById } from "@/lib/converters/automotive/maintenance-intervals";
+import {
+  calculateMFKDue,
+  calculateNextService,
+  getServiceById,
+} from "@/lib/converters/automotive/maintenance-intervals";
 
-const VTS = "Swiss VTS (SR 741.41) Art. 33 para. 2 let. c no. 1: passenger cars first inspection 5 years (at latest 6) after first registration, then after 3 years, then every 2 years — fedlex.admin.ch/eli/cc/1995/4425_4425_4425";
+const VTS =
+  "Swiss VTS (SR 741.41) Art. 33 para. 2 let. c no. 1: passenger cars first inspection 5 years (at latest 6) after first registration, then after 3 years, then every 2 years — fedlex.admin.ch/eli/cc/1995/4425_4425_4425";
 const ymd = (d: Date) => d.toISOString().slice(0, 10);
 
 describe("maintenance-intervals reference cases", () => {

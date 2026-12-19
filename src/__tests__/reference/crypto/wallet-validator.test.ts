@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { TEST_ADDRESSES, validateWalletAddress, type WalletType } from "@/lib/converters/crypto/wallet-validator";
+import {
+  TEST_ADDRESSES,
+  validateWalletAddress,
+  type WalletType,
+} from "@/lib/converters/crypto/wallet-validator";
 import { val } from "../_helpers";
 
 const v = (address: string, type: WalletType) => val(validateWalletAddress(address, type));
@@ -75,8 +79,12 @@ describe("wallet-validator reference cases", () => {
   // bad Base58Check checksum — independent python3 check); the sample buttons would show "invalid" for them.
   it.fails("the page's own sample addresses (TEST_ADDRESSES valid ones) all validate — source: the module's own claim; BIP-173/BIP-350/Bitcoin wiki", () => {
     const bad = [
-      ...Object.entries(TEST_ADDRESSES.BTC.valid).filter(([, a]) => !v(a, "BTC").isValid).map(([k]) => `BTC ${k}`),
-      ...Object.entries(TEST_ADDRESSES.LTC.valid).filter(([, a]) => !v(a, "LTC").isValid).map(([k]) => `LTC ${k}`),
+      ...Object.entries(TEST_ADDRESSES.BTC.valid)
+        .filter(([, a]) => !v(a, "BTC").isValid)
+        .map(([k]) => `BTC ${k}`),
+      ...Object.entries(TEST_ADDRESSES.LTC.valid)
+        .filter(([, a]) => !v(a, "LTC").isValid)
+        .map(([k]) => `LTC ${k}`),
       ...(v(TEST_ADDRESSES.ETH.valid, "ETH").isValid ? [] : ["ETH"]),
     ];
     expect(bad).toEqual([]);

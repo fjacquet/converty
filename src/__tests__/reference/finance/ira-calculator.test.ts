@@ -36,7 +36,9 @@ describe("ira-calculator reference", () => {
 
   // v8-bug: age 50+ limit 8,000 instead of 8,600
   it.fails("2026 IRA limit for age 50+ is 8,600 — source: IRS Notice 2025-67", () => {
-    const v = unwrap(calculateIra({ ...base, currentAge: 50, retirementAge: 65, annualContribution: 8600 }));
+    const v = unwrap(
+      calculateIra({ ...base, currentAge: 50, retirementAge: 65, annualContribution: 8600 })
+    );
     expect(v.totalContributions).toBe(8600 * 15);
   });
 });

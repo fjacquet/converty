@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { val } from "../_helpers";
 import { calculateVolume } from "@/lib/converters/math/volume";
+import { val } from "../_helpers";
 
 describe("volume-calculator reference", () => {
   it("cube side 3 → V 27, SA 54 — source: https://www.mathsisfun.com/geometry/cube.html", () => {
@@ -29,7 +29,10 @@ describe("volume-calculator reference", () => {
     expect(r.surfaceArea).toBeCloseTo(75.3982, 4);
   });
   it("pyramid base area 36 h=5 → V 60 — source: https://www.mathsisfun.com/geometry/pyramids.html (V=⅓Bh)", () => {
-    expect(val(calculateVolume({ shape: "pyramid", baseArea: 36, height: 5 })).volume).toBeCloseTo(60, 9);
+    expect(val(calculateVolume({ shape: "pyramid", baseArea: 36, height: 5 })).volume).toBeCloseTo(
+      60,
+      9
+    );
   });
   it("torus R=3 r=1 → V 59.2176, SA 118.4353 — source: https://en.wikipedia.org/wiki/Torus (V=2π²Rr², A=4π²Rr)", () => {
     const r = val(calculateVolume({ shape: "torus", majorRadius: 3, minorRadius: 1 }));

@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { EMOJI_DATA, emojiToHTMLEntity, getEmojiUnicode, searchEmoji } from "@/lib/converters/web/emoji-chars";
+import {
+  EMOJI_DATA,
+  emojiToHTMLEntity,
+  getEmojiUnicode,
+  searchEmoji,
+} from "@/lib/converters/web/emoji-chars";
 
 describe("emoji-chars reference cases", () => {
   it("code points and decimal references: 😀 = U+1F600 = &#128512;; 🇨🇦 = U+1F1E8 U+1F1E6 = &#127464;&#127462; — source: Unicode emoji-test.txt (Unicode 15); UTS #51 flag sequences", () => {
@@ -10,7 +15,9 @@ describe("emoji-chars reference cases", () => {
   });
 
   it("every dataset row's unicode and htmlEntity fields match its emoji (80 rows, recomputed with python3) — source: Unicode code point values", () => {
-    const bad = EMOJI_DATA.filter((e) => e.unicode !== getEmojiUnicode(e.emoji) || e.htmlEntity !== emojiToHTMLEntity(e.emoji));
+    const bad = EMOJI_DATA.filter(
+      (e) => e.unicode !== getEmojiUnicode(e.emoji) || e.htmlEntity !== emojiToHTMLEntity(e.emoji)
+    );
     expect(bad.map((e) => e.name)).toEqual([]);
   });
 

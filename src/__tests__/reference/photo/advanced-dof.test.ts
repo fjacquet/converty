@@ -3,7 +3,13 @@ import { calculateAdvancedDoF } from "@/lib/converters/photo/advanced-dof";
 
 // CoC from viewing conditions: c = d*tan(1 arcmin)/enlargement (30 cpd = 1 arcmin/pixel, https://en.wikipedia.org/wiki/Visual_acuity),
 // DoF per Wikipedia Depth_of_field. Values by python3.
-const base = { sensorWidth: 36, sensorHeight: 24, printWidth: 254, viewingDistance: 450, visualAcuity: 30 };
+const base = {
+  sensorWidth: 36,
+  sensorHeight: 24,
+  printWidth: 254,
+  viewingDistance: 450,
+  visualAcuity: 30,
+};
 describe("advanced-dof (FF, 8x10 print at 450 mm, 30 cpd => c=0.01855 mm)", () => {
   it("50mm f/5.6 at 3 m: near 2.672 m, far 3.419 m — source: Wikipedia Depth_of_field with c from 1 arcmin", () => {
     const r = calculateAdvancedDoF({ ...base, aperture: 5.6, focalLength: 50, subjectDistance: 3 });

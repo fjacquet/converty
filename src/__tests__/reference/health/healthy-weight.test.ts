@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import { calculateHealthyWeight } from "@/lib/converters/health/healthy-weight-calculator";
 import { val } from "./_helpers";
 
-const WHO = "WHO BMI classification https://www.who.int/data/gho/data/themes/topics/topic-details/GHO/body-mass-index";
+const WHO =
+  "WHO BMI classification https://www.who.int/data/gho/data/themes/topics/topic-details/GHO/body-mass-index";
 
 describe("Healthy weight reference cases", () => {
   it(`175 cm: normal range 56.7-76.3 kg (BMI 18.5-24.9) — source: ${WHO}`, () => {
@@ -18,7 +19,9 @@ describe("Healthy weight reference cases", () => {
     expect(r.currentBmiThresholds.obese).toBeCloseTo(107.19, 1);
   });
   it(`Devine ideal weight male 175 cm medium frame = 70.5 kg — source: Devine 1974`, () => {
-    const r = val(calculateHealthyWeight({ height: 175, age: 30, gender: "male", frameSize: "medium" }));
+    const r = val(
+      calculateHealthyWeight({ height: 175, age: 30, gender: "male", frameSize: "medium" })
+    );
     expect(r.idealWeight).toBeCloseTo(70.47, 1);
   });
   // v8-bug: weight categories leave gaps (normal ends at 24.9*h^2, overweight starts at 25*h^2),

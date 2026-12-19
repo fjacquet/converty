@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { decodeBase64, decodeURL, encodeBase64, encodeURL, escapeHtml, unescapeHtml } from "@/lib/converters/web/url-encoder";
+import {
+  decodeBase64,
+  decodeURL,
+  encodeBase64,
+  encodeURL,
+  escapeHtml,
+  unescapeHtml,
+} from "@/lib/converters/web/url-encoder";
 
 describe("url-encoder reference cases", () => {
   it("percent-encoding of reserved chars and UTF-8: 'a b&c=d/é' -> a%20b%26c%3Dd%2F%C3%A9; unreserved - . _ ~ untouched — source: RFC 3986 §2.1-2.3", () => {
@@ -30,7 +37,14 @@ describe("url-encoder reference cases", () => {
   });
 
   it("Base64 test vectors: '' '' / f Zg== / fo Zm8= / foo Zm9v / foob Zm9vYg== / fooba Zm9vYmE= / foobar Zm9vYmFy — source: RFC 4648 §10", () => {
-    const v: Array<[string, string]> = [["f", "Zg=="], ["fo", "Zm8="], ["foo", "Zm9v"], ["foob", "Zm9vYg=="], ["fooba", "Zm9vYmE="], ["foobar", "Zm9vYmFy"]];
+    const v: Array<[string, string]> = [
+      ["f", "Zg=="],
+      ["fo", "Zm8="],
+      ["foo", "Zm9v"],
+      ["foob", "Zm9vYg=="],
+      ["fooba", "Zm9vYmE="],
+      ["foobar", "Zm9vYmFy"],
+    ];
     expect(encodeBase64("")).toBe("");
     for (const [plain, b64] of v) {
       expect(encodeBase64(plain)).toBe(b64);
@@ -44,8 +58,10 @@ describe("url-encoder reference cases", () => {
     expect(decodeBase64("w6k=")).toBe("é");
   });
 
-  it("HTML escaping of <script>alert(\"x\")</script> and round trip — source: OWASP XSS Prevention Cheat Sheet rule 1 (& < > \" ' escaped)", () => {
-    expect(escapeHtml('<script>alert("x")</script>')).toBe("&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt;");
+  it('HTML escaping of <script>alert("x")</script> and round trip — source: OWASP XSS Prevention Cheat Sheet rule 1 (& < > " \' escaped)', () => {
+    expect(escapeHtml('<script>alert("x")</script>')).toBe(
+      "&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt;"
+    );
     expect(escapeHtml("a&b'c")).toMatch(/^a&amp;b&(#39|#x27);c$/);
     expect(unescapeHtml("&lt;b&gt;&amp;amp;&lt;/b&gt;")).toBe("<b>&amp;</b>");
   });

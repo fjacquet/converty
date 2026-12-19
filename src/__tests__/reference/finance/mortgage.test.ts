@@ -25,7 +25,9 @@ describe("mortgage reference", () => {
   });
 
   it("PITI+HOA: adds tax 3,600/yr, insurance 1,200/yr, HOA 100 -> 2,016.96/month — source: CFPB PITI definition", () => {
-    const v = unwrap(calculateMortgage({ ...base, propertyTax: 3600, homeInsurance: 1200, hoaFees: 100 }));
+    const v = unwrap(
+      calculateMortgage({ ...base, propertyTax: 3600, homeInsurance: 1200, hoaFees: 100 })
+    );
     expect(v.monthlyPropertyTax).toBe(300);
     expect(v.monthlyInsurance).toBe(100);
     expect(v.totalMonthlyPayment).toBeCloseTo(2016.96, 2);

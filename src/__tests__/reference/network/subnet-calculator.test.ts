@@ -1,8 +1,8 @@
 import ipaddr from "ipaddr.js";
 import { describe, expect, it } from "vitest";
-import { aggregateNetworks } from "@/lib/converters/network/supernetting";
-import { divideSubnet } from "@/lib/converters/network/subnetting";
 import { calculateSubnet } from "@/lib/converters/network/subnet-calculator";
+import { divideSubnet } from "@/lib/converters/network/subnetting";
+import { aggregateNetworks } from "@/lib/converters/network/supernetting";
 
 // Expected values computed independently with Python 3 `ipaddress` (stdlib).
 const n6 = (s: string | null) => (s === null ? null : ipaddr.parse(s).toNormalizedString());

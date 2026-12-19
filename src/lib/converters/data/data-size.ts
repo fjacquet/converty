@@ -1,15 +1,5 @@
 export type DataUnit =
-  | "b"
-  | "kb"
-  | "mb"
-  | "gb"
-  | "tb"
-  | "pb"
-  | "kib"
-  | "mib"
-  | "gib"
-  | "tib"
-  | "pib";
+  "b" | "kb" | "mb" | "gb" | "tb" | "pb" | "kib" | "mib" | "gib" | "tib" | "pib";
 
 export interface DataUnitInfo {
   id: DataUnit;

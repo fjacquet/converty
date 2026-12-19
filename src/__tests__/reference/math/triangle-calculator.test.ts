@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { val } from "../_helpers";
 import { calculateTriangle } from "@/lib/converters/math/triangle";
+import { val } from "../_helpers";
 
 describe("triangle-calculator reference", () => {
   it("3-4-5: area 6, perimeter 12, angles 36.87/53.13/90, inradius 1, circumradius 2.5 — source: https://en.wikipedia.org/wiki/Right_triangle, r=(a+b-c)/2, R=c/2", () => {
@@ -21,7 +21,9 @@ describe("triangle-calculator reference", () => {
     expect(r.altitudeC).toBeCloseTo(2.4, 9);
   });
   it("Heron: 13-14-15 area 84 — source: https://en.wikipedia.org/wiki/Heron%27s_formula", () => {
-    expect(val(calculateTriangle({ mode: "sides", sideA: 13, sideB: 14, sideC: 15 })).area).toBeCloseTo(84, 9);
+    expect(
+      val(calculateTriangle({ mode: "sides", sideA: 13, sideB: 14, sideC: 15 })).area
+    ).toBeCloseTo(84, 9);
   });
   it("SAS a=5 b=7 C=49° → c=5.3 (law of cosines 5.2999) — source: https://www.mathsisfun.com/algebra/trig-cosine-law.html", () => {
     const r = val(calculateTriangle({ mode: "sasAngle", sideA: 5, sideB: 7, angleC: 49 }));
@@ -36,7 +38,7 @@ describe("triangle-calculator reference", () => {
   it("ASA A=40 B=60 c=10 → C=80, a=6.526, b=8.794 — source: law of sines https://www.mathsisfun.com/algebra/trig-sine-law.html", () => {
     const r = val(calculateTriangle({ mode: "asaAngles", angleA: 40, angleB: 60, sideC: 10 }));
     expect(r.angleC).toBeCloseTo(80, 9);
-    expect(r.sideA).toBeCloseTo(6.5270, 3);
+    expect(r.sideA).toBeCloseTo(6.527, 3);
     expect(r.sideB).toBeCloseTo(8.7939, 3);
   });
   it("AAS A=30 B=70 a=5 → b=9.397, c=9.848 — source: law of sines, python", () => {

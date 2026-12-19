@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { val } from "../_helpers";
 import { calculateLongDivision } from "@/lib/converters/math/long-division";
+import { val } from "../_helpers";
 
 describe("long-division reference", () => {
   it("100 ÷ 7 = 14 remainder 2 — source: https://www.mathsisfun.com/long_division.html", () => {

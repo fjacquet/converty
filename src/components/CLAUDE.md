@@ -15,18 +15,18 @@ components/
 
 Base primitives following shadcn/ui patterns with Radix UI + Tailwind:
 
-| Component | Usage |
-|-----------|-------|
-| `button.tsx` | Buttons with variants (default, destructive, outline, secondary, ghost, link) |
-| `card.tsx` | Card containers (Card, CardHeader, CardTitle, CardContent, CardFooter) |
-| `input.tsx` | Text inputs |
-| `label.tsx` | Form labels |
-| `select.tsx` | Dropdown selects (Radix-based) |
-| `switch.tsx` | Toggle switches |
-| `tabs.tsx` | Tab navigation (Radix-based) |
-| `radio-group.tsx` | Radio button groups (Radix-based) |
-| `badge.tsx` | Status badges with variants |
-| `textarea.tsx` | Multi-line text inputs |
+| Component         | Usage                                                                         |
+| ----------------- | ----------------------------------------------------------------------------- |
+| `button.tsx`      | Buttons with variants (default, destructive, outline, secondary, ghost, link) |
+| `card.tsx`        | Card containers (Card, CardHeader, CardTitle, CardContent, CardFooter)        |
+| `input.tsx`       | Text inputs                                                                   |
+| `label.tsx`       | Form labels                                                                   |
+| `select.tsx`      | Dropdown selects (Radix-based)                                                |
+| `switch.tsx`      | Toggle switches                                                               |
+| `tabs.tsx`        | Tab navigation (Radix-based)                                                  |
+| `radio-group.tsx` | Radio button groups (Radix-based)                                             |
+| `badge.tsx`       | Status badges with variants                                                   |
+| `textarea.tsx`    | Multi-line text inputs                                                        |
 
 ### Adding New UI Components
 
@@ -39,13 +39,13 @@ Base primitives following shadcn/ui patterns with Radix UI + Tailwind:
 
 Reusable components for calculators:
 
-| Component | Purpose |
-|-----------|---------|
+| Component              | Purpose                                       |
+| ---------------------- | --------------------------------------------- |
 | `converter-layout.tsx` | Standard page wrapper with title, description |
-| `input-field.tsx` | Labeled numeric input with formatting |
-| `output-display.tsx` | Formatted result display |
-| `result-grid.tsx` | Grid of label/value pairs |
-| `index.ts` | Barrel export for all converter components |
+| `input-field.tsx`      | Labeled numeric input with formatting         |
+| `output-display.tsx`   | Formatted result display                      |
+| `result-grid.tsx`      | Grid of label/value pairs                     |
+| `index.ts`             | Barrel export for all converter components    |
 
 ### Using Converter Components
 

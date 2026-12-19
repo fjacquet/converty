@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { calculateAspectRatio, calculateDimensionFromRatio } from "@/lib/converters/photo/aspect-ratio";
+import {
+  calculateAspectRatio,
+  calculateDimensionFromRatio,
+} from "@/lib/converters/photo/aspect-ratio";
 
 describe("aspect-ratio", () => {
   it("1920x1080 = 16:9 (1.778); 1080x1350 = 4:5 portrait — source: Wikipedia Aspect_ratio_(image), Instagram 4:5", () => {

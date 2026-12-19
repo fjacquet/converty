@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { calculateTireDimensions, compareTireSizes, parseTireNotation } from "@/lib/converters/automotive/tire-sizing";
+import {
+  calculateTireDimensions,
+  compareTireSizes,
+  parseTireNotation,
+} from "@/lib/converters/automotive/tire-sizing";
 import { val } from "../_helpers";
 
 // ISO 4000-1 / ETRTO tyre designation: width(mm)/aspect(%) R rim(in); diameter = rim x 25.4 + 2 x width x aspect.

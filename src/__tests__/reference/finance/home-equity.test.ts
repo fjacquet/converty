@@ -5,7 +5,13 @@ import { unwrap } from "../_helpers";
 // CLTV = (mortgage + new loan)/value; max borrowable = 85% x value - mortgage
 // https://www.investopedia.com/terms/c/combinedloantovalue.asp ; https://www.bankrate.com/home-equity/how-to-calculate-home-equity/
 describe("home-equity reference", () => {
-  const base = { homeValue: 400000, mortgageBalance: 200000, loanAmount: 50000, annualInterestRate: 8, loanTermYears: 10 };
+  const base = {
+    homeValue: 400000,
+    mortgageBalance: 200000,
+    loanAmount: 50000,
+    annualInterestRate: 8,
+    loanTermYears: 10,
+  };
 
   it("LTV 50%, CLTV 62.5%, available equity at 85% CLTV = 140,000 — source: Investopedia CLTV / Bankrate", () => {
     const v = unwrap(calculateHomeEquity({ ...base, isHELOC: false }));

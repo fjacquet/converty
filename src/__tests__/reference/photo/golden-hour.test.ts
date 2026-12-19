@@ -5,7 +5,8 @@ const LAT = 46.5197;
 const LNG = 6.6323;
 const utcMin = (d: Date | null) => (d ? d.getUTCHours() * 60 + d.getUTCMinutes() : Number.NaN);
 const hm = (h: number, m: number) => h * 60 + m;
-const REF = "NOAA Solar Calculator algorithm (https://gml.noaa.gov/grad/solcalc/), computed with python astral time_at_elevation";
+const REF =
+  "NOAA Solar Calculator algorithm (https://gml.noaa.gov/grad/solcalc/), computed with python astral time_at_elevation";
 
 // golden-hour page: uses getSunTimes / getTimeUntilGoldenHour; golden = sunrise..+6 deg, blue = -6..-4 deg (astral time_at_elevation)
 describe("golden / blue hour, Lausanne 2024-06-21 (UTC)", () => {

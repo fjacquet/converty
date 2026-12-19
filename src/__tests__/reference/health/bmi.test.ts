@@ -21,11 +21,16 @@ describe("BMI reference cases", () => {
     expect(r.category).toBe("overweight");
   });
   it(`BMI 18.5 is normal, just below is underweight — source: ${WHO}`, () => {
-    expect(val(calculateBMI({ weight: 53.5, weightUnit: "kg", height: 170, heightUnit: "cm" })).category).toBe("normal");
-    expect(val(calculateBMI({ weight: 53.4, weightUnit: "kg", height: 170, heightUnit: "cm" })).category).toBe("underweight");
+    expect(
+      val(calculateBMI({ weight: 53.5, weightUnit: "kg", height: 170, heightUnit: "cm" })).category
+    ).toBe("normal");
+    expect(
+      val(calculateBMI({ weight: 53.4, weightUnit: "kg", height: 170, heightUnit: "cm" })).category
+    ).toBe("underweight");
   });
   it(`BMI 30.0 is obese class I, 35 class II, 40 class III — source: ${WHO}`, () => {
-    const c = (w: number) => val(calculateBMI({ weight: w, weightUnit: "kg", height: 100, heightUnit: "cm" })).category;
+    const c = (w: number) =>
+      val(calculateBMI({ weight: w, weightUnit: "kg", height: 100, heightUnit: "cm" })).category;
     expect(c(30)).toBe("obese-1");
     expect(c(35)).toBe("obese-2");
     expect(c(40)).toBe("obese-3");

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { val } from "../_helpers";
 import { calculateStandardDeviation } from "@/lib/converters/math/standard-deviation";
+import { val } from "../_helpers";
 
 const data = [2, 4, 4, 4, 5, 5, 7, 9];
 describe("standard-deviation-calculator reference", () => {
@@ -17,11 +17,17 @@ describe("standard-deviation-calculator reference", () => {
   });
   it("Wikipedia sample s of [600,470,170,430,300] = 164.7 pop σ=147.3 — source: https://en.wikipedia.org/wiki/Standard_deviation (dog heights)", () => {
     const d = [600, 470, 170, 430, 300];
-    expect(val(calculateStandardDeviation({ numbers: d, isPopulation: true })).standardDeviation).toBeCloseTo(147.32, 2);
-    expect(val(calculateStandardDeviation({ numbers: d, isPopulation: false })).standardDeviation).toBeCloseTo(164.71, 2);
+    expect(
+      val(calculateStandardDeviation({ numbers: d, isPopulation: true })).standardDeviation
+    ).toBeCloseTo(147.32, 2);
+    expect(
+      val(calculateStandardDeviation({ numbers: d, isPopulation: false })).standardDeviation
+    ).toBeCloseTo(164.71, 2);
   });
   it("coefficient of variation is returned as percent: sample CV of data = 42.76% — source: CV = s/mean×100, python", () => {
-    expect(val(calculateStandardDeviation({ numbers: data, isPopulation: false })).coefficientOfVariation).toBeCloseTo(42.76, 1);
+    expect(
+      val(calculateStandardDeviation({ numbers: data, isPopulation: false })).coefficientOfVariation
+    ).toBeCloseTo(42.76, 1);
   });
   it("z-score of 9 (population) = 2 — source: z=(x-μ)/σ", () => {
     const r = val(calculateStandardDeviation({ numbers: data, isPopulation: true }));

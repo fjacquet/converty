@@ -10,7 +10,8 @@ describe("Calories burned reference cases", () => {
     expect(r.caloriesBurned).toBeCloseTo(343, 1);
   });
   it(`MET values: running 5/7/8 mph = 8.3/11.0/11.8, cycling 12-14 mph = 8.0, 16-19 mph = 12.0 — source: ${COMP}`, () => {
-    const met = (a: string) => val(calculateCaloriesBurned({ weight: 70, activity: a, duration: 60 })).met;
+    const met = (a: string) =>
+      val(calculateCaloriesBurned({ weight: 70, activity: a, duration: 60 })).met;
     expect(met("running_5mph")).toBe(8.3);
     expect(met("running_7mph")).toBe(11.0);
     expect(met("running_8mph")).toBe(11.8);
@@ -18,6 +19,8 @@ describe("Calories burned reference cases", () => {
     expect(met("cycling_fast")).toBe(12.0);
   });
   it(`60 kg yoga (Hatha, MET 2.5) 60 min = 150 kcal — source: ${COMP}`, () => {
-    expect(val(calculateCaloriesBurned({ weight: 60, activity: "yoga", duration: 60 })).caloriesBurned).toBeCloseTo(150, 1);
+    expect(
+      val(calculateCaloriesBurned({ weight: 60, activity: "yoga", duration: 60 })).caloriesBurned
+    ).toBeCloseTo(150, 1);
   });
 });

@@ -127,19 +127,19 @@ export function MyCalculator() {
 
 ## Categories
 
-| Category | Path | Count |
-|----------|------|-------|
-| Health | `/[locale]/health/` | 28 calculators |
-| Finance | `/[locale]/finance/` | 24 calculators |
-| Math | `/[locale]/math/` | 38 calculators |
-| Photo | `/[locale]/photo/` | 22 calculators |
-| Video | `/[locale]/video/` | 9 calculators |
-| Web | `/[locale]/web/` | 10 calculators |
-| Data | `/[locale]/data/` | 3 calculators |
-| DateTime | `/[locale]/datetime/` | 8 calculators |
-| Physics | `/[locale]/physics/` | 1 calculator |
-| Music | `/[locale]/music/` | 1 calculator |
-| Color | `/[locale]/color/` | 1 converter |
+| Category | Path                  | Count          |
+| -------- | --------------------- | -------------- |
+| Health   | `/[locale]/health/`   | 28 calculators |
+| Finance  | `/[locale]/finance/`  | 24 calculators |
+| Math     | `/[locale]/math/`     | 38 calculators |
+| Photo    | `/[locale]/photo/`    | 22 calculators |
+| Video    | `/[locale]/video/`    | 9 calculators  |
+| Web      | `/[locale]/web/`      | 10 calculators |
+| Data     | `/[locale]/data/`     | 3 calculators  |
+| DateTime | `/[locale]/datetime/` | 8 calculators  |
+| Physics  | `/[locale]/physics/`  | 1 calculator   |
+| Music    | `/[locale]/music/`    | 1 calculator   |
+| Color    | `/[locale]/color/`    | 1 converter    |
 
 ## Key Files
 

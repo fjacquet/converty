@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { val } from "../_helpers";
 import { calculateRandomNumber } from "@/lib/converters/math/random-number";
+import { val } from "../_helpers";
 
 // Output is non-deterministic: only invariants that any correct implementation must satisfy are checked.
 describe("random-number-calculator reference (invariants only)", () => {

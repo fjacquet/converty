@@ -31,7 +31,9 @@ describe("stress-strain reference cases", () => {
   });
 
   it("Young's modulus mode: 250 MPa / 1.25e-3 = 200 GPa — source: E = sigma/eps (steel ~200 GPa)", () => {
-    expect(val(calculateStressStrain({ ...base, mode: "youngs-modulus" })).youngsModulus).toBeCloseTo(200, 6);
+    expect(
+      val(calculateStressStrain({ ...base, mode: "youngs-modulus" })).youngsModulus
+    ).toBeCloseTo(200, 6);
   });
 
   // v8-bug: concrete E is ~18% above ACI: f'c 4000 psi (27.6 MPa) -> 24.7 GPa (code 29.2 GPa).

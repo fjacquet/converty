@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { val } from "../_helpers";
 import { calculateGcdLcm } from "@/lib/converters/math/gcd-lcm";
+import { val } from "../_helpers";
 
 describe("gcd-lcm-calculator reference", () => {
   it("gcd(48,18)=6 lcm=144 — source: https://en.wikipedia.org/wiki/Greatest_common_divisor (Euclid example), gcd·lcm=a·b", () => {

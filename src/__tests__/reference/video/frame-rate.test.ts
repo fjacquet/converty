@@ -10,7 +10,11 @@ function run(a: number, b: number) {
 describe("frame-rate converter", () => {
   it("24 -> 25 fps (PAL speed-up) = +4.17% speed, -4% duration — source: ratio 25/24; EBU/BBC PAL speed-up convention", () => {
     const r = run(24, 25);
-    expect([r.speedChange, r.durationChange, r.conversionMethod]).toEqual([4.17, -4, "Speed adjustment"]);
+    expect([r.speedChange, r.durationChange, r.conversionMethod]).toEqual([
+      4.17,
+      -4,
+      "Speed adjustment",
+    ]);
   });
 
   it("30 -> 60 fps is plain frame duplication, 60 -> 30 frame dropping — source: integer ratio", () => {

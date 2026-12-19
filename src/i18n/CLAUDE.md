@@ -4,12 +4,12 @@ Internationalization configuration using next-intl.
 
 ## Supported Locales
 
-| Code | Language | Region |
-|------|----------|--------|
-| `en` | English | Swiss (en-CH) |
-| `fr` | French | Swiss (fr-CH) |
-| `de` | German | Swiss (de-CH) |
-| `it` | Italian | Swiss (it-CH) |
+| Code | Language | Region        |
+| ---- | -------- | ------------- |
+| `en` | English  | Swiss (en-CH) |
+| `fr` | French   | Swiss (fr-CH) |
+| `de` | German   | Swiss (de-CH) |
+| `it` | Italian  | Swiss (it-CH) |
 
 ## Files
 
@@ -18,9 +18,9 @@ Internationalization configuration using next-intl.
 Locale definitions and formatting configuration:
 
 ```typescript
-export const locales = ['en', 'fr', 'de', 'it'] as const;
+export const locales = ["en", "fr", "de", "it"] as const;
 export type Locale = (typeof locales)[number];
-export const defaultLocale: Locale = 'en';
+export const defaultLocale: Locale = "en";
 ```
 
 ### `request.ts`
@@ -28,7 +28,7 @@ export const defaultLocale: Locale = 'en';
 Server-side i18n setup for next-intl:
 
 ```typescript
-import { getRequestConfig } from 'next-intl/server';
+import { getRequestConfig } from "next-intl/server";
 
 export default getRequestConfig(async ({ requestLocale }) => {
   const locale = await requestLocale;
@@ -44,8 +44,8 @@ export default getRequestConfig(async ({ requestLocale }) => {
 Localized navigation helpers:
 
 ```typescript
-import { createNavigation } from 'next-intl/navigation';
-import { locales, defaultLocale } from './config';
+import { createNavigation } from "next-intl/navigation";
+import { locales, defaultLocale } from "./config";
 
 export const { Link, redirect, usePathname, useRouter } = createNavigation({
   locales,

@@ -17,7 +17,13 @@ vi.mock("@/lib/data/crypto-prices.json", () => ({
   },
 }));
 
-import { convertCrypto, convertFiatToCrypto, formatCurrency, getPriceAge, isPriceStale } from "@/lib/converters/crypto/exchange-rate";
+import {
+  convertCrypto,
+  convertFiatToCrypto,
+  formatCurrency,
+  getPriceAge,
+  isPriceStale,
+} from "@/lib/converters/crypto/exchange-rate";
 
 describe("exchange-rate reference cases (pure arithmetic; live rates not testable)", () => {
   beforeEach(() => {

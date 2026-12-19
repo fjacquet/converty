@@ -14,12 +14,21 @@ vi.mock("@/lib/data/mining-data.json", () => ({
   },
 }));
 
-import { calculateMiningProfitability, formatBtc } from "@/lib/converters/crypto/mining-profitability";
+import {
+  calculateMiningProfitability,
+  formatBtc,
+} from "@/lib/converters/crypto/mining-profitability";
 import { val } from "../_helpers";
 
-const input = { hashRate: 100, hashRateUnit: "TH/s" as const, powerWatts: 3250, electricityCost: 0.1, currency: "USD" as const };
+const input = {
+  hashRate: 100,
+  hashRateUnit: "TH/s" as const,
+  powerWatts: 3250,
+  electricityCost: 0.1,
+  currency: "USD" as const,
+};
 // Expected BTC/day (Bitcoin wiki "Mining profitability"): hashrate x 86400 x reward / (difficulty x 2^32)
-const expectedBtcPerDay = (100e12 * 86400 * 3.125) / ((7e20 * 600) / 2 ** 32 * 2 ** 32);
+const expectedBtcPerDay = (100e12 * 86400 * 3.125) / (((7e20 * 600) / 2 ** 32) * 2 ** 32);
 
 describe("mining reference cases (formula only; live difficulty/price not testable)", () => {
   it("100 TH/s on a 700 EH/s network: 6.4286e-5 BTC/day by the difficulty formula; 3.857 USD/day revenue — source: Bitcoin wiki Difficulty / Mining profitability", () => {
@@ -40,14 +49,18 @@ describe("mining reference cases (formula only; live difficulty/price not testab
   });
 
   it("hash-rate units: 100,000 GH/s = 100 TH/s; 0.1 PH/s = 100 TH/s — source: SI prefixes", () => {
-    const a = val(calculateMiningProfitability({ ...input, hashRate: 100000, hashRateUnit: "GH/s" }));
+    const a = val(
+      calculateMiningProfitability({ ...input, hashRate: 100000, hashRateUnit: "GH/s" })
+    );
     const b = val(calculateMiningProfitability({ ...input, hashRate: 0.1, hashRateUnit: "PH/s" }));
     expect(a.btcPerDay).toBeCloseTo(expectedBtcPerDay, 12);
     expect(b.btcPerDay).toBeCloseTo(expectedBtcPerDay, 12);
   });
 
   it("ROI = hardware cost / daily profit when profitable: free power, 2000 USD hardware — source: payback period definition", () => {
-    const r = val(calculateMiningProfitability({ ...input, electricityCost: 0, hardwareCost: 2000 }));
+    const r = val(
+      calculateMiningProfitability({ ...input, electricityCost: 0, hardwareCost: 2000 })
+    );
     expect(r.roiDays).toBeCloseTo(2000 / (expectedBtcPerDay * 60000), 4);
     expect(r.roiMonths).toBeCloseTo(r.roiDays! / 30, 8);
   });

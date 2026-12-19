@@ -2,10 +2,17 @@ import { describe, expect, it } from "vitest";
 import { calculateWaterIntake } from "@/lib/converters/health/water-intake-calculator";
 import { val } from "./_helpers";
 
-const EFSA = "EFSA DRV for water, EFSA Journal 2010;8(3):1459 (adequate total water: women 2.0 L, men 2.5 L; pregnancy +0.3 L; lactation +0.7 L)";
+const EFSA =
+  "EFSA DRV for water, EFSA Journal 2010;8(3):1459 (adequate total water: women 2.0 L, men 2.5 L; pregnancy +0.3 L; lactation +0.7 L)";
 
 describe("Water intake reference cases", () => {
-  const base = { weight: 70, activityLevel: "sedentary" as const, climate: "temperate" as const, pregnant: false, breastfeeding: false };
+  const base = {
+    weight: 70,
+    activityLevel: "sedentary" as const,
+    climate: "temperate" as const,
+    pregnant: false,
+    breastfeeding: false,
+  };
   it(`70 kg sedentary temperate = 33 ml/kg = 2310 ml, 78.1 oz — source: 30-35 ml/kg rule of thumb (Mayo/EFSA ~2.0-2.5 L total water)`, () => {
     const r = val(calculateWaterIntake(base));
     expect(r.dailyIntakeMl).toBeCloseTo(2310, 6);
