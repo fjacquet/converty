@@ -33,8 +33,7 @@ describe("wallet-validator reference cases", () => {
     expect(r.addressFormat).toMatch(/P2WSH/);
   });
 
-  // v8-bug: wallet-address-validator 0.2.4 predates Bech32m: a valid Taproot (SegWit v1) address is reported INVALID.
-  it.fails("Taproot BIP-350 vector bc1p0xlxvlhemja6c4dqv22uapctqupfhlxm9h8z3k2e72q4k9hcz7vqzk5jj0 is valid P2TR — source: BIP-350 (Bech32m) test vectors", () => {
+  it("Taproot BIP-350 vector bc1p0xlxvlhemja6c4dqv22uapctqupfhlxm9h8z3k2e72q4k9hcz7vqzk5jj0 is valid P2TR — source: BIP-350 (Bech32m) test vectors", () => {
     const r = v("bc1p0xlxvlhemja6c4dqv22uapctqupfhlxm9h8z3k2e72q4k9hcz7vqzk5jj0", "BTC");
     expect(r.isValid).toBe(true);
     expect(r.addressFormat).toMatch(/P2TR/);
@@ -65,16 +64,15 @@ describe("wallet-validator reference cases", () => {
     expect(v("1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa", "LTC").isValid).toBe(false);
   });
 
-  // v8-bug: Litecoin native SegWit (bech32 "ltc1...") addresses are rejected although the checksum is valid
-  // (verified bech32 by independent python3 decoder): ltc1qw508d6qejxtdg4y5r3zarvary0c5xw7kgmn4n9.
-  it.fails("LTC bech32 ltc1qw508d6qejxtdg4y5r3zarvary0c5xw7kgmn4n9 is valid SegWit — source: SLIP-0173 (hrp 'ltc'), BIP-173", () => {
+  // bech32 checksum verified with an independent python3 decoder.
+  it("LTC bech32 ltc1qw508d6qejxtdg4y5r3zarvary0c5xw7kgmn4n9 is valid SegWit — source: SLIP-0173 (hrp 'ltc'), BIP-173", () => {
     const r = v("ltc1qw508d6qejxtdg4y5r3zarvary0c5xw7kgmn4n9", "LTC");
     expect(r.isValid).toBe(true);
     expect(r.addressFormat).toMatch(/SegWit/);
   });
 
-  // v8-bug: the page's own "valid" sample addresses include ones that fail validation (see failing list in PR);
-  // BTC P2SH sample 3J98t1Wp... has a bad Base58Check checksum.
+  // v8-bug: the module's own "valid" TEST_ADDRESSES contain ones that fail validation (BTC P2SH 3J98t1Wp... has a
+  // bad Base58Check checksum — independent python3 check); the sample buttons would show "invalid" for them.
   it.fails("the page's own sample addresses (TEST_ADDRESSES valid ones) all validate — source: the module's own claim; BIP-173/BIP-350/Bitcoin wiki", () => {
     const bad = [
       ...Object.entries(TEST_ADDRESSES.BTC.valid).filter(([, a]) => !v(a, "BTC").isValid).map(([k]) => `BTC ${k}`),
