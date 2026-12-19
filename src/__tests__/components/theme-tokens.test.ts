@@ -78,6 +78,7 @@ describe("theme tokens", () => {
     const rule = block(/@media \(prefers-reduced-motion: reduce\)/);
     expect(rule).toMatch(/\*,\s*\*::before,\s*\*::after/);
     expect(rule).toMatch(/animation-duration:\s*0\.01ms !important/);
+    expect(rule).toMatch(/animation-iteration-count:\s*1 !important/);
     expect(rule).toMatch(/transition-duration:\s*0\.01ms !important/);
   });
 
