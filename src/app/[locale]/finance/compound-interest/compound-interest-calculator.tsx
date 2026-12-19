@@ -2,6 +2,7 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
+import { BreakdownBar } from "@/components/converter/breakdown-bar";
 import { InputField } from "@/components/converter/input-field";
 import { ResultHero } from "@/components/converter/result-hero";
 import { SegmentedControl } from "@/components/converter/segmented-control";
@@ -133,7 +134,6 @@ export function CompoundInterestCalculator() {
   const money = (n: number) => fmt.money(n);
 
   const invested = result ? result.totalPrincipal + result.totalContributions : 0;
-  const share = result && result.finalBalance > 0 ? (invested / result.finalBalance) * 100 : 0;
   const data = (result?.yearlyBreakdown ?? []).map((r) => ({
     year: r.year,
     contributions: r.principal + r.contributions,
@@ -145,23 +145,13 @@ export function CompoundInterestCalculator() {
       <CardContent className="space-y-4 p-3 md:p-4">
         {result && (
           <ResultHero label={t("balance")} value={money(result.finalBalance)}>
-            <div
-              aria-hidden="true"
-              className="flex h-3 overflow-hidden rounded-full bg-series-2"
-              style={{ clipPath: "inset(0 round 9999px)" }}
-            >
-              <div className="bg-series-1" style={{ width: `${share}%` }} />
-            </div>
-            <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-              <li className="flex items-center gap-1.5">
-                <span aria-hidden="true" className="inline-block size-3 rounded-sm bg-series-1" />
-                {t("contributions")} {money(invested)}
-              </li>
-              <li className="flex items-center gap-1.5">
-                <span aria-hidden="true" className="inline-block size-3 rounded-sm bg-series-2" />
-                {t("interest")} {money(result.totalInterest)}
-              </li>
-            </ul>
+            <BreakdownBar
+              parts={[
+                { label: t("contributions"), value: invested },
+                { label: t("interest"), value: result.totalInterest },
+              ]}
+              format={money}
+            />
           </ResultHero>
         )}
 
