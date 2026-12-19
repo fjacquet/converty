@@ -362,3 +362,15 @@ Before submitting:
 - [ ] `setRequestLocale()` called in page
 - [ ] Store created outside component
 - [ ] JSDoc comments on exported functions
+
+---
+
+## Tests de référence v8
+
+Chaque calculateur a 2-3 cas de référence dans `src/__tests__/reference/<category>/<slug>.test.ts`.
+
+- Nom du cas : `it("<cas> — source: <URL ou référence>", ...)`.
+- L'attendu vient de la source, jamais de notre code (pas de `expected = maCalc(x)`).
+- On teste la chaîne affichée : passer le résultat par `formatValue` et comparer au texte que voit l'utilisateur.
+- Un cas qui échoue sur le code actuel reste en `it.fails(...)`, avec un commentaire `// v8-bug: <description>`, jusqu'à correction.
+- Suivi de l'avancement : `docs/v8-progress.md` (régénéré par `npx tsx scripts/v8-progress.ts`).
