@@ -41,8 +41,7 @@ describe("Header", () => {
     expect(screen.queryByLabelText("Choisir la langue")).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Menu" }));
     expect(screen.getByLabelText("Choisir la langue")).toBeTruthy();
-    expect(screen.getByText("Thème")).toBeTruthy();
-    expect(screen.getByRole("button", { name: /theme/i })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Thème" })).toBeTruthy();
     const links = screen.getAllByRole("link").filter((a) => a.getAttribute("href") !== "/");
     expect(links.length).toBe(categories.length + 1); // + "All tools"
   });
