@@ -51,7 +51,9 @@
       "invalidDate": "Inserisci una data valida",
       "endDateAfterStart": "La data di fine deve essere successiva alla data di inizio",
       "invalidUrl": "Inserisci un URL valido",
-      "outOfRange": "Inserisci un valore tra {min} e {max}"
+      "outOfRange": "Inserisci un valore tra {min} e {max}",
+      "min": "Minimo {min}",
+      "max": "Massimo {max}"
     },
     "metadata": {
       "titleSuffix": "Converty",
