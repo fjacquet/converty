@@ -36,5 +36,11 @@ export function formatMoney(value: number, locale: string, currency: string): st
 }
 
 export function formatCompact(value: number, locale: string): string {
-  return format(value, locale, { notation: "compact", maximumFractionDigits: 0 });
+  const opts = { maximumFractionDigits: 1 };
+  // Intl has no short compact form for de (1250 stays "1250"): use k / Mio. suffixes to fit the axis.
+  if (locale.startsWith("de") && Math.abs(value) >= 1000) {
+    const million = Math.abs(value) >= 1e6;
+    return `${format(value / (million ? 1e6 : 1e3), locale, opts)}\u00a0${million ? "Mio." : "k"}`;
+  }
+  return format(value, locale, { notation: "compact", ...opts });
 }
