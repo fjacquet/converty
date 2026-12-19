@@ -657,8 +657,22 @@
     },
     "compound-interest": {
       "name": "Intérêts Composes",
-      "description": "Calculez les intérêts composes sur les investissements avec contributions régulières",
-      "metaDescription": "Calculez la croissance des intérêts composes au fil du temps"
+      "description": "Calculez les intérêts composés sur les investissements avec contributions régulières",
+      "metaDescription": "Calculez la croissance des intérêts composés au fil du temps",
+      "initial": "Capital initial",
+      "monthlyContribution": "Versement mensuel",
+      "rate": "Taux d'intérêt annuel",
+      "years": "Durée",
+      "yearsUnit": "ans",
+      "frequency": "Capitalisation",
+      "annual": "Annuelle",
+      "quarterly": "Trimestrielle",
+      "monthly": "Mensuelle",
+      "balance": "Solde final",
+      "contributions": "Cotisations",
+      "interest": "Intérêts",
+      "chartTitle": "Croissance dans le temps",
+      "yearLabel": "Année {n}"
     },
     "loan": {
       "name": "Prêt",

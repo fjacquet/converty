@@ -42,4 +42,19 @@ describe("compound-interest reference", () => {
     expect(end.totalContributions).toBe(12000);
     expect(begin.finalBalance).toBeCloseTo(32063.02, 2);
   });
+
+  it("10,000 CHF + 200/month at 4% monthly compounding 20y = 95,580.75 — source: FV of ordinary annuity, python", () => {
+    const v = unwrap(
+      calculateCompoundInterest({
+        ...base,
+        interestRate: 4,
+        years: 20,
+        compoundFrequency: "monthly",
+        monthlyContribution: 200,
+      })
+    );
+    expect(v.finalBalance).toBe(95580.75);
+    expect(v.totalContributions).toBe(48000);
+    expect(v.totalInterest).toBe(37580.75);
+  });
 });

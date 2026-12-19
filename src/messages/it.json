@@ -658,7 +658,21 @@
     "compound-interest": {
       "name": "Interesse Composto",
       "description": "Calcola l'interesse composto sugli investimenti con contributi regolari",
-      "metaDescription": "Calcola la crescita dell'interesse composto nel tempo"
+      "metaDescription": "Calcola la crescita dell'interesse composto nel tempo",
+      "initial": "Capitale iniziale",
+      "monthlyContribution": "Versamento mensile",
+      "rate": "Tasso d'interesse annuo",
+      "years": "Durata",
+      "yearsUnit": "anni",
+      "frequency": "Capitalizzazione",
+      "annual": "Annuale",
+      "quarterly": "Trimestrale",
+      "monthly": "Mensile",
+      "balance": "Saldo finale",
+      "contributions": "Versamenti",
+      "interest": "Interessi",
+      "chartTitle": "Crescita nel tempo",
+      "yearLabel": "Anno {n}"
     },
     "loan": {
       "name": "Prestito",
