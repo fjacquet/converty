@@ -90,7 +90,7 @@ export function SliderField({
             setError(null);
             commit(n);
           }}
-          className="h-7 flex-1"
+          className="h-11 flex-1"
           style={{ accentColor: "var(--color-primary)" }}
         />
         <input
@@ -104,7 +104,7 @@ export function SliderField({
           aria-label={label}
           aria-invalid={error ? "true" : undefined}
           aria-describedby={error ? errorId : undefined}
-          className="h-9 w-24 rounded-md border bg-card px-2 text-right tabular-nums"
+          className="h-11 w-24 rounded-md border bg-card px-2 text-right tabular-nums"
         />
       </div>
       {error && (
