@@ -35,3 +35,47 @@ release, so no patched version exists). Dev-only: root -> @rollup/plugin-node-re
 used at build time on repo-owned rollup options. Not reachable: no untrusted object is ever merged.
 Re-check at expiry; drop when deepmerge ships a fix or the plugin stops depending on it.
 """
+
+[[IgnoredVulns]]
+id = "GHSA-28wg-ghj8-5hjv"
+ignoreUntil = 2027-03-19
+reason = """
+nanoid 2.1.11 (dev-only), pulled by hunspell-asm@4.0.2 and emscripten-wasm-loader, used only by
+scripts/check-diacritics.ts (npm run i18n:diacritics), run by hand on repo-owned message files.
+hunspell-asm calls nanoid(45) with the v2 default export, so overriding to nanoid >=3 breaks it.
+Not reachable: IDs name in-memory wasm mount paths, no attacker input, never shipped to the site.
+Re-check at expiry; drop if the checker moves off hunspell-asm.
+"""
+
+[[IgnoredVulns]]
+id = "GHSA-2v37-7h3g-55p8"
+ignoreUntil = 2027-03-19
+reason = """
+nanoid 2.1.11 (dev-only), pulled by hunspell-asm@4.0.2 and emscripten-wasm-loader, used only by
+scripts/check-diacritics.ts (npm run i18n:diacritics), run by hand on repo-owned message files.
+hunspell-asm calls nanoid(45) with the v2 default export, so overriding to nanoid >=3 breaks it.
+Not reachable: IDs name in-memory wasm mount paths, no attacker input, never shipped to the site.
+Re-check at expiry; drop if the checker moves off hunspell-asm.
+"""
+
+[[IgnoredVulns]]
+id = "GHSA-mwcw-c2x4-8c55"
+ignoreUntil = 2027-03-19
+reason = """
+nanoid 2.1.11 (dev-only), pulled by hunspell-asm@4.0.2 and emscripten-wasm-loader, used only by
+scripts/check-diacritics.ts (npm run i18n:diacritics), run by hand on repo-owned message files.
+hunspell-asm calls nanoid(45) with the v2 default export, so overriding to nanoid >=3 breaks it.
+Not reachable: IDs name in-memory wasm mount paths, no attacker input, never shipped to the site.
+Re-check at expiry; drop if the checker moves off hunspell-asm.
+"""
+
+[[IgnoredVulns]]
+id = "GHSA-xwg4-73v4-xw9w"
+ignoreUntil = 2027-03-19
+reason = """
+nanoid 2.1.11 (dev-only), pulled by hunspell-asm@4.0.2 and emscripten-wasm-loader, used only by
+scripts/check-diacritics.ts (npm run i18n:diacritics), run by hand on repo-owned message files.
+hunspell-asm calls nanoid(45) with the v2 default export, so overriding to nanoid >=3 breaks it.
+Not reachable: IDs name in-memory wasm mount paths, no attacker input, never shipped to the site.
+Re-check at expiry; drop if the checker moves off hunspell-asm.
+"""
