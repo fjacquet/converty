@@ -50,12 +50,19 @@
       "positiveNumber": "Inserisci un numero positivo",
       "invalidDate": "Inserisci una data valida",
       "endDateAfterStart": "La data di fine deve essere successiva alla data di inizio",
-      "invalidUrl": "Inserisci un URL valido"
+      "invalidUrl": "Inserisci un URL valido",
+      "outOfRange": "Inserisci un valore tra {min} e {max}"
     },
     "metadata": {
       "titleSuffix": "Converty",
       "defaultDescription": "Calcolatrici e convertitori online gratuiti per le esigenze quotidiane"
-    }
+    },
+    "menu": "Menu",
+    "chart": "Grafico",
+    "table": "Tabella",
+    "swapUnits": "Inverti le unità",
+    "about": "Informazioni su {title}",
+    "theme": "Tema"
   },
   "nav": {
     "color": {

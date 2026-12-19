@@ -50,12 +50,19 @@
       "positiveNumber": "Bitte geben Sie eine positive Zahl ein",
       "invalidDate": "Bitte geben Sie ein gueltiges Datum ein",
       "endDateAfterStart": "Das Enddatum muss nach dem Startdatum liegen",
-      "invalidUrl": "Bitte geben Sie eine gueltige URL ein"
+      "invalidUrl": "Bitte geben Sie eine gueltige URL ein",
+      "outOfRange": "Geben Sie einen Wert zwischen {min} und {max} ein"
     },
     "metadata": {
       "titleSuffix": "Converty",
       "defaultDescription": "Kostenlose Online-Rechner und Konverter fuer den taeglichen Bedarf"
-    }
+    },
+    "menu": "Menü",
+    "chart": "Diagramm",
+    "table": "Tabelle",
+    "swapUnits": "Einheiten tauschen",
+    "about": "Über {title}",
+    "theme": "Design"
   },
   "nav": {
     "color": {
