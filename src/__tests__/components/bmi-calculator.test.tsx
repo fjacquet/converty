@@ -60,6 +60,18 @@ describe("bmi page", () => {
     expect(screen.getByRole("radio", { name: /kg/ }).getAttribute("aria-checked")).toBe("true");
   });
 
+  it("an inherited key in the link ('constructor') behaves as metric", async () => {
+    await mount(share({ system: "constructor", weight: 70, height: 175 }));
+    expect(screen.getByRole("radio", { name: /kg/ }).getAttribute("aria-checked")).toBe("true");
+    expect(hero().textContent).toContain("22,86");
+  });
+
+  it("an inherited key in the link ('__proto__') behaves as metric", async () => {
+    await mount(share({ system: "__proto__", weight: 70, height: 175 }));
+    expect(screen.getByRole("radio", { name: /kg/ }).getAttribute("aria-checked")).toBe("true");
+    expect(hero().textContent).toContain("22,86");
+  });
+
   it("switching to imperial converts the inputs and writes the link", async () => {
     vi.useFakeTimers();
     await mount();

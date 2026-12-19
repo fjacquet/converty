@@ -36,7 +36,7 @@ interface BmiValues {
 
 // A shared link can carry a system the UI has no control for; fall back to metric.
 const normalise = (v: BmiValues): BmiValues =>
-  v.system in SYSTEMS ? v : { ...v, system: "metric" };
+  Object.hasOwn(SYSTEMS, v.system) ? v : { ...v, system: "metric" };
 
 const useBmiStore = createCalculatorStore<BmiValues, BMIResult>({
   name: "bmi-calculator",
