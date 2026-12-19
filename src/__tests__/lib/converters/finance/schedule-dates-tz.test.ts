@@ -1,6 +1,7 @@
 import { afterAll, describe, expect, it } from "vitest";
 import { calculateLoan } from "@/lib/converters/finance/loan";
 import { calculateMortgage } from "@/lib/converters/finance/mortgage";
+import { calculateSwissMortgage } from "@/lib/converters/realestate/mortgage-swiss";
 
 const ZONES = ["UTC", "Europe/Zurich", "America/New_York", "Pacific/Kiritimati"];
 const STARTS = ["2024-01-31", "2024-01-01"];
@@ -29,6 +30,25 @@ const mortgageDates = (startDate: string) => {
     startDate,
   });
   if (!r.ok) throw new Error("mortgage");
+  return {
+    years: r.value.amortizationSchedule.map((e) => e.year),
+    payoff: r.value.payoffDate,
+    yearly: r.value.yearlyBreakdown.map((y) => y.year),
+  };
+};
+
+const swissDates = (startDate: string) => {
+  const r = calculateSwissMortgage({
+    propertyPrice: 800000,
+    downPayment: 160000,
+    downPaymentPercent: 20,
+    includeAmortization: true,
+    loanTerm: 25,
+    interestRate: 1.75,
+    currency: "CHF",
+    startDate,
+  });
+  if (!r.ok) throw new Error("swiss");
   return {
     years: r.value.amortizationSchedule.map((e) => e.year),
     payoff: r.value.payoffDate,
@@ -65,6 +85,22 @@ describe("loan and mortgage schedule dates do not depend on the time zone", () =
     for (const tz of ZONES) {
       process.env.TZ = tz;
       expect(mortgageDates(start), tz).toEqual(expected);
+    }
+  });
+
+  it("swiss mortgage pays off 300 months after 2024-03-01 in every zone", () => {
+    for (const tz of ZONES) {
+      process.env.TZ = tz;
+      expect(swissDates("2024-03-01").payoff, tz).toBe("2049-03-01");
+    }
+  });
+
+  it.each(STARTS)("swiss mortgage from %s is the same in every zone", (start) => {
+    process.env.TZ = "UTC";
+    const expected = swissDates(start);
+    for (const tz of ZONES) {
+      process.env.TZ = tz;
+      expect(swissDates(start), tz).toEqual(expected);
     }
   });
 });

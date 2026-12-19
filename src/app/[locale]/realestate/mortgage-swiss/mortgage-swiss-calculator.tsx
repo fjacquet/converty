@@ -65,10 +65,13 @@ export function MortgageSwissCalculator() {
 
   // Calculate on mount
   useEffect(() => {
-    if (!useSwissMortgageStore.getState().startDate) {
-      withoutUrlSync(() => useSwissMortgageStore.setState({ startDate: todayLocalISO() }));
-    }
-    calculate();
+    // Pristine load must not write ?z=: the date default and first calculate stay out of the URL.
+    withoutUrlSync(() => {
+      if (!useSwissMortgageStore.getState().startDate) {
+        useSwissMortgageStore.setState({ startDate: todayLocalISO() });
+      }
+      calculate();
+    });
   }, [calculate]);
 
   const formatCurrency = (value: number) => formatCurrencyValue(value, currency);
