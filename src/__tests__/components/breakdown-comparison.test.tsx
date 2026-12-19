@@ -15,7 +15,12 @@ const wrap = (ui: ReactElement) =>
     </NextIntlClientProvider>
   );
 
+// getByText normalises whitespace in the node but not in the matcher, so compare raw textContent.
+const legend = (text: string) =>
+  screen.getByText((_, el) => el?.tagName === "SPAN" && el.textContent?.trim() === text);
+
 describe("BreakdownBar", () => {
+  const render = wrap;
   it("prints legend with value and percentage", () => {
     render(
       <BreakdownBar
@@ -26,8 +31,8 @@ describe("BreakdownBar", () => {
         format={f}
       />
     );
-    expect(screen.getByText("A 75 CHF (75%)")).toBeTruthy();
-    expect(screen.getByText("B 25 CHF (25%)")).toBeTruthy();
+    expect(legend("A 75 CHF (75 %)")).toBeTruthy();
+    expect(legend("B 25 CHF (25 %)")).toBeTruthy();
   });
   it("omits zero and negative parts from the bar but keeps them in the legend", () => {
     render(
@@ -40,7 +45,7 @@ describe("BreakdownBar", () => {
       />
     );
     expect(screen.getAllByTestId("breakdown-segment")).toHaveLength(1);
-    expect(screen.getByText("B -5 CHF (0%)")).toBeTruthy();
+    expect(legend("B -5 CHF (0 %)")).toBeTruthy();
   });
   it("percentages sum to 100 for thirds", () => {
     render(
@@ -55,17 +60,30 @@ describe("BreakdownBar", () => {
     );
     const sum = screen
       .getAllByRole("listitem")
-      .reduce((s, li) => s + Number(/\((\d+)%\)/.exec(li.textContent ?? "")?.[1]), 0);
+      .reduce((s, li) => s + Number(/\((\d+)\u00a0%\)/.exec(li.textContent ?? "")?.[1]), 0);
     expect(sum).toBe(100);
+  });
+  it("shows < 1 % for a non-zero part that rounds to 0", () => {
+    render(
+      <BreakdownBar
+        parts={[
+          { label: "A", value: 1 },
+          { label: "B", value: 999 },
+        ]}
+        format={f}
+      />
+    );
+    expect(legend("A 1 CHF (<\u00a01\u00a0%)")).toBeTruthy();
+    expect(legend("B 999 CHF (100\u00a0%)")).toBeTruthy();
   });
   it("uses an explicit total", () => {
     render(<BreakdownBar parts={[{ label: "A", value: 25 }]} format={f} total={100} />);
     expect(screen.getByTestId("breakdown-segment").style.width).toBe("25%");
-    expect(screen.getByText("A 25 CHF (25%)")).toBeTruthy();
+    expect(legend("A 25 CHF (25 %)")).toBeTruthy();
   });
   it("handles a zero sum", () => {
     render(<BreakdownBar parts={[{ label: "A", value: 0 }]} format={f} />);
-    expect(screen.getByText("A 0 CHF (0%)")).toBeTruthy();
+    expect(legend("A 0 CHF (0 %)")).toBeTruthy();
   });
   it("status parts use status colour and do not shift series order", () => {
     render(
