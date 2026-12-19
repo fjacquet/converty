@@ -19,9 +19,9 @@ Viewport 375x812, locale(s): fr. Généré par `npm run sweep`.
 | cooking/food-cost | 0 | 0 | ok | no | no-url | servings |
 | cooking/nutrition-calculator | 0 | 0 | ok | no | no-url | text |
 | cooking/recipe-scaler | 0 | 0 | ok | no | no-url | originalServings |
-| crypto/exchange-rate | 0 | 0 | ok | no | no-url | amount |
+| crypto/exchange-rate | 0 | 1 | ok | no | no-url | amount |
 | crypto/hash | 0 | 0 | ok | no | n/a | - |
-| crypto/mining | 0 | 0 | ok | no | no-url | hashRate |
+| crypto/mining | 0 | 1 | ok | no | no-url | hashRate |
 | crypto/wallet-validator | 0 | 0 | ok | no | no-url | address |
 | data/bandwidth | 0 | 0 | ok | no | no-url | bandwidth |
 | data/bandwidth-delay-product | 0 | 0 | ok | no | no-url | bandwidth |
@@ -200,9 +200,11 @@ Viewport 375x812, locale(s): fr. Généré par `npm run sweep`.
 
 - pages: 191
 - with console errors: 1
-- with hydration errors (#418/#423/#425), initial load: 1
+- with hydration errors (#418/#423/#425), initial load: 3
 - horizontal overflow: 5
 - result hero missing or below the fold: 188
+- HTTP status not 200: 0
+- FAIL (any of the above, no-url included): 191
 - shared link ok: 0
 - shared link n/a (no numeric input): 22
 - shared link no-url (URL did not change): 168
