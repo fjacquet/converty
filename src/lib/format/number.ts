@@ -27,3 +27,9 @@ export function formatValue(value: number, locale: string, opts: FormatValueOpti
 export function formatMoney(value: number, locale: string, currency: string): string {
   return new Intl.NumberFormat(locale, { style: "currency", currency }).format(value);
 }
+
+export function formatCompact(value: number, locale: string): string {
+  return new Intl.NumberFormat(locale, { notation: "compact", maximumFractionDigits: 0 }).format(
+    value
+  );
+}

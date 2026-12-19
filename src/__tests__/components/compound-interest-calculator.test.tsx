@@ -74,3 +74,25 @@ describe("compound-interest URL normalisation", () => {
     ).toBe(1);
   });
 });
+
+describe("compound-interest first render", () => {
+  afterEach(() => cleanup());
+  it("shows the result for the defaults without interaction", async () => {
+    window.matchMedia ??= (() => ({
+      matches: false,
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    })) as unknown as typeof window.matchMedia;
+    vi.resetModules();
+    const { CompoundInterestCalculator } = await import(
+      "@/app/[locale]/finance/compound-interest/compound-interest-calculator"
+    );
+    render(
+      <NextIntlClientProvider locale="fr" messages={fr}>
+        <CompoundInterestCalculator />
+      </NextIntlClientProvider>
+    );
+    const expected = money(calculateCompoundInterest(input).ok ? 95580.75 : 0);
+    expect(screen.getAllByText(expected, { normalizer: (s) => s }).length).toBeGreaterThan(0);
+  });
+});
