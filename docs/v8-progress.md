@@ -70,7 +70,7 @@ Maths = mathjs, sans facteur maison · Réf. = 2–3 cas sourcés testés sur la
 | finance | tip |   |   |   |   |   |   |   |
 | health | army-body-fat |   |   |   |   |   |   |   |
 | health | bac-calculator |   |   |   |   |   |   |   |
-| health | bmi |   |   |   |   |   |   |   |
+| health | bmi | x | x | x | x | x | x | x |
 | health | bmr-calculator |   |   |   |   |   |   |   |
 | health | body-fat |   |   |   |   |   |   |   |
 | health | body-surface-area |   |   |   |   |   |   |   |

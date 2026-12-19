@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { calculateBMI } from "@/lib/converters/health/bmi";
+import { formatValue } from "@/lib/format/number";
 import { val } from "./_helpers";
 
 const WHO = "https://www.who.int/data/gho/data/themes/topics/topic-details/GHO/body-mass-index";
@@ -8,12 +9,12 @@ const CDC = "https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html";
 describe("BMI reference cases", () => {
   it(`70 kg / 175 cm = 22.9, normal — source: ${WHO} (BMI = kg/m^2)`, () => {
     const r = val(calculateBMI({ weight: 70, weightUnit: "kg", height: 175, heightUnit: "cm" }));
-    expect(r.bmi).toBe(22.9);
+    expect(formatValue(r.bmi, "en")).toBe("22.86");
     expect(r.category).toBe("normal");
   });
   it(`200 lb / 70 in = 28.7, overweight — source: ${CDC} (703 x lb / in^2)`, () => {
     const r = val(calculateBMI({ weight: 200, weightUnit: "lb", height: 70, heightUnit: "in" }));
-    expect(r.bmi).toBe(28.7);
+    expect(formatValue(r.bmi, "en")).toBe("28.7");
     expect(r.category).toBe("overweight");
   });
   it(`BMI 25.0 is overweight — source: ${WHO}`, () => {
@@ -35,10 +36,9 @@ describe("BMI reference cases", () => {
     expect(c(35)).toBe("obese-2");
     expect(c(40)).toBe("obese-3");
   });
-  // v8-bug: 72.2 kg / 170 cm = 24.98 is displayed as "25.0" (rounded) but categorised "normal";
-  // WHO classes 25.0 as overweight, so the displayed number and category contradict.
-  it.fails(`displayed BMI 25.0 must not be labelled normal — source: ${WHO}`, () => {
+  it(`72.2 kg / 170 cm = 24.98 is shown as 24.98 and stays normal (not rounded to 25.0) — source: ${WHO}`, () => {
     const r = val(calculateBMI({ weight: 72.2, weightUnit: "kg", height: 170, heightUnit: "cm" }));
-    expect(r.bmi >= 25 ? r.category : "normal").toBe("overweight");
+    expect(formatValue(r.bmi, "en")).toBe("24.98");
+    expect(r.category).toBe("normal");
   });
 });
