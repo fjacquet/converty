@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+@utility container {
+  margin-inline: auto;
+}
+
 @theme {
   --color-background: oklch(0.975 0.005 258.3);
   --color-foreground: oklch(0.212 0.013 258.4);
