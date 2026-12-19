@@ -51,3 +51,29 @@ describe("NumberField", () => {
     expect(screen.getByRole("alert").textContent).toBe("boom");
   });
 });
+
+describe("NumberField reset and messages", () => {
+  it("resets text and error when the parent passes the same value after invalid text", () => {
+    const { field, rerender } = setup(1);
+    fireEvent.change(field, { target: { value: "abc" } });
+    expect(screen.getByRole("alert")).toBeTruthy();
+    rerender(1);
+    expect(field.value).toBe("1");
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+  it("uses positiveNumber only for min 0, otherwise a min-only message", () => {
+    const { field } = setup(5, { min: 0, max: undefined });
+    fireEvent.change(field, { target: { value: "-1" } });
+    expect(screen.getByRole("alert").textContent).toBe(fr.common.validation.positiveNumber);
+  });
+  it("uses a min-only message for a non-zero min and max-only for max", () => {
+    const { field } = setup(5, { min: 3, max: undefined });
+    fireEvent.change(field, { target: { value: "1" } });
+    expect(screen.getByRole("alert").textContent).toBe("Minimum 3");
+  });
+  it("uses a max-only message", () => {
+    const { field } = setup(5, { min: undefined, max: 10 });
+    fireEvent.change(field, { target: { value: "11" } });
+    expect(screen.getByRole("alert").textContent).toBe("Maximum 10");
+  });
+});
