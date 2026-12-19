@@ -672,7 +672,10 @@
       "contributions": "Versamenti",
       "interest": "Interessi",
       "chartTitle": "Crescita nel tempo",
-      "yearLabel": "Anno {n}"
+      "yearLabel": "Anno {n}",
+      "timing": "Momento del versamento",
+      "timingEnd": "Fine periodo",
+      "timingStart": "Inizio periodo"
     },
     "loan": {
       "name": "Prestito",

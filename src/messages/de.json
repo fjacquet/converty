@@ -672,7 +672,10 @@
       "contributions": "Einzahlungen",
       "interest": "Zinsen",
       "chartTitle": "Wachstum über die Zeit",
-      "yearLabel": "Jahr {n}"
+      "yearLabel": "Jahr {n}",
+      "timing": "Zeitpunkt der Einzahlung",
+      "timingEnd": "Periodenende",
+      "timingStart": "Periodenbeginn"
     },
     "loan": {
       "name": "Kredit",
