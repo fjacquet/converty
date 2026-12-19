@@ -61,6 +61,7 @@
     "chart": "Chart",
     "table": "Table",
     "highlighted": "Highlighted",
+    "item": "Item",
     "swapUnits": "Swap units",
     "about": "About {title}",
     "theme": "Theme"

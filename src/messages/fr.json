@@ -61,6 +61,7 @@
     "chart": "Graphique",
     "table": "Tableau",
     "highlighted": "Sélection",
+    "item": "Élément",
     "swapUnits": "Inverser les unités",
     "about": "À propos : {title}",
     "theme": "Thème"
