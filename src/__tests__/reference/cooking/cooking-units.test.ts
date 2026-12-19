@@ -30,12 +30,11 @@ describe("cooking-units reference cases", () => {
     expect(conv(80, "ml", "cup").convertedAmountFractional).toBe("1/3");
   });
 
-  // v8-bug: fraction display is applied to metric units and anything < 1/16 is forced to "1/8":
-  // 1 ml -> L shows "1/8" (true value 0.001 L).
-  it.fails("1 ml in litres is not displayed as 1/8 — source: 1 L = 1000 ml (SI)", () => {
+  // Fixed in #34 (was "1/8"): no fraction for metric units.
+  it("1 ml in litres is not displayed as 1/8 — source: 1 L = 1000 ml (SI)", () => {
     const r = conv(1, "ml", "l");
     expect(r.convertedAmount).toBeCloseTo(0.001, 8);
-    expect(r.convertedAmountFractional).not.toBe("1/8");
+    expect(r.convertedAmountFractional).toBeNull();
   });
 
   it("flour/sugar/butter/oil/honey/salt, 1 cup (240 ml) in grams within 3 % of USDA household measures (per 236.588 ml cup) — source: USDA FoodData Central SR Legacy (125/200/227/216/339/292 g)", () => {
