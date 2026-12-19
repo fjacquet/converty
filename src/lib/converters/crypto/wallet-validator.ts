@@ -1,4 +1,4 @@
-import WAValidator from "wallet-address-validator";
+import WAValidator from "multicoin-address-validator";
 import type { CalculationResult } from "@/types";
 
 export type WalletType = "BTC" | "ETH" | "LTC";
@@ -154,7 +154,7 @@ function validateEthereumChecksum(address: string): boolean | null {
     return null;
   }
 
-  // Basic checksum validation (simplified - wallet-address-validator does full validation)
+  // Basic checksum validation (simplified - the validator does full validation)
   // We'll return true here and rely on the validator for actual checksum verification
   return true;
 }
@@ -238,7 +238,7 @@ export function validateWalletAddress(
   // Detect network type
   const networkType = detectNetworkType(trimmedAddress, walletType);
 
-  // Validate using wallet-address-validator
+  // Validate using multicoin-address-validator
   let isValid = false;
   try {
     const currency =
