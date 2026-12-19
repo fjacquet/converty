@@ -20,10 +20,10 @@ describe("recipe-scaler reference cases", () => {
     expect(scale(4, 10, ing(1, "cup")).scaledIngredients[0].scaledAmountFractional).toContain("2 1/2");
   });
 
-  // v8-bug: tiny scaled amounts are displayed as "1/8": 1/2 tsp x 1/16 = 0.03125 tsp shows "1/8 tsp" (4x too much).
-  it.fails("0.5 tsp scaled by 1/16 (0.031 tsp) is not shown as 1/8 tsp — source: arithmetic 0.5 x 4/64", () => {
+  // Fixed in #34 (was "1/8 tsp"): below 1/16 no fraction is shown, the decimal is.
+  it("0.5 tsp scaled by 1/16 (0.031 tsp) is not shown as 1/8 tsp — source: arithmetic 0.5 x 4/64", () => {
     const s = scale(64, 4, ing(0.5, "tsp")).scaledIngredients[0];
     expect(s.scaledAmount).toBeCloseTo(0.03125, 8);
-    expect(s.scaledAmountFractional).not.toContain("1/8");
+    expect(s.scaledAmountFractional).toBeNull();
   });
 });
