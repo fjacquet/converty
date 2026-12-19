@@ -5104,5 +5104,11 @@
         "findM2": "Die Endkonzentration nach Verdünnung berechnen"
       }
     }
+  },
+  "pwa": {
+    "install": {
+      "title": "Converty installieren",
+      "iosHint": "Tippe auf <icon></icon> und dann auf „Zu Home-Bildschirm hinzufügen“"
+    }
   }
 }

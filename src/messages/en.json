@@ -5103,5 +5103,11 @@
         }
       }
     }
+  },
+  "pwa": {
+    "install": {
+      "title": "Install Converty",
+      "iosHint": "Tap <icon></icon> then \"Add to Home Screen\""
+    }
   }
 }

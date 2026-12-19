@@ -1,0 +1,36 @@
+// @vitest-environment jsdom
+import { render, screen } from "@testing-library/react";
+import { NextIntlClientProvider } from "next-intl";
+import { describe, expect, it, vi } from "vitest";
+import { InstallPrompt } from "@/components/ui/install-prompt";
+import de from "@/messages/de.json";
+import fr from "@/messages/fr.json";
+import it_ from "@/messages/it.json";
+
+function renderIOS(locale: string, messages: object) {
+  vi.stubGlobal("matchMedia", () => ({ matches: false }));
+  vi.spyOn(window.navigator, "userAgent", "get").mockReturnValue("iPhone");
+  return render(
+    <NextIntlClientProvider locale={locale} messages={messages}>
+      <InstallPrompt />
+    </NextIntlClientProvider>
+  );
+}
+
+describe("InstallPrompt (iOS) i18n", () => {
+  it("fr — Apple wording « Sur l’écran d’accueil »", async () => {
+    renderIOS("fr", fr);
+    expect(await screen.findByText("Installer Converty")).toBeTruthy();
+    expect(document.body.textContent).toContain("« Sur l’écran d’accueil »");
+  });
+  it("de — Apple wording „Zu Home-Bildschirm hinzufügen“", async () => {
+    renderIOS("de", de);
+    expect(await screen.findByText("Converty installieren")).toBeTruthy();
+    expect(document.body.textContent).toContain("„Zu Home-Bildschirm hinzufügen“");
+  });
+  it("it — Apple wording “Aggiungi alla schermata Home”", async () => {
+    renderIOS("it", it_);
+    expect(await screen.findByText("Installa Converty")).toBeTruthy();
+    expect(document.body.textContent).toContain("“Aggiungi alla schermata Home”");
+  });
+});
