@@ -1,6 +1,6 @@
 "use client";
 
-import { Download, Share } from "lucide-react";
+import { Download, Share, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { Button } from "./button";
@@ -53,14 +53,19 @@ interface BeforeInstallPromptEvent extends Event {
  * }
  * ```
  */
+const DISMISS_KEY = "converty-install-dismissed";
+
 export function InstallPrompt() {
   const t = useTranslations("pwa.install");
+  const tCommon = useTranslations("common");
   // Chrome/Edge install prompt event (null on iOS)
   const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   // iOS device detection
   const [isIOS, setIsIOS] = useState(false);
   // Already installed (standalone mode) detection
   const [isStandalone, setIsStandalone] = useState(false);
+  // Remembered dismissal (read after mount: localStorage is client-only)
+  const [dismissed, setDismissed] = useState(false);
 
   useEffect(() => {
     // Detect iOS devices
@@ -71,6 +76,7 @@ export function InstallPrompt() {
     // Detect if already installed (running in standalone mode)
     const standalone = window.matchMedia("(display-mode: standalone)").matches;
     setIsStandalone(standalone);
+    setDismissed(localStorage.getItem(DISMISS_KEY) === "1");
 
     // Listen for Chrome/Edge install prompt event
     const handleBeforeInstallPrompt = (e: Event) => {
@@ -105,42 +111,49 @@ export function InstallPrompt() {
     }
   };
 
-  // Don't show anything if already installed
-  if (isStandalone) {
+  // Don't show anything if already installed or dismissed
+  if (isStandalone || dismissed) {
     return null;
   }
 
-  // iOS: Show manual installation instructions
-  if (isIOS && !installPrompt) {
-    return (
-      <div className="fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-md">
-        <div className="rounded-lg border border-blue-200 bg-blue-50 p-4 shadow-lg dark:border-blue-800 dark:bg-blue-950">
-          <div className="flex items-start gap-3">
-            <Share className="mt-0.5 h-5 w-5 flex-shrink-0 text-blue-600 dark:text-blue-400" />
+  const showIOS = isIOS && !installPrompt;
+  if (!showIOS && !installPrompt) {
+    return null;
+  }
+
+  const dismiss = () => {
+    localStorage.setItem(DISMISS_KEY, "1");
+    setDismissed(true);
+  };
+
+  return (
+    <aside className="container max-w-4xl px-3.5 pt-3">
+      <div className="flex items-center gap-3 rounded-lg bg-primary/10 p-3">
+        {showIOS ? (
+          <>
+            <Share className="h-5 w-5 flex-shrink-0 text-primary" />
             <div className="flex-1">
-              <p className="text-sm font-medium text-blue-900 dark:text-blue-100">{t("title")}</p>
-              <p className="mt-1 text-xs text-blue-700 dark:text-blue-300">
+              <p className="text-sm font-medium">{t("title")}</p>
+              <p className="mt-1 text-xs text-muted-foreground">
                 {t.rich("iosHint", { icon: () => <Share className="inline h-3 w-3" /> })}
               </p>
             </div>
-          </div>
-        </div>
+          </>
+        ) : (
+          <Button onClick={handleInstallClick} className="flex-1 justify-start">
+            <Download className="mr-2 h-5 w-5" />
+            {t("title")}
+          </Button>
+        )}
+        <button
+          type="button"
+          onClick={dismiss}
+          aria-label={tCommon("close")}
+          className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-lg"
+        >
+          <X className="h-5 w-5" />
+        </button>
       </div>
-    );
-  }
-
-  // Android/Desktop Chrome: Show install button
-  if (installPrompt) {
-    return (
-      <div className="fixed bottom-4 right-4 z-50">
-        <Button onClick={handleInstallClick} size="lg" className="shadow-lg">
-          <Download className="mr-2 h-5 w-5" />
-          {t("title")}
-        </Button>
-      </div>
-    );
-  }
-
-  // Not installable or already handled
-  return null;
+    </aside>
+  );
 }

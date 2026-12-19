@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { NextIntlClientProvider } from "next-intl";
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { InstallPrompt } from "@/components/ui/install-prompt";
 import de from "@/messages/de.json";
 import fr from "@/messages/fr.json";
@@ -32,5 +32,25 @@ describe("InstallPrompt (iOS) i18n", () => {
     renderIOS("it", it_);
     expect(await screen.findByText("Installa Converty")).toBeTruthy();
     expect(document.body.textContent).toContain("“Aggiungi alla schermata Home”");
+  });
+});
+
+describe("InstallPrompt banner", () => {
+  beforeEach(() => localStorage.clear());
+
+  it("is not fixed over content", async () => {
+    renderIOS("fr", fr);
+    await screen.findByText("Installer Converty");
+    expect(document.querySelector(".fixed")).toBeNull();
+  });
+  it("dismissal is remembered", async () => {
+    const { unmount } = renderIOS("fr", fr);
+    fireEvent.click(await screen.findByLabelText("Fermer"));
+    expect(screen.queryByText("Installer Converty")).toBeNull();
+    expect(localStorage.getItem("converty-install-dismissed")).toBe("1");
+    unmount();
+    const { container } = renderIOS("fr", fr);
+    await new Promise((r) => setTimeout(r, 0));
+    expect(container.innerHTML).toBe("");
   });
 });
