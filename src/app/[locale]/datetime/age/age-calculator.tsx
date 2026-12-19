@@ -7,7 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { type AgeInput, type AgeResult, calculateAge } from "@/lib/converters/datetime/age";
 import { AgeFormSchema } from "@/lib/schemas/datetime";
 import type { CsvRow } from "@/lib/utils/csv-export";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 const useAgeStore = createCalculatorStore<AgeInput, AgeResult>({
   name: "age-calculator",
@@ -22,6 +22,7 @@ export function AgeCalculator() {
   const tZodiacWestern = useTranslations("calculator.zodiac.western");
   const tZodiacChinese = useTranslations("calculator.zodiac.chinese");
   const { values, setValue, result, calculationError } = useAgeStore();
+  useUrlHydration(useAgeStore);
 
   const pdfSections = useMemo(() => {
     if (!result) return [];

@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { InputField, OutputDisplay, ResultGrid } from "@/components/converter";
 import { calculateRoot, type RootInput, type RootResult } from "@/lib/converters/math/root";
 import { RootFormSchema } from "@/lib/schemas/math";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 interface FormValues {
   radicand: string;
@@ -31,6 +31,7 @@ export function RootCalculator() {
   const tMath = useTranslations("calculator.math");
 
   const { values, setValue, result, errors, calculationError } = useRootStore();
+  useUrlHydration(useRootStore);
 
   const rootResult = result;
 

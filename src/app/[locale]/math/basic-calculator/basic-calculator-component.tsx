@@ -10,7 +10,7 @@ import {
   type BasicCalculatorResult,
   calculateBasicCalculator,
 } from "@/lib/converters/math/basic-calculator";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 interface FormValues {
   expression: string;
@@ -37,6 +37,7 @@ export function BasicCalculatorComponent() {
   const tMath = useTranslations("calculator.math");
 
   const { values, setValue, result, calculationError } = useBasicCalculatorStore();
+  useUrlHydration(useBasicCalculatorStore);
 
   const calcResult = result;
 

@@ -16,7 +16,7 @@ import {
   type HealthyWeightResult,
 } from "@/lib/converters/health/healthy-weight-calculator";
 import { HealthyWeightFormSchema } from "@/lib/schemas/health";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 interface FormValues {
   height: string;
@@ -51,6 +51,7 @@ export function HealthyWeightCalculator() {
   const tHealthyWeight = useTranslations("calculator.health.healthyWeight");
 
   const { values, setValue, result, errors, calculationError } = useStore();
+  useUrlHydration(useStore);
 
   return (
     <div className="space-y-6">

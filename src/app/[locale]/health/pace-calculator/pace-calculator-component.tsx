@@ -16,7 +16,7 @@ import {
   type PaceResult,
 } from "@/lib/converters/health/pace-calculator";
 import { PaceFormSchema } from "@/lib/schemas/health";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 interface FormValues {
   mode: "pace" | "time" | "distance";
@@ -59,6 +59,7 @@ export function PaceCalculatorComponent() {
   const tResults = useTranslations("calculator.results");
 
   const { values, setValue, result, errors, calculationError } = useStore();
+  useUrlHydration(useStore);
 
   return (
     <div className="space-y-6">

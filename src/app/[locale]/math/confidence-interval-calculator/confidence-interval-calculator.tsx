@@ -16,7 +16,7 @@ import {
   calculateConfidenceInterval,
 } from "@/lib/converters/math/confidence-interval";
 import { ConfidenceIntervalFormSchema } from "@/lib/schemas/math";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 type CIMode = "mean" | "proportion";
 
@@ -60,6 +60,7 @@ export function ConfidenceIntervalCalculator() {
   const tMath = useTranslations("calculator.math");
 
   const { values, setValue, result, errors, calculationError } = useConfidenceIntervalStore();
+  useUrlHydration(useConfidenceIntervalStore);
 
   const ciResult = result;
 

@@ -8,7 +8,7 @@ import {
   type LogarithmResult,
 } from "@/lib/converters/math/logarithm";
 import { LogarithmFormSchema } from "@/lib/schemas/math";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 interface FormValues {
   value: string;
@@ -35,6 +35,7 @@ export function LogarithmCalculator() {
   const tMath = useTranslations("calculator.math");
 
   const { values, setValue, result, errors, calculationError } = useLogarithmStore();
+  useUrlHydration(useLogarithmStore);
 
   const logResult = result;
 

@@ -9,7 +9,7 @@ import {
   type PrimeFactorizationResult,
 } from "@/lib/converters/math/prime-factorization";
 import { PrimeFactorizationFormSchema } from "@/lib/schemas/math";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 interface FormValues {
   number: string;
@@ -36,6 +36,7 @@ export function PrimeFactorizationCalculator() {
   const tMath = useTranslations("calculator.math");
 
   const { values, setValue, result, errors, calculationError } = usePrimeFactorizationStore();
+  useUrlHydration(usePrimeFactorizationStore);
 
   const primeResult = result;
 

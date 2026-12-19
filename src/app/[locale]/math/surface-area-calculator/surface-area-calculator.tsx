@@ -16,7 +16,7 @@ import {
   type SurfaceAreaResult,
 } from "@/lib/converters/math/surface-area";
 import { SurfaceAreaFormSchema } from "@/lib/schemas/math";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 interface FormValues {
   shape:
@@ -81,6 +81,7 @@ export function SurfaceAreaCalculator() {
   const tMath = useTranslations("calculator.math");
 
   const { values, setValue, result, errors, calculationError } = useSurfaceAreaStore();
+  useUrlHydration(useSurfaceAreaStore);
 
   const surfaceAreaResult = result;
 

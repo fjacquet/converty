@@ -16,7 +16,7 @@ import {
   type DueDateResult,
 } from "@/lib/converters/health/pregnancy-due-date";
 import { DueDateFormSchema } from "@/lib/schemas/health";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 interface FormValues {
   calculationMethod: "lmp" | "conception" | "ultrasound" | "ivf";
@@ -55,6 +55,7 @@ export function DueDateCalculator() {
   const tResults = useTranslations("calculator.results");
 
   const { values, setValue, result, errors, calculationError } = useStore();
+  useUrlHydration(useStore);
 
   return (
     <div className="space-y-6">

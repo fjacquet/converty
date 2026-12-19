@@ -19,7 +19,7 @@ import {
   type ServerRefreshInput,
   type ServerRefreshResult,
 } from "@/lib/converters/infrastructure";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 const useServerRefreshStore = createCalculatorStore<ServerRefreshInput, ServerRefreshResult>({
   name: "server-refresh-calculator",
@@ -54,6 +54,7 @@ function formatDelta(value: number, reverseColor = false): { text: string; class
 export function ServerRefreshCalculator() {
   const t = useTranslations("converter.server-refresh-calculator");
   const { values, setValue, result, calculationError } = useServerRefreshStore();
+  useUrlHydration(useServerRefreshStore);
 
   const cpuList = useMemo(() => getServerRefreshCpus(), []);
 

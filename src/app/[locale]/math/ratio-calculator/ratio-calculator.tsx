@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/select";
 import { calculateRatio, type RatioInput, type RatioResult } from "@/lib/converters/math/ratio";
 import { RatioFormSchema } from "@/lib/schemas/math";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 interface FormValues {
   mode: "simplify" | "scale" | "findMissing" | "compare";
@@ -54,6 +54,7 @@ export function RatioCalculator() {
   const tMath = useTranslations("calculator.math");
 
   const { values, setValue, result, errors, calculationError } = useRatioStore();
+  useUrlHydration(useRatioStore);
 
   const ratioResult = result;
 

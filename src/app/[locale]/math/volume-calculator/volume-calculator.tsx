@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/select";
 import { calculateVolume, type VolumeInput, type VolumeResult } from "@/lib/converters/math/volume";
 import { VolumeFormSchema } from "@/lib/schemas/math";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 interface FormValues {
   shape: "cube" | "rectangular" | "sphere" | "cylinder" | "cone" | "pyramid" | "prism" | "torus";
@@ -57,6 +57,7 @@ export function VolumeCalculator() {
   const tMath = useTranslations("calculator.math");
 
   const { values, setValue, result, errors, calculationError } = useVolumeStore();
+  useUrlHydration(useVolumeStore);
 
   const volumeResult = result;
 

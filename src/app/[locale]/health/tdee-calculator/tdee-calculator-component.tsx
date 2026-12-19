@@ -16,7 +16,7 @@ import {
   type TdeeResult,
 } from "@/lib/converters/health/tdee-calculator";
 import { TdeeFormSchema } from "@/lib/schemas/health";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 interface FormValues {
   gender: "male" | "female";
@@ -56,6 +56,7 @@ export function TdeeCalculatorComponent() {
   const tResults = useTranslations("calculator.results");
 
   const { values, setValue, result, errors, calculationError } = useStore();
+  useUrlHydration(useStore);
 
   return (
     <div className="space-y-6">

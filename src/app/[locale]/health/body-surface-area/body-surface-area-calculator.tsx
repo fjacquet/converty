@@ -8,7 +8,7 @@ import {
   calculateBodySurfaceArea,
 } from "@/lib/converters/health/body-surface-area";
 import { BodySurfaceAreaFormSchema } from "@/lib/schemas/health";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 interface FormValues {
   weight: string;
@@ -36,6 +36,7 @@ export function BodySurfaceAreaCalculator() {
   const tResults = useTranslations("calculator.results");
 
   const { values, setValue, result, errors, calculationError } = useStore();
+  useUrlHydration(useStore);
 
   return (
     <div className="space-y-6">

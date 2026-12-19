@@ -16,7 +16,7 @@ import {
   calculateBmr,
 } from "@/lib/converters/health/bmr-calculator";
 import { BmrFormSchema } from "@/lib/schemas/health";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 interface FormValues {
   gender: "male" | "female";
@@ -50,6 +50,7 @@ export function BmrCalculatorComponent() {
   const tResults = useTranslations("calculator.results");
 
   const { values, setValue, result, errors, calculationError } = useStore();
+  useUrlHydration(useStore);
 
   return (
     <div className="space-y-6">

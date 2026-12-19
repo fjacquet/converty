@@ -16,7 +16,7 @@ import {
   type FractionResult,
 } from "@/lib/converters/math/fraction";
 import { FractionFormSchema } from "@/lib/schemas/math";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 interface FormValues {
   mode: "simplify" | "add" | "subtract" | "multiply" | "divide" | "toDecimal" | "toFraction";
@@ -55,6 +55,7 @@ export function FractionCalculator() {
   const tMath = useTranslations("calculator.math");
 
   const { values, setValue, result, errors, calculationError } = useFractionStore();
+  useUrlHydration(useFractionStore);
 
   const fractionResult = result;
   const showSecondFraction = ["add", "subtract", "multiply", "divide"].includes(values.mode);

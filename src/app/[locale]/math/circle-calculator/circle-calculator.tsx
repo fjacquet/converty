@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/select";
 import { type CircleInput, type CircleResult, calculateCircle } from "@/lib/converters/math/circle";
 import { CircleFormSchema } from "@/lib/schemas/math";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 interface FormValues {
   mode: "radius" | "diameter" | "circumference" | "area";
@@ -39,6 +39,7 @@ export function CircleCalculator() {
   const tMath = useTranslations("calculator.math");
 
   const { values, setValue, result, errors, calculationError } = useCircleStore();
+  useUrlHydration(useCircleStore);
 
   const circleResult = result;
 

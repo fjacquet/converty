@@ -16,7 +16,7 @@ import {
   type PercentageResult,
 } from "@/lib/converters/math/percentage";
 import { PercentageFormSchema } from "@/lib/schemas/math";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 interface FormValues {
   mode: "percentOf" | "whatPercent" | "percentChange" | "percentDifference";
@@ -48,6 +48,7 @@ export function PercentageCalculator() {
   const tMath = useTranslations("calculator.math");
 
   const { values, setValue, result, errors, calculationError } = usePercentageStore();
+  useUrlHydration(usePercentageStore);
 
   const percentResult = result;
 

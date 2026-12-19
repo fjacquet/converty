@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/select";
 import { calculateDate, type DateInput, type DateResult } from "@/lib/converters/datetime/date";
 import { DateFormSchema } from "@/lib/schemas/datetime";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 const useDateStore = createCalculatorStore<DateInput, DateResult>({
   name: "date-calculator",
@@ -35,6 +35,7 @@ export function DateCalculator() {
   const tResults = useTranslations("calculator.results");
   const tDatetime = useTranslations("calculator.datetime");
   const { values, setValue, result, errors, calculationError } = useDateStore();
+  useUrlHydration(useDateStore);
 
   return (
     <div className="space-y-6">

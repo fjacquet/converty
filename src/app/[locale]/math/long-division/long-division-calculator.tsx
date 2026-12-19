@@ -9,7 +9,7 @@ import {
   type LongDivisionResult,
 } from "@/lib/converters/math/long-division";
 import { LongDivisionFormSchema } from "@/lib/schemas/math";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 interface FormValues {
   dividend: string;
@@ -41,6 +41,7 @@ export function LongDivisionCalculator() {
   const tMath = useTranslations("calculator.math");
 
   const { values, setValue, result, errors, calculationError } = useLongDivisionStore();
+  useUrlHydration(useLongDivisionStore);
 
   return (
     <div className="space-y-6">

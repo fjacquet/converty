@@ -18,7 +18,7 @@ import {
   type PValueResult,
 } from "@/lib/converters/math/p-value";
 import { PValueFormSchema } from "@/lib/schemas/math";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 type PValueMode = "fromZScore" | "fromTScore" | "fromChiSquare" | "fromFScore";
 
@@ -56,6 +56,7 @@ export function PValueCalculator() {
   const tMath = useTranslations("calculator.math");
 
   const { values, setValue, result, errors, calculationError } = usePValueStore();
+  useUrlHydration(usePValueStore);
 
   const pResult = result;
 

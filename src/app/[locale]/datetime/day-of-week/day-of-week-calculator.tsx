@@ -9,7 +9,7 @@ import {
   type DayOfWeekResult,
 } from "@/lib/converters/datetime/day-of-week";
 import { DayOfWeekFormSchema } from "@/lib/schemas/datetime";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 const useDayOfWeekStore = createCalculatorStore<DayOfWeekInput, DayOfWeekResult>({
   name: "day-of-week-calculator",
@@ -26,6 +26,7 @@ export function DayOfWeekCalculator() {
   const tResults = useTranslations("calculator.results");
   const tDatetime = useTranslations("calculator.datetime");
   const { values, setValue, result, calculationError } = useDayOfWeekStore();
+  useUrlHydration(useDayOfWeekStore);
 
   return (
     <div className="space-y-6">

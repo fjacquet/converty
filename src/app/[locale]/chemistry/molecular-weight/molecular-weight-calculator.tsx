@@ -17,7 +17,7 @@ import {
   type MolecularWeightInput,
   type MolecularWeightResult,
 } from "@/lib/converters/chemistry/molecular-weight";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 const useMolecularWeightStore = createCalculatorStore<MolecularWeightInput, MolecularWeightResult>({
   name: "molecular-weight",
@@ -32,6 +32,7 @@ export default function MolecularWeightCalculator() {
   const tSections = useTranslations("calculator.sections");
 
   const { values, setValue, result, calculationError } = useMolecularWeightStore();
+  useUrlHydration(useMolecularWeightStore);
 
   const handleCompoundChange = (compoundId: string) => {
     if (compoundId === "custom") return;

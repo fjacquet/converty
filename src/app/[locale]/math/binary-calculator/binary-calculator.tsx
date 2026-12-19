@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/select";
 import { type BinaryInput, type BinaryResult, calculateBinary } from "@/lib/converters/math/binary";
 import { BinaryFormSchema } from "@/lib/schemas/math";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 interface FormValues {
   mode: "decimalToBinary" | "binaryToDecimal" | "binaryOperation";
@@ -49,6 +49,7 @@ export function BinaryCalculator() {
   const tMath = useTranslations("calculator.math");
 
   const { values, setValue, result, errors, calculationError } = useBinaryStore();
+  useUrlHydration(useBinaryStore);
 
   const binaryResult = result;
 

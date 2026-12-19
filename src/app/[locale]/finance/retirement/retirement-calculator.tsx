@@ -20,7 +20,7 @@ import {
   type RetirementResult,
 } from "@/lib/converters/finance/retirement";
 import { RetirementFormSchema } from "@/lib/schemas/finance";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 const useRetirementStore = createCalculatorStore<RetirementInput, RetirementResult>({
   name: "retirement-calculator",
@@ -43,6 +43,7 @@ export function RetirementCalculator() {
   const t = useTranslations("calculator");
   const format = useFormatter();
   const { values, setValue, result, errors, calculationError } = useRetirementStore();
+  useUrlHydration(useRetirementStore);
 
   const formatCurrency = (value: number) => {
     return format.number(value, {

@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/select";
 import { calculateSlope, type SlopeInput, type SlopeResult } from "@/lib/converters/math/slope";
 import { SlopeFormSchema } from "@/lib/schemas/math";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 interface FormValues {
   mode: "twoPoints" | "slopeIntercept" | "pointSlope";
@@ -54,6 +54,7 @@ export function SlopeCalculator() {
   const tMath = useTranslations("calculator.math");
 
   const { values, setValue, result, errors, calculationError } = useSlopeStore();
+  useUrlHydration(useSlopeStore);
 
   const slopeResult = result;
 

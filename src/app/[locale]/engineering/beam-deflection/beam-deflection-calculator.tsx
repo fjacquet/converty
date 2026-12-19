@@ -21,7 +21,7 @@ import {
 } from "@/lib/converters/engineering/beam-deflection";
 import { getBeamSections } from "@/lib/converters/engineering/moment-of-inertia";
 import { getMaterials } from "@/lib/converters/engineering/stress-strain";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 import { BeamDiagramSvg } from "./BeamDiagramSvg";
 
 const useBeamDeflectionStore = createCalculatorStore<BeamDeflectionInput, BeamDeflectionResult>({
@@ -45,6 +45,7 @@ export default function BeamDeflectionCalculator() {
   const tSections = useTranslations("calculator.sections");
 
   const { values, setValue, result, calculationError } = useBeamDeflectionStore();
+  useUrlHydration(useBeamDeflectionStore);
 
   const materials = getMaterials();
   const beamSections = getBeamSections();

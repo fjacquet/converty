@@ -11,7 +11,7 @@ import {
   type DurationUnit,
 } from "@/lib/converters/datetime/duration-converter";
 import { DurationConverterFormSchema } from "@/lib/schemas/datetime";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 const UNIT_OPTIONS = DURATION_UNITS.map((u) => ({
   value: u.id,
@@ -33,6 +33,7 @@ export function DurationConverter() {
   const tSections = useTranslations("calculator.sections");
   const tDatetime = useTranslations("calculator.datetime");
   const { values, setValue, result, errors, calculationError } = useDurationStore();
+  useUrlHydration(useDurationStore);
 
   const formatHumanReadable = (): string => {
     if (!result?.timeComponents || result.timeComponents.length === 0) {

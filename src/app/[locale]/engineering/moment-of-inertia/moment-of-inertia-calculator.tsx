@@ -23,7 +23,7 @@ import {
   type MomentOfInertiaInput,
   type MomentOfInertiaResult,
 } from "@/lib/converters/engineering/moment-of-inertia";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 import { CrossSectionSvg } from "./CrossSectionSvg";
 
 const useStore = createCalculatorStore<MomentOfInertiaInput, MomentOfInertiaResult>({
@@ -61,6 +61,7 @@ export default function MomentOfInertiaCalculator() {
   const tShapes = useTranslations("calculator.engineering.shapes");
 
   const { values, setValue, result, calculationError } = useStore();
+  useUrlHydration(useStore);
   const [inputMode, setInputMode] = useState<"custom" | "standard">("custom");
   const [showParallelAxis, setShowParallelAxis] = useState(false);
   const [showCentroid, setShowCentroid] = useState(true);

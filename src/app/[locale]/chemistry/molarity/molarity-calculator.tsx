@@ -17,7 +17,7 @@ import {
   type MolarityInput,
   type MolarityResult,
 } from "@/lib/converters/chemistry/molarity";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 const useMolarityStore = createCalculatorStore<MolarityInput, MolarityResult>({
   name: "molarity",
@@ -38,6 +38,7 @@ export default function MolarityCalculator() {
   const tModes = useTranslations("calculator.chemistry.modes");
 
   const { values, setValue, result, calculationError } = useMolarityStore();
+  useUrlHydration(useMolarityStore);
 
   return (
     <div className="space-y-6">

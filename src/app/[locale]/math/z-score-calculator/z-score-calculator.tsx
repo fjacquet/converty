@@ -16,7 +16,7 @@ import {
   type ZScoreResult,
 } from "@/lib/converters/math/z-score";
 import { ZScoreFormSchema } from "@/lib/schemas/math";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 type ZScoreMode = "calculate" | "fromZScore" | "probability";
 
@@ -54,6 +54,7 @@ export function ZScoreCalculator() {
   const tMath = useTranslations("calculator.math");
 
   const { values, setValue, result, errors, calculationError } = useZScoreStore();
+  useUrlHydration(useZScoreStore);
 
   const zResult = result;
 

@@ -23,7 +23,7 @@ import {
   getColumnBeamSections,
   getColumnMaterials,
 } from "@/lib/converters/engineering/column-buckling";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 const useColumnBucklingStore = createCalculatorStore<ColumnBucklingInput, ColumnBucklingResult>({
   name: "column-buckling",
@@ -46,6 +46,7 @@ export default function ColumnBucklingCalculator() {
   const tSections = useTranslations("calculator.sections");
 
   const { values, setValue, result, calculationError } = useColumnBucklingStore();
+  useUrlHydration(useColumnBucklingStore);
 
   const materials = getColumnMaterials();
   const sections = getColumnBeamSections();

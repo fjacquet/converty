@@ -16,7 +16,7 @@ import {
   type PermutationCombinationResult,
 } from "@/lib/converters/math/permutation-combination";
 import { PermutationCombinationFormSchema } from "@/lib/schemas/math";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 type PCMode = "permutation" | "combination" | "permutationRepetition" | "combinationRepetition";
 
@@ -52,6 +52,7 @@ export function PermutationCombinationCalculator() {
   const tMath = useTranslations("calculator.math");
 
   const { values, setValue, result, errors, calculationError } = usePermutationCombinationStore();
+  useUrlHydration(usePermutationCombinationStore);
 
   const pcResult = result;
 
