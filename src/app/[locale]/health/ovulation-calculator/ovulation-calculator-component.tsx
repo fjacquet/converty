@@ -9,6 +9,7 @@ import {
   type OvulationInput,
   type OvulationResult,
 } from "@/lib/converters/health/ovulation-calculator";
+import { withoutUrlSync } from "@/lib/middleware/url-sync";
 import { OvulationFormSchema } from "@/lib/schemas/health";
 import { todayLocalISO } from "@/lib/utils/format";
 import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
@@ -41,7 +42,8 @@ export function OvulationCalculatorComponent() {
   const { values, setValue, result, errors, calculationError } = useStore();
   useUrlHydration(useStore);
   useEffect(() => {
-    if (!useStore.getState().values.lastPeriodDate) setValue("lastPeriodDate", todayLocalISO());
+    if (!useStore.getState().values.lastPeriodDate)
+      withoutUrlSync(() => setValue("lastPeriodDate", todayLocalISO()));
   }, [setValue]);
 
   const getFertilityColor = (fertility: string) => {

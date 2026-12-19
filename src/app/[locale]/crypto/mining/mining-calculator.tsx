@@ -451,6 +451,7 @@ export function MiningCalculator() {
                   dateStyle: "medium",
                   timeStyle: "short",
                   timeZone: "Europe/Zurich",
+                  timeZoneName: "short",
                 })}
                 {mounted && <> ({t("hoursAgo", { hours: dataAge })})</>}
               </div>

@@ -27,6 +27,7 @@ const DATE_TIME_FORMAT = {
   dateStyle: "medium",
   timeStyle: "short",
   timeZone: "Europe/Zurich",
+  timeZoneName: "short",
 } as const;
 
 export function ExchangeRateCalculator() {

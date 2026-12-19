@@ -9,6 +9,7 @@ import {
   type PeriodInput,
   type PeriodResult,
 } from "@/lib/converters/health/period-calculator";
+import { withoutUrlSync } from "@/lib/middleware/url-sync";
 import { PeriodFormSchema } from "@/lib/schemas/health";
 import { todayLocalISO } from "@/lib/utils/format";
 import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
@@ -44,7 +45,8 @@ export function PeriodCalculatorComponent() {
   const { values, setValue, result, errors, calculationError } = useStore();
   useUrlHydration(useStore);
   useEffect(() => {
-    if (!useStore.getState().values.lastPeriodDate) setValue("lastPeriodDate", todayLocalISO());
+    if (!useStore.getState().values.lastPeriodDate)
+      withoutUrlSync(() => setValue("lastPeriodDate", todayLocalISO()));
   }, [setValue]);
 
   const getPhaseColor = (phase: string) => {
