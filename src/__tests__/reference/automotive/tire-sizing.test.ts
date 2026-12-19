@@ -39,7 +39,7 @@ describe("tire-sizing reference cases", () => {
     expect(r.withinTolerance).toBe(true);
   });
 
-  it("205/55R16 -> 195/65R15 (a common swap): diameter 631.9 -> 637.2? no: 195*0.65*2+381 = 634.5 mm, -> +0.41 %; larger sidewall — source: ISO formula", () => {
+  it("205/55R16 -> 195/65R15 (a common swap): diameter 195*0.65*2+381 = 634.5 mm, +0.41 % — source: ISO formula", () => {
     const r = val(compareTireSizes("205/55R16", "195/65R15"));
     expect(r.tire2.overallDiameter).toBeCloseTo(634.5, 6);
     expect(r.diameterDifferencePercent).toBeCloseTo(0.41, 2);
