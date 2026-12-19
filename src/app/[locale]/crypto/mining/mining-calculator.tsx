@@ -32,6 +32,7 @@ import {
   HASH_RATE_UNITS,
   MINER_PRESETS,
 } from "@/lib/converters/crypto/mining-profitability";
+import { ZURICH_DATE_TIME_FORMAT } from "@/lib/utils/format";
 import { useMiningCalculatorStore } from "@/stores/mining-calculator-store";
 
 export function MiningCalculator() {
@@ -447,12 +448,7 @@ export function MiningCalculator() {
               </div>
               <div className="text-sm text-muted-foreground">
                 {t("lastUpdated")}:{" "}
-                {format.dateTime(new Date(lastUpdated), {
-                  dateStyle: "medium",
-                  timeStyle: "short",
-                  timeZone: "Europe/Zurich",
-                  timeZoneName: "short",
-                })}
+                {format.dateTime(new Date(lastUpdated), ZURICH_DATE_TIME_FORMAT)}
                 {mounted && <> ({t("hoursAgo", { hours: dataAge })})</>}
               </div>
             </div>

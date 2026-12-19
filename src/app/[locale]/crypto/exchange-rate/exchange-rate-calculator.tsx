@@ -21,14 +21,8 @@ import {
   getPriceAge,
   isPriceStale,
 } from "@/lib/converters/crypto/exchange-rate";
+import { ZURICH_DATE_TIME_FORMAT } from "@/lib/utils/format";
 import { useExchangeRateStore } from "@/stores/exchange-rate-store";
-
-const DATE_TIME_FORMAT = {
-  dateStyle: "medium",
-  timeStyle: "short",
-  timeZone: "Europe/Zurich",
-  timeZoneName: "short",
-} as const;
 
 export function ExchangeRateCalculator() {
   const t = useTranslations("calculator.crypto.exchange");
@@ -173,7 +167,7 @@ export function ExchangeRateCalculator() {
               </div>
               <div className="text-sm text-muted-foreground">
                 {t("lastUpdated")}:{" "}
-                {format.dateTime(new Date(result.lastUpdated), DATE_TIME_FORMAT)}
+                {format.dateTime(new Date(result.lastUpdated), ZURICH_DATE_TIME_FORMAT)}
                 {mounted && <> ({t("hoursAgo", { hours: priceAge })})</>}
               </div>
             </div>
