@@ -21,12 +21,20 @@ describe("retirement-401k reference", () => {
   });
 
   it("starting balance 50,000 grows at 7% for 35y with no contributions = 533,843.53 — source: FV = PV(1+r)^n, python", () => {
-    const v = unwrap(calculateRetirement401k({ ...base, currentBalance: 50000, annualContribution: 0 }));
+    const v = unwrap(
+      calculateRetirement401k({ ...base, currentBalance: 50000, annualContribution: 0 })
+    );
     expect(v.totalAtRetirement).toBeCloseTo(50000 * 1.07 ** 35, 2);
   });
 
   it("4% rule: 1,000,000 yields 3,333.33/month — source: Bengen 4% rule https://www.investopedia.com/terms/f/four-percent-rule.asp", () => {
-    const v = unwrap(calculateRetirement401k({ ...base, currentBalance: 1000000 / 1.07 ** 35, annualContribution: 0 }));
+    const v = unwrap(
+      calculateRetirement401k({
+        ...base,
+        currentBalance: 1000000 / 1.07 ** 35,
+        annualContribution: 0,
+      })
+    );
     expect(v.monthlyInRetirement).toBeCloseTo(3333.33, 1);
   });
 

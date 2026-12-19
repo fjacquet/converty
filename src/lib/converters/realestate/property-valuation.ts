@@ -3,14 +3,7 @@ import type { SupportedCurrency } from "./types";
 export type PropertyType = "apartment" | "house" | "commercial";
 export type PropertyCondition = "poor" | "fair" | "good" | "very_good" | "excellent";
 export type SwissRegion =
-  | "zurich"
-  | "geneva"
-  | "bern"
-  | "basel"
-  | "lausanne"
-  | "lucerne"
-  | "zug"
-  | "national_average";
+  "zurich" | "geneva" | "bern" | "basel" | "lausanne" | "lucerne" | "zug" | "national_average";
 
 export interface PropertyFeature {
   id: string;

@@ -16,12 +16,7 @@ export type HealthyFatFoodKey =
   | "nutButters";
 
 export type LimitFatFoodKey =
-  | "butter"
-  | "cheese"
-  | "redMeat"
-  | "coconutOil"
-  | "fullFatDairy"
-  | "palmOil";
+  "butter" | "cheese" | "redMeat" | "coconutOil" | "fullFatDairy" | "palmOil";
 
 export type AvoidFatFoodKey =
   | "transFats"

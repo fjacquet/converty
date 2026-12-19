@@ -29,7 +29,11 @@ describe("rental-yield reference", () => {
   });
 
   it("monthly cash flow = rent/12 - expenses/12 - mortgage = 2,000 - 500 - 1,200 = 300 — source: arithmetic (Investopedia cash flow)", () => {
-    const v = calculateRentalYield({ ...base, includeMortgage: true, monthlyMortgagePayment: 1200 });
+    const v = calculateRentalYield({
+      ...base,
+      includeMortgage: true,
+      monthlyMortgagePayment: 1200,
+    });
     expect(v.monthlyCashFlow).toBeCloseTo(300, 6);
     expect(v.annualCashFlow).toBeCloseTo(3600, 6);
   });

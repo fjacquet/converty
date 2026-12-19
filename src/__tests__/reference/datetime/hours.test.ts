@@ -2,7 +2,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { calculateHours } from "@/lib/converters/datetime/hours";
 import { withTZ } from "../tz";
 
-function run(tz: string, input: Parameters<typeof calculateHours>[0], now = "2024-01-15T12:00:00Z") {
+function run(
+  tz: string,
+  input: Parameters<typeof calculateHours>[0],
+  now = "2024-01-15T12:00:00Z"
+) {
   return withTZ(tz, () => {
     vi.setSystemTime(new Date(now));
     const r = calculateHours(input);

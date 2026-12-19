@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { val } from "../_helpers";
 import { calculateArea } from "@/lib/converters/math/area";
+import { val } from "../_helpers";
 
 describe("area-calculator reference", () => {
   it("circle r=5 area and circumference — source: A=πr², C=2πr (NIST DLMF/any geometry text), python math.pi", () => {
@@ -9,7 +9,9 @@ describe("area-calculator reference", () => {
     expect(r.perimeter).toBeCloseTo(31.4159, 4);
   });
   it("trapezoid bases 3,5 h=4 → 16 — source: https://www.mathsisfun.com/geometry/trapezoid.html (A=(a+b)/2·h)", () => {
-    expect(val(calculateArea({ shape: "trapezoid", base1: 3, base2: 5, height: 4 })).area).toBeCloseTo(16, 6);
+    expect(
+      val(calculateArea({ shape: "trapezoid", base1: 3, base2: 5, height: 4 })).area
+    ).toBeCloseTo(16, 6);
   });
   it("ellipse a=5 b=3 perimeter 25.5270 — source: numerical integration of arc length (python, 200k midpoint steps); Ramanujan II", () => {
     const r = val(calculateArea({ shape: "ellipse", radiusA: 5, radiusB: 3 }));

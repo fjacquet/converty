@@ -10,11 +10,11 @@ Defines all calculator categories with structure and icons.
 
 ```typescript
 export interface CategoryMeta {
-  id: string;           // Unique identifier
-  slug: string;         // URL path segment
-  name: string;         // Display name (translate in UI)
-  description: string;  // Category description
-  icon: LucideIcon;     // Lucide icon component
+  id: string; // Unique identifier
+  slug: string; // URL path segment
+  name: string; // Display name (translate in UI)
+  description: string; // Category description
+  icon: LucideIcon; // Lucide icon component
   subcategories?: SubcategoryMeta[];
 }
 
@@ -26,31 +26,31 @@ export interface SubcategoryMeta {
 
 #### Available Categories
 
-| ID | Slug | Calculators |
-|----|------|-------------|
-| `health` | `health` | 28 |
-| `finance` | `finance` | 24 |
-| `math` | `math` | 38 |
-| `photo` | `photo` | 22 |
-| `video` | `video` | 9 |
-| `web` | `web` | 10 |
-| `data` | `data` | 3 |
-| `datetime` | `datetime` | 8 |
-| `physics` | `physics` | 1 |
-| `music` | `music` | 1 |
-| `color` | `color` | 1 |
+| ID         | Slug       | Calculators |
+| ---------- | ---------- | ----------- |
+| `health`   | `health`   | 28          |
+| `finance`  | `finance`  | 24          |
+| `math`     | `math`     | 38          |
+| `photo`    | `photo`    | 22          |
+| `video`    | `video`    | 9           |
+| `web`      | `web`      | 10          |
+| `data`     | `data`     | 3           |
+| `datetime` | `datetime` | 8           |
+| `physics`  | `physics`  | 1           |
+| `music`    | `music`    | 1           |
+| `color`    | `color`    | 1           |
 
 #### Helper Functions
 
 ```typescript
 // Get category by slug
-getCategoryBySlug("health") // => CategoryMeta | undefined
+getCategoryBySlug("health"); // => CategoryMeta | undefined
 
 // Get all categories
-getAllCategories() // => CategoryMeta[]
+getAllCategories(); // => CategoryMeta[]
 
 // Get featured categories
-getFeaturedCategories() // => CategoryMeta[]
+getFeaturedCategories(); // => CategoryMeta[]
 ```
 
 ### `converters.ts`
@@ -59,13 +59,13 @@ Defines all calculator metadata. Note: `name` and `description` come from transl
 
 ```typescript
 export interface ConverterMeta {
-  id: string;           // Unique ID (kebab-case, matches translation key)
-  slug: string;         // URL path segment
-  category: string;     // Parent category ID
+  id: string; // Unique ID (kebab-case, matches translation key)
+  slug: string; // URL path segment
+  category: string; // Parent category ID
   subcategory?: string; // Optional grouping within category
-  keywords: string[];   // Search terms
-  icon: LucideIcon;     // Lucide icon component
-  featured?: boolean;   // Show on homepage
+  keywords: string[]; // Search terms
+  icon: LucideIcon; // Lucide icon component
+  featured?: boolean; // Show on homepage
 }
 ```
 
@@ -73,16 +73,16 @@ export interface ConverterMeta {
 
 ```typescript
 // Get converter by ID
-getConverterById("bmi") // => ConverterMeta | undefined
+getConverterById("bmi"); // => ConverterMeta | undefined
 
 // Get all converters for a category
-getConvertersByCategory("health") // => ConverterMeta[]
+getConvertersByCategory("health"); // => ConverterMeta[]
 
 // Get featured converters
-getFeaturedConverters() // => ConverterMeta[]
+getFeaturedConverters(); // => ConverterMeta[]
 
 // Search converters by keyword
-searchConverters("interest") // => ConverterMeta[]
+searchConverters("interest"); // => ConverterMeta[]
 ```
 
 ## Adding a New Calculator
@@ -94,12 +94,12 @@ export const converterRegistry: Record<string, ConverterMeta> = {
   // ... existing converters
 
   "new-calculator": {
-    id: "new-calculator",        // kebab-case, unique
-    slug: "new-calculator",      // URL segment
-    category: "math",            // Must match category ID
-    subcategory: "algebra",      // Optional
+    id: "new-calculator", // kebab-case, unique
+    slug: "new-calculator", // URL segment
+    category: "math", // Must match category ID
+    subcategory: "algebra", // Optional
     keywords: ["new", "calculate", "useful"],
-    icon: Calculator,            // Import from lucide-react
+    icon: Calculator, // Import from lucide-react
     featured: false,
   },
 };
@@ -132,9 +132,7 @@ export const categoryRegistry: Record<string, CategoryMeta> = {
     name: "New Category",
     description: "A new category of calculators",
     icon: FolderIcon,
-    subcategories: [
-      { id: "sub1", name: "Subcategory 1" },
-    ],
+    subcategories: [{ id: "sub1", name: "Subcategory 1" }],
   },
 };
 ```

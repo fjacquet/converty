@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { calculateFocusStackShots, calculateMacroDoF, calculateMacroDoFWithFocalLength } from "@/lib/converters/photo/macro-dof";
+import {
+  calculateFocusStackShots,
+  calculateMacroDoF,
+  calculateMacroDoFWithFocalLength,
+} from "@/lib/converters/photo/macro-dof";
 
 // Close-up DoF = 2 N c (1 + m/P) / m^2 (https://en.wikipedia.org/wiki/Depth_of_field#Close-up , photopills.com/calculators/dof-macro).
 // Values by python3.

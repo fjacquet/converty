@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import { calculateOneRepMax } from "@/lib/converters/health/one-rep-max";
 import { val } from "./_helpers";
 
-const SRC = "https://en.wikipedia.org/wiki/One-repetition_maximum (Epley 1985, Brzycki 1993, Lander 1985, Lombardi 1989, Mayhew 1992, O'Conner 1989, Wathan 1994)";
+const SRC =
+  "https://en.wikipedia.org/wiki/One-repetition_maximum (Epley 1985, Brzycki 1993, Lander 1985, Lombardi 1989, Mayhew 1992, O'Conner 1989, Wathan 1994)";
 
 describe("One-rep max reference cases (100 kg x 5)", () => {
   const r = () => val(calculateOneRepMax({ weight: 100, reps: 5 }));

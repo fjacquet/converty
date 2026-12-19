@@ -2,7 +2,8 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { calculateOvulation } from "@/lib/converters/health/ovulation-calculator";
 import { val } from "./_helpers";
 
-const SRC = "NHS/ACOG: ovulation ~14 days before next period; fertile window = 5 days before to 1 day after ovulation (Wilcox et al., NEJM 1995;333:1517)";
+const SRC =
+  "NHS/ACOG: ovulation ~14 days before next period; fertile window = 5 days before to 1 day after ovulation (Wilcox et al., NEJM 1995;333:1517)";
 
 describe("Ovulation reference cases (UTC)", () => {
   let tz: string | undefined;
@@ -22,7 +23,9 @@ describe("Ovulation reference cases (UTC)", () => {
     expect(r.nextPeriodDate).toBe("2024-04-07");
   });
   it(`35-day cycle: ovulation = LMP + 21 d — source: ${SRC}`, () => {
-    expect(val(calculateOvulation({ lastPeriodDate: "2024-03-10", cycleLength: 35 })).ovulationDate).toBe("2024-03-31");
+    expect(
+      val(calculateOvulation({ lastPeriodDate: "2024-03-10", cycleLength: 35 })).ovulationDate
+    ).toBe("2024-03-31");
   });
   it(`fertile window has 7 days ending the day after ovulation — source: ${SRC}`, () => {
     const r = val(calculateOvulation({ lastPeriodDate: "2024-03-10", cycleLength: 28 }));
@@ -44,6 +47,8 @@ describe("Ovulation reference cases (Europe/Zurich, DST change 2024-03-31)", () 
   // v8-bug: local-time setDate() + UTC toISOString(): across the March DST change the result is one day early
   // (next period shown 2024-04-06 instead of 2024-04-07) for any Swiss/EU user. Expected = calendar arithmetic.
   it.fails(`LMP 2024-03-10 + 28 d = 2024-04-07 also in Europe/Zurich — source: calendar arithmetic (python datetime)`, () => {
-    expect(val(calculateOvulation({ lastPeriodDate: "2024-03-10", cycleLength: 28 })).nextPeriodDate).toBe("2024-04-07");
+    expect(
+      val(calculateOvulation({ lastPeriodDate: "2024-03-10", cycleLength: 28 })).nextPeriodDate
+    ).toBe("2024-04-07");
   });
 });

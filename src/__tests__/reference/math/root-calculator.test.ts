@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { val } from "../_helpers";
 import { calculateRoot } from "@/lib/converters/math/root";
+import { val } from "../_helpers";
 
 describe("root-calculator reference", () => {
   it("√144 = 12 — source: https://oeis.org/A000290 (perfect squares)", () => {

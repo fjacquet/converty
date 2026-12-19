@@ -13,7 +13,9 @@ describe("Pace reference cases", () => {
     expect(r.speedMph).toBeCloseTo(7.456, 2);
   });
   it(`marathon 42.195 km in 3:30:00 -> 4:59 /km (298.6 s), 12.06 km/h — source: ${SRC}`, () => {
-    const r = val(calculatePace({ mode: "pace", distance: 42.195, hours: 3, minutes: 30, seconds: 0 }));
+    const r = val(
+      calculatePace({ mode: "pace", distance: 42.195, hours: 3, minutes: 30, seconds: 0 })
+    );
     expect(r.pace).toEqual({ minutes: 4, seconds: 59 });
     expect(r.speed).toBeCloseTo(12.06, 1);
   });
@@ -29,12 +31,16 @@ describe("Pace reference cases", () => {
   // v8-bug: seconds are Math.round()ed after taking % 60: 10 km in 49:56 = 299.6 s/km is shown as "4:60"
   // (expected 5:00). Same defect for /mile, total time and splits.
   it.fails(`10 km in 49:56 -> 5:00 /km, never "4:60" — source: arithmetic 2996 s / 10 km = 299.6 s -> 5:00`, () => {
-    const r = val(calculatePace({ mode: "pace", distance: 10, hours: 0, minutes: 49, seconds: 56 }));
+    const r = val(
+      calculatePace({ mode: "pace", distance: 10, hours: 0, minutes: 49, seconds: 56 })
+    );
     expect(r.pace.seconds).toBeLessThan(60);
   });
   // v8-bug: for a 10.5 km run the last split row is "11 km" at a full-km pace, i.e. a distance never run.
   it.fails(`10.5 km run has no 11 km split — source: arithmetic`, () => {
-    const r = val(calculatePace({ mode: "pace", distance: 10.5, hours: 1, minutes: 0, seconds: 0 }));
+    const r = val(
+      calculatePace({ mode: "pace", distance: 10.5, hours: 1, minutes: 0, seconds: 0 })
+    );
     expect(Math.max(...r.splits.map((s) => s.km))).toBeLessThanOrEqual(10.5);
   });
 });

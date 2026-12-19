@@ -46,6 +46,8 @@ describe("bb-credit-calculator reference cases", () => {
   });
 
   it("Cisco MDS fcrxbbcredit syntax — source: Cisco MDS 9000 Interfaces Config Guide 8.x", () => {
-    expect(calc(10, 8).mdsFcrxbbcredit).toMatch(/^interface fc1\/1\n {2}switchport fcrxbbcredit \d+$/);
+    expect(calc(10, 8).mdsFcrxbbcredit).toMatch(
+      /^interface fc1\/1\n {2}switchport fcrxbbcredit \d+$/
+    );
   });
 });

@@ -3,7 +3,11 @@ import { calculateNutrition } from "@/lib/converters/cooking/nutrition-calculato
 import { val } from "../_helpers";
 
 const calc = (foods: Array<[string, number]>) =>
-  val(calculateNutrition({ selectedFoods: foods.map(([foodId, servings], i) => ({ id: String(i), foodId, servings })) }));
+  val(
+    calculateNutrition({
+      selectedFoods: foods.map(([foodId, servings], i) => ({ id: String(i), foodId, servings })),
+    })
+  );
 const near = (a: number, e: number, tol = 0.06) => Math.abs(a - e) <= Math.max(tol * e, 0.15);
 const USDA = "USDA FoodData Central SR Legacy per 100 g";
 
@@ -30,7 +34,10 @@ describe("nutrition-calculator reference cases", () => {
   });
 
   it(`meal 200 g cooked white rice + 150 g chicken breast = 440 kcal; Atwater percentages sum to 100 — source: ${USDA}`, () => {
-    const r = calc([["rice-white-cooked", 2], ["chicken-breast-raw", 1.5]]);
+    const r = calc([
+      ["rice-white-cooked", 2],
+      ["chicken-breast-raw", 1.5],
+    ]);
     expect(near(r.totalNutrition.calories, 440)).toBe(true);
     const b = r.calorieBreakdown;
     expect(b.proteinPercent + b.carbsPercent + b.fatPercent).toBeCloseTo(100, 6);

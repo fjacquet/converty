@@ -1,13 +1,7 @@
 import type { CalculationResult } from "@/types";
 
 export type DayOfWeekKey =
-  | "sunday"
-  | "monday"
-  | "tuesday"
-  | "wednesday"
-  | "thursday"
-  | "friday"
-  | "saturday";
+  "sunday" | "monday" | "tuesday" | "wednesday" | "thursday" | "friday" | "saturday";
 
 export interface DayOfWeekInput {
   date: string;

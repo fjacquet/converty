@@ -17,7 +17,13 @@ const base = {
 describe("column-buckling reference cases", () => {
   it("W12x26 weak axis, A36, pinned 3 m: Euler load and AISC inelastic Fcr — source: Euler Pcr=pi^2EI/(KL)^2; AISC 360-16 §E3 eq. E3-2, section props AISC Shapes Database", () => {
     const r = val(
-      calculateColumnBuckling({ ...base, materialId: "steel-a36", sectionId: "w12x26", length: 3, axis: "y" })
+      calculateColumnBuckling({
+        ...base,
+        materialId: "steel-a36",
+        sectionId: "w12x26",
+        length: 3,
+        axis: "y",
+      })
     );
     expect(r.eulerLoad).toBeCloseTo(1579.31, 0); // kN
     expect(r.radiusOfGyration).toBeCloseTo(38.197, 2); // mm

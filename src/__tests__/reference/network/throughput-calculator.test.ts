@@ -1,7 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { calculateThroughput } from "@/lib/converters/network/throughput-calculator";
 
-const tp = (dataSize: number, dataSizeUnit: string, transferTime: number, transferTimeUnit: string) => {
+const tp = (
+  dataSize: number,
+  dataSizeUnit: string,
+  transferTime: number,
+  transferTimeUnit: string
+) => {
   const r = calculateThroughput({ dataSize, dataSizeUnit, transferTime, transferTimeUnit });
   if (!r.ok) throw new Error(r.error);
   return r.value;

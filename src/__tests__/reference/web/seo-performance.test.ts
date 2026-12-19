@@ -1,10 +1,25 @@
 import { describe, expect, it } from "vitest";
-import { analyzeSEO, generateRecommendations, type SEOMetrics } from "@/lib/converters/web/seo-performance";
+import {
+  analyzeSEO,
+  generateRecommendations,
+  type SEOMetrics,
+} from "@/lib/converters/web/seo-performance";
 
 // The 0-100 score itself is a proprietary heuristic with no authoritative formula (not testable);
 // only rules that follow directly from Google Search Central guidance are asserted.
-const good: SEOMetrics = { titleLength: 55, descriptionLength: 155, h1Count: 1, imageCount: 4, imagesWithAlt: 4, wordCount: 800, linkCount: 10, externalLinks: 2, internalLinks: 8 };
-const GOOGLE = "Google Search Central SEO Starter Guide (developers.google.com/search/docs/fundamentals/seo-starter-guide)";
+const good: SEOMetrics = {
+  titleLength: 55,
+  descriptionLength: 155,
+  h1Count: 1,
+  imageCount: 4,
+  imagesWithAlt: 4,
+  wordCount: 800,
+  linkCount: 10,
+  externalLinks: 2,
+  internalLinks: 8,
+};
+const GOOGLE =
+  "Google Search Central SEO Starter Guide (developers.google.com/search/docs/fundamentals/seo-starter-guide)";
 
 describe("seo-performance reference cases", () => {
   it(`a page with no <title>, no meta description and no <h1> scores 0 in those categories and gets high-priority advice — source: ${GOOGLE} ('Create unique, accurate page titles')`, () => {

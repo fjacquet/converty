@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { val } from "../_helpers";
 import { calculateStatistics } from "@/lib/converters/math/statistics";
+import { val } from "../_helpers";
 
 describe("statistics-calculator reference", () => {
   it("basic stats of [2,4,4,4,5,5,7,9] — source: https://en.wikipedia.org/wiki/Standard_deviation#Basic_examples", () => {
@@ -14,7 +14,9 @@ describe("statistics-calculator reference", () => {
     expect(r.sumOfSquares).toBeCloseTo(32, 9);
   });
   it("quartiles of [6,7,15,36,39,40,41,42,43,47,49] = 25.5 / 40 / 42.5 (linear interpolation, Excel QUARTILE.INC / numpy default; textbook method gives 15/40/43) — source: https://en.wikipedia.org/wiki/Quartile#Computing_methods (Method 4 / R-7)", () => {
-    const q = val(calculateStatistics({ data: [6, 7, 15, 36, 39, 40, 41, 42, 43, 47, 49] })).quartiles;
+    const q = val(
+      calculateStatistics({ data: [6, 7, 15, 36, 39, 40, 41, 42, 43, 47, 49] })
+    ).quartiles;
     expect(q.q1).toBe(25.5);
     expect(q.q2).toBe(40);
     expect(q.q3).toBe(42.5);

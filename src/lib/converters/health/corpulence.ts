@@ -2,12 +2,7 @@ import type { CalculationResult } from "@/types";
 
 // Category keys for translation lookup
 export type CorpulenceCategoryKey =
-  | "underweight"
-  | "normalLower"
-  | "normal"
-  | "normalUpper"
-  | "overweight"
-  | "obese";
+  "underweight" | "normalLower" | "normal" | "normalUpper" | "overweight" | "obese";
 
 // Comparison keys for translation lookup
 export type ComparisonKey = "similar" | "ciHigher" | "ciLower";

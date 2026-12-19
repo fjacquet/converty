@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { calculateFuelEfficiency, lPer100kmToMpgUK, lPer100kmToMpgUS } from "@/lib/converters/automotive/fuel-efficiency";
+import {
+  calculateFuelEfficiency,
+  lPer100kmToMpgUK,
+  lPer100kmToMpgUS,
+} from "@/lib/converters/automotive/fuel-efficiency";
 import { val } from "../_helpers";
 
 // Constants: mpg(US) = 100 x 3.785411784 / 1.609344 / (L/100km) = 235.2146 / x; mpg(UK) = 282.4811 / x
@@ -14,7 +18,15 @@ describe("fuel-efficiency reference cases", () => {
   });
 
   it("consumption: 45 L over 600 km = 7.5 L/100 km = 13.33 km/L = 31.36 mpg (US) — source: definition L/100km", () => {
-    const r = val(calculateFuelEfficiency({ mode: "consumption", distanceKm: 600, fuelLiters: 45, fuelPricePerLiter: 1.9, annualDistanceKm: 15000 }));
+    const r = val(
+      calculateFuelEfficiency({
+        mode: "consumption",
+        distanceKm: 600,
+        fuelLiters: 45,
+        fuelPricePerLiter: 1.9,
+        annualDistanceKm: 15000,
+      })
+    );
     expect(r.lPer100km).toBeCloseTo(7.5, 8);
     expect(r.kmPerL).toBeCloseTo(13.3333, 4);
     expect(r.mpgUS).toBeCloseTo(31.3619, 3);
@@ -23,13 +35,28 @@ describe("fuel-efficiency reference cases", () => {
   });
 
   it("trip: 450 km at 6.2 L/100 km = 27.9 L, at 1.85/L = 51.615 — source: arithmetic", () => {
-    const r = val(calculateFuelEfficiency({ mode: "tripPlanning", consumptionLPer100km: 6.2, tripDistanceKm: 450, fuelPricePerLiter: 1.85 }));
+    const r = val(
+      calculateFuelEfficiency({
+        mode: "tripPlanning",
+        consumptionLPer100km: 6.2,
+        tripDistanceKm: 450,
+        fuelPricePerLiter: 1.85,
+      })
+    );
     expect(r.tripFuelNeeded).toBeCloseTo(27.9, 8);
     expect(r.tripCost).toBeCloseTo(51.615, 6);
   });
 
   it("comparison: 8 vs 6 L/100 km at 1.90/L over 15,000 km saves 3.80 per 100 km = 570 per year; vehicle 2 is better — source: arithmetic", () => {
-    const r = val(calculateFuelEfficiency({ mode: "comparison", vehicle1LPer100km: 8, vehicle2LPer100km: 6, fuelPricePerLiter: 1.9, comparisonDistanceKm: 15000 }));
+    const r = val(
+      calculateFuelEfficiency({
+        mode: "comparison",
+        vehicle1LPer100km: 8,
+        vehicle2LPer100km: 6,
+        fuelPricePerLiter: 1.9,
+        comparisonDistanceKm: 15000,
+      })
+    );
     expect(r.moreEfficientVehicle).toBe(2);
     expect(r.savingsPer100km).toBeCloseTo(3.8, 8);
     expect(r.annualSavings).toBeCloseTo(570, 6);

@@ -30,7 +30,9 @@ describe("common bitrates table", () => {
   });
 
   it("Blu-ray max video 40 Mbps, DV25 25 Mbps, DVCPRO50 50 Mbps, DVCPRO HD 100 Mbps — source: Blu-ray Disc Association spec / SMPTE 314M, 370M", () => {
-    expect([get("Blu-ray Max"), get("DV25"), get("DVCPRO50"), get("DVCPRO HD")]).toEqual([40, 25, 50, 100]);
+    expect([get("Blu-ray Max"), get("DV25"), get("DVCPRO50"), get("DVCPRO HD")]).toEqual([
+      40, 25, 50, 100,
+    ]);
   });
 
   it.fails("DVD video maximum is 9.8 Mbps — source: DVD-Video spec (max video 9.8 Mbit/s, total 10.08)", () => {

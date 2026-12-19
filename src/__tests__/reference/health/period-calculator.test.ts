@@ -2,7 +2,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { calculatePeriod } from "@/lib/converters/health/period-calculator";
 import { val } from "./_helpers";
 
-const SRC = "Cycle day 1 = first day of bleeding (ACOG https://www.acog.org/womens-health/faqs/your-first-period); ovulation ~14 d before next period";
+const SRC =
+  "Cycle day 1 = first day of bleeding (ACOG https://www.acog.org/womens-health/faqs/your-first-period); ovulation ~14 d before next period";
 
 describe("Period reference cases (TZ=UTC, fake clock)", () => {
   let tz: string | undefined;

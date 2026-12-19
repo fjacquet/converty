@@ -4,12 +4,12 @@ JSON translation files for all 4 supported locales.
 
 ## Files
 
-| File | Language | Status |
-|------|----------|--------|
-| `en.json` | English | Source of truth |
-| `fr.json` | French | Translated |
-| `de.json` | German | Translated |
-| `it.json` | Italian | Translated |
+| File      | Language | Status          |
+| --------- | -------- | --------------- |
+| `en.json` | English  | Source of truth |
+| `fr.json` | French   | Translated      |
+| `de.json` | German   | Translated      |
+| `it.json` | Italian  | Translated      |
 
 ## Structure
 
@@ -82,12 +82,12 @@ Four stable top-level namespaces (as of Phase 46 / ADR-012):
 
 **Namespace semantics:**
 
-| Namespace | Purpose |
-|-----------|---------|
-| `common` | Shared UI text, validation messages, site metadata |
-| `nav` | Category names/descriptions for navigation; subcategory labels |
-| `converter` | Calculator tool metadata: name, description, SEO description |
-| `calculator` | Calculator-specific labels, results, domain content |
+| Namespace    | Purpose                                                        |
+| ------------ | -------------------------------------------------------------- |
+| `common`     | Shared UI text, validation messages, site metadata             |
+| `nav`        | Category names/descriptions for navigation; subcategory labels |
+| `converter`  | Calculator tool metadata: name, description, SEO description   |
+| `calculator` | Calculator-specific labels, results, domain content            |
 
 ## Key Naming Conventions
 
@@ -151,7 +151,7 @@ Use `{variable}` for dynamic values:
 Usage:
 
 ```typescript
-t("common.backTo", { category: categoryName })
+t("common.backTo", { category: categoryName });
 ```
 
 ## Pluralization

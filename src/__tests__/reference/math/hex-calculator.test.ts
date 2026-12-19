@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { val } from "../_helpers";
 import { calculateHex } from "@/lib/converters/math/hex";
+import { val } from "../_helpers";
 
 describe("hex-calculator reference", () => {
   it("255 → FF / binary 11111111 / octal 377 — source: https://en.wikipedia.org/wiki/Hexadecimal", () => {
@@ -18,10 +18,21 @@ describe("hex-calculator reference", () => {
     expect(r.operationResult?.hex.toUpperCase().replace(/^0X/, "")).toBe("100");
   });
   it("orange #FFA500 = rgb(255,165,0) — source: https://www.w3.org/TR/css-color-4/#named-colors", () => {
-    expect(val(calculateHex({ mode: "hexToRgb", hex: "#FFA500" })).rgb).toEqual({ r: 255, g: 165, b: 0 });
-    expect(val(calculateHex({ mode: "rgbToHex", rgb: { r: 255, g: 165, b: 0 } })).hexadecimal.toUpperCase().replace(/^#|^0X/, "")).toBe("FFA500");
+    expect(val(calculateHex({ mode: "hexToRgb", hex: "#FFA500" })).rgb).toEqual({
+      r: 255,
+      g: 165,
+      b: 0,
+    });
+    expect(
+      val(calculateHex({ mode: "rgbToHex", rgb: { r: 255, g: 165, b: 0 } }))
+        .hexadecimal.toUpperCase()
+        .replace(/^#|^0X/, "")
+    ).toBe("FFA500");
   });
   it("0xFF AND 0x0F = 0x0F — source: https://en.wikipedia.org/wiki/Bitwise_operation#AND", () => {
-    expect(val(calculateHex({ mode: "hexOperation", hex: "FF", hex2: "0F", operation: "and" })).operationResult?.decimal).toBe(15);
+    expect(
+      val(calculateHex({ mode: "hexOperation", hex: "FF", hex2: "0F", operation: "and" }))
+        .operationResult?.decimal
+    ).toBe(15);
   });
 });

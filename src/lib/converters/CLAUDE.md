@@ -106,8 +106,8 @@ Return `null` for invalid inputs instead of throwing:
 
 ```typescript
 export function calculate(input: Input): Result | null {
-  if (input.value < 0) return null;  // Invalid
-  if (input.divisor === 0) return null;  // Division by zero
+  if (input.value < 0) return null; // Invalid
+  if (input.divisor === 0) return null; // Division by zero
   // ... calculation
 }
 ```

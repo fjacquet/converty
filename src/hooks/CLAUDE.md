@@ -41,20 +41,20 @@ const { values, setValue, result } = useConverter<FormValues, CalculationResult>
 
 #### Parameters
 
-| Property | Type | Description |
-|----------|------|-------------|
-| `initialValues` | `T` | Default form values |
-| `calculate` | `(values: T) => { value: R }` | Calculation function |
+| Property        | Type                          | Description          |
+| --------------- | ----------------------------- | -------------------- |
+| `initialValues` | `T`                           | Default form values  |
+| `calculate`     | `(values: T) => { value: R }` | Calculation function |
 
 #### Returns
 
-| Property | Type | Description |
-|----------|------|-------------|
-| `values` | `T` | Current form values |
-| `setValue` | `(key, value) => void` | Update a single value |
-| `setValues` | `(values) => void` | Update multiple values |
-| `result` | `{ value: R } \| null` | Calculation result |
-| `reset` | `() => void` | Reset to initial values |
+| Property    | Type                   | Description             |
+| ----------- | ---------------------- | ----------------------- |
+| `values`    | `T`                    | Current form values     |
+| `setValue`  | `(key, value) => void` | Update a single value   |
+| `setValues` | `(values) => void`     | Update multiple values  |
+| `result`    | `{ value: R } \| null` | Calculation result      |
+| `reset`     | `() => void`           | Reset to initial values |
 
 ### `useUrlState`
 

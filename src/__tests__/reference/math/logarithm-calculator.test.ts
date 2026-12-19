@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { val } from "../_helpers";
 import { calculateLogarithm } from "@/lib/converters/math/logarithm";
+import { val } from "../_helpers";
 
 describe("logarithm-calculator reference", () => {
   it("log2(8) = 3 — source: https://www.mathsisfun.com/algebra/logarithms.html", () => {

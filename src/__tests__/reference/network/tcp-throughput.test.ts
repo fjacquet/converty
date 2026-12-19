@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { calculateTcpThroughput } from "@/lib/converters/network/tcp-throughput";
 import { calculateBandwidthDelayProduct } from "@/lib/converters/network/bandwidth-delay-product";
+import { calculateTcpThroughput } from "@/lib/converters/network/tcp-throughput";
 
 // NOTE: these two calculators are served under /data/ (registry subcategory "network"), not /network/.
 // Mathis, Semke, Mahdavi, Ott 1997, "The Macroscopic Behavior of the TCP Congestion Avoidance Algorithm",

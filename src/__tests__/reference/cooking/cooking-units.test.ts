@@ -7,7 +7,8 @@ const FDA = "21 CFR 101.9(b)(5)(viii): 1 cup = 240 mL, 1 tbsp = 15 mL, 1 tsp = 5
 const conv = (amount: number, fromUnit: CookingUnit, toUnit: CookingUnit, ingredientId?: string) =>
   val(convertCookingUnit({ amount, fromUnit, toUnit, ingredientId }));
 // density tolerance: 3 % (USDA household measures are rounded to whole grams)
-const near = (actual: number, expected: number, tol = 0.03) => Math.abs(actual - expected) / expected <= tol;
+const near = (actual: number, expected: number, tol = 0.03) =>
+  Math.abs(actual - expected) / expected <= tol;
 
 describe("cooking-units reference cases", () => {
   it(`volume: 1 cup = 240 ml, 1 tbsp = 15 ml = 3 tsp, 1 tsp = 5 ml — source: ${FDA}`, () => {
@@ -49,18 +50,24 @@ describe("cooking-units reference cases", () => {
 
   // v8-bug: cocoa powder density 0.42 g/ml -> 100.8 g per cup; USDA: 86 g per cup (87.2 g at 240 ml).
   it.fails("cocoa powder 1 cup ~ 87 g — source: USDA FoodData Central 169593 (cocoa, dry powder, unsweetened: 1 cup = 86 g)", () => {
-    expect(near(conv(1, "cup", "g", "cocoa-powder").convertedAmount, 86 * 240 / 236.588)).toBe(true);
+    expect(near(conv(1, "cup", "g", "cocoa-powder").convertedAmount, (86 * 240) / 236.588)).toBe(
+      true
+    );
   });
   // v8-bug: lard 0.92 g/ml -> 220.8 g per cup; USDA household measure 205 g per cup (208 g at 240 ml).
   it.fails("lard 1 cup ~ 208 g — source: USDA FoodData Central (lard: 1 cup = 205 g)", () => {
-    expect(near(conv(1, "cup", "g", "lard").convertedAmount, 205 * 240 / 236.588)).toBe(true);
+    expect(near(conv(1, "cup", "g", "lard").convertedAmount, (205 * 240) / 236.588)).toBe(true);
   });
   // v8-bug: shortening 0.91 g/ml -> 218.4 g per cup; USDA 205 g per cup.
   it.fails("vegetable shortening 1 cup ~ 208 g — source: USDA FoodData Central (shortening household: 1 cup = 205 g)", () => {
-    expect(near(conv(1, "cup", "g", "shortening").convertedAmount, 205 * 240 / 236.588)).toBe(true);
+    expect(near(conv(1, "cup", "g", "shortening").convertedAmount, (205 * 240) / 236.588)).toBe(
+      true
+    );
   });
   // v8-bug: rolled oats 0.38 g/ml -> 91.2 g per cup; USDA 81 g per cup (82.2 g at 240 ml).
   it.fails("rolled oats 1 cup ~ 82 g — source: USDA FoodData Central (oats: 1 cup = 81 g)", () => {
-    expect(near(conv(1, "cup", "g", "oats-rolled").convertedAmount, 81 * 240 / 236.588)).toBe(true);
+    expect(near(conv(1, "cup", "g", "oats-rolled").convertedAmount, (81 * 240) / 236.588)).toBe(
+      true
+    );
   });
 });

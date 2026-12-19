@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { val } from "../_helpers";
 import { calculateSlope } from "@/lib/converters/math/slope";
+import { val } from "../_helpers";
 
 describe("slope-calculator reference", () => {
   it("(1,2),(3,8) → m=3, b=-1, x-int 1/3, angle 71.565° — source: https://www.mathsisfun.com/algebra/line-equation-2points.html", () => {

@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import { calculateMacros } from "@/lib/converters/health/macro-calculator";
 import { val } from "./_helpers";
 
-const ATW = "Atwater factors 4/4/9 kcal/g (FAO Food Energy Methods of Analysis, https://www.fao.org/4/y5022e/y5022e04.htm)";
+const ATW =
+  "Atwater factors 4/4/9 kcal/g (FAO Food Energy Methods of Analysis, https://www.fao.org/4/y5022e/y5022e04.htm)";
 
 describe("Macro calculator reference cases", () => {
   it(`2000 kcal 30/40/30: 150 g protein, 200 g carbs, 66.7 g fat — source: ${ATW}`, () => {

@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { calculateDimensionsFromMegapixels, calculateMegapixels } from "@/lib/converters/photo/megapixels";
+import {
+  calculateDimensionsFromMegapixels,
+  calculateMegapixels,
+} from "@/lib/converters/photo/megapixels";
 
 describe("megapixels", () => {
   it("Full HD 1920x1080: 2,073,600 px = 2.07 MP, 16:9 — source: Wikipedia 1080p", () => {

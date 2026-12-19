@@ -1,14 +1,17 @@
 import { describe, expect, it } from "vitest";
 import { decodeHTML, encodeHTML, encodeHTMLAdvanced } from "@/lib/converters/web/html-encoder";
 
-const HTML = "WHATWG HTML Standard §13.2.5.72-80 (character references), named references table (html.spec.whatwg.org/entities.json)";
+const HTML =
+  "WHATWG HTML Standard §13.2.5.72-80 (character references), named references table (html.spec.whatwg.org/entities.json)";
 
 describe("html-encoder reference cases", () => {
   it(`named entities: '<b>©€</b>' -> &lt;b&gt;&copy;&euro;&lt;/b&gt;; quotes -> &quot; &#39; — source: ${HTML}`, () => {
     expect(encodeHTML("<b>©€</b>").encoded).toBe("&lt;b&gt;&copy;&euro;&lt;/b&gt;");
     expect(encodeHTML('"x"').encoded).toBe("&quot;x&quot;");
     expect(encodeHTML("'x'").encoded).toBe("&#39;x&#39;");
-    expect(encodeHTMLAdvanced('<a href="x">&</a>', "minimal")).toBe("&lt;a href=&quot;x&quot;&gt;&amp;&lt;/a&gt;");
+    expect(encodeHTMLAdvanced('<a href="x">&</a>', "minimal")).toBe(
+      "&lt;a href=&quot;x&quot;&gt;&amp;&lt;/a&gt;"
+    );
   });
 
   // v8-bug: HTML_ENTITIES maps the ordinary space U+0020 to &nbsp;, so every space in the input becomes &nbsp;.

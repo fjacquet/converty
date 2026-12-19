@@ -3,7 +3,12 @@ import { calculateDate } from "@/lib/converters/datetime/date";
 import { withTZ } from "../tz";
 
 const base = { years: "", months: "", weeks: "", days: "" };
-function run(tz: string, startDate: string, operation: "add" | "subtract", o: Partial<typeof base>) {
+function run(
+  tz: string,
+  startDate: string,
+  operation: "add" | "subtract",
+  o: Partial<typeof base>
+) {
   return withTZ(tz, () => {
     const r = calculateDate({ startDate, operation, ...base, ...o });
     if (!r.ok) throw new Error(r.error);

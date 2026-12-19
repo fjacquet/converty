@@ -11,7 +11,10 @@ describe("currency reference", () => {
   it("cross rate and inverse are consistent — source: arithmetic (rate*inverse = 1)", () => {
     const v = unwrap(convertCurrency({ amount: 100, fromCurrency: "EUR", toCurrency: "CHF" }));
     expect(v.exchangeRate * v.inverseRate).toBeCloseTo(1, 3);
-    expect(unwrap(convertCurrency({ amount: 100, fromCurrency: "USD", toCurrency: "USD" })).convertedAmount).toBe(100);
+    expect(
+      unwrap(convertCurrency({ amount: 100, fromCurrency: "USD", toCurrency: "USD" }))
+        .convertedAmount
+    ).toBe(100);
   });
 
   // v8-bug: hardcoded static rates; EUR->CHF is 0.9565 vs ECB 0.9293 (2.9% off), page claims "live exchange rates".
@@ -22,8 +25,12 @@ describe("currency reference", () => {
 
   // v8-bug: USD->JPY 149.5 vs ECB-implied 172.87/1.0704 = 161.5 (7% off); USD->INR 83.12 vs 92.32 (11% off).
   it.fails("1 USD -> JPY and INR within 1% of ECB-implied cross rates — source: ECB data-api EXR (2026-12-18)", () => {
-    const jpy = unwrap(convertCurrency({ amount: 1, fromCurrency: "USD", toCurrency: "JPY" })).convertedAmount;
-    const inr = unwrap(convertCurrency({ amount: 1, fromCurrency: "USD", toCurrency: "INR" })).convertedAmount;
+    const jpy = unwrap(
+      convertCurrency({ amount: 1, fromCurrency: "USD", toCurrency: "JPY" })
+    ).convertedAmount;
+    const inr = unwrap(
+      convertCurrency({ amount: 1, fromCurrency: "USD", toCurrency: "INR" })
+    ).convertedAmount;
     expect(Math.abs(jpy / (ECB.JPY / ECB.USD) - 1)).toBeLessThan(0.01);
     expect(Math.abs(inr / (ECB.INR / ECB.USD) - 1)).toBeLessThan(0.01);
   });

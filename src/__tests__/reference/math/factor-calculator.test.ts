@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { val } from "../_helpers";
 import { calculateFactor } from "@/lib/converters/math/factor";
+import { val } from "../_helpers";
 
 describe("factor-calculator reference", () => {
   it("factors of 36 — source: https://oeis.org/A018253 (divisors of 36)", () => {
@@ -20,6 +20,10 @@ describe("factor-calculator reference", () => {
     expect(r.greatestCommonFactor).toBe(6);
   });
   it("prime factorization of 360 = 2^3 × 3^2 × 5 — source: https://oeis.org/A027746", () => {
-    expect(val(calculateFactor({ mode: "factors", number: 360 })).primeFactors.slice().sort((a, b) => a - b)).toEqual([2, 2, 2, 3, 3, 5]);
+    expect(
+      val(calculateFactor({ mode: "factors", number: 360 }))
+        .primeFactors.slice()
+        .sort((a, b) => a - b)
+    ).toEqual([2, 2, 2, 3, 3, 5]);
   });
 });

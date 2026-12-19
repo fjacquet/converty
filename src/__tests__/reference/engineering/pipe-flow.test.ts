@@ -13,7 +13,14 @@ const custom = {
 describe("pipe-flow reference cases", () => {
   it("laminar flow, water 20C, D=10 mm, v=0.1 m/s, L=10 m: Hagen-Poiseuille dP=32 mu L v/D^2, f=64/Re — source: White, Fluid Mechanics §6.4", () => {
     const r = val(
-      calculatePipeFlow({ ...custom, diameter: 10, length: 10, velocity: 0.1, customDensity: 998.2, customViscosity: 0.001002 })
+      calculatePipeFlow({
+        ...custom,
+        diameter: 10,
+        length: 10,
+        velocity: 0.1,
+        customDensity: 998.2,
+        customViscosity: 0.001002,
+      })
     );
     expect(r.reynoldsNumber).toBeCloseTo(996.208, 2);
     expect(r.flowRegime).toBe("laminar");
@@ -29,7 +36,9 @@ describe("pipe-flow reference cases", () => {
   });
 
   it("Re=1e6, eps/D=0.001: Colebrook-White f = 0.019943 — source: Moody chart (f~0.0199-0.020); python3 fixed-point solution", () => {
-    const r = val(calculatePipeFlow({ ...custom, diameter: 100, length: 1, velocity: 10, customRoughness: 0.1 }));
+    const r = val(
+      calculatePipeFlow({ ...custom, diameter: 100, length: 1, velocity: 10, customRoughness: 0.1 })
+    );
     expect(r.reynoldsNumber).toBeCloseTo(1e6, 2);
     expect(r.relativeRoughness).toBeCloseTo(0.001, 8);
     expect(r.frictionFactor).toBeCloseTo(0.0199435, 5);
@@ -37,7 +46,14 @@ describe("pipe-flow reference cases", () => {
 
   it("water 20C in commercial steel (eps 0.045 mm) D=50 mm L=100 m v=2 m/s: dP, head, psi — source: Darcy-Weisbach + Colebrook (python3); NIST SP 811 psi", () => {
     const r = val(
-      calculatePipeFlow({ ...custom, pipeMaterialId: "commercial-steel", fluidId: "water-20c", diameter: 50, length: 100, velocity: 2 })
+      calculatePipeFlow({
+        ...custom,
+        pipeMaterialId: "commercial-steel",
+        fluidId: "water-20c",
+        diameter: 50,
+        length: 100,
+        velocity: 2,
+      })
     );
     expect(r.reynoldsNumber).toBeCloseTo(99620.76, 0);
     expect(r.frictionFactor).toBeCloseTo(0.0218405, 5);
@@ -52,7 +68,14 @@ describe("pipe-flow reference cases", () => {
   // SAE 30 oil, D=50 mm, v=0.5, L=10 m: dP = 18,560 Pa -> 1.8926 mH2O (code: 2.1604).
   it.fails("pressure drop in metres of water uses 9806.65 Pa per mH2O — source: NIST SP 811 (conventional mH2O)", () => {
     const r = val(
-      calculatePipeFlow({ ...custom, pipeMaterialId: "pvc", fluidId: "sae-30-oil", diameter: 50, length: 10, velocity: 0.5 })
+      calculatePipeFlow({
+        ...custom,
+        pipeMaterialId: "pvc",
+        fluidId: "sae-30-oil",
+        diameter: 50,
+        length: 10,
+        velocity: 0.5,
+      })
     );
     expect(r.pressureDrop).toBeCloseTo(18560, 0);
     expect(r.pressureUnits.mH2O).toBeCloseTo(1.8926, 3);

@@ -18,7 +18,12 @@ describe("diffraction", () => {
   });
   it("FF 61 MP pixel pitch 3.76 um; APS-C 40 MP (23.5 mm) 3.03 um — source: python3 width/sqrt(MP*1.5)", () => {
     const a = calculateDiffraction({ ...ff24, megapixels: 61, aperture: 5.6 });
-    const b = calculateDiffraction({ aperture: 5.6, sensorWidth: 23.5, sensorHeight: 15.6, megapixels: 40 });
+    const b = calculateDiffraction({
+      aperture: 5.6,
+      sensorWidth: 23.5,
+      sensorHeight: 15.6,
+      megapixels: 40,
+    });
     if (!a.ok || !b.ok) throw new Error("expected ok");
     expect(a.value.pixelPitch).toBeCloseTo(3.76, 2);
     expect(b.value.pixelPitch).toBeCloseTo(3.03, 2);

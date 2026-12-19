@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { val } from "../_helpers";
 import { calculateAverage } from "@/lib/converters/math/average";
+import { val } from "../_helpers";
 
 describe("average-calculator reference", () => {
   it("[2,4,4,4,5,5,7,9] mean 5 median 4.5 mode 4 — source: https://en.wikipedia.org/wiki/Standard_deviation (worked example)", () => {
@@ -16,6 +16,9 @@ describe("average-calculator reference", () => {
     expect(r.harmonicMean).toBeCloseTo(4.2018, 4);
   });
   it("weighted mean of [80,90] weights [1,3] = 87.5 — source: https://en.wikipedia.org/wiki/Weighted_arithmetic_mean", () => {
-    expect(val(calculateAverage({ numbers: [80, 90], weights: [1, 3] })).weightedMean).toBeCloseTo(87.5, 9);
+    expect(val(calculateAverage({ numbers: [80, 90], weights: [1, 3] })).weightedMean).toBeCloseTo(
+      87.5,
+      9
+    );
   });
 });

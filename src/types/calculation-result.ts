@@ -10,5 +10,4 @@
  * return { ok: false, error: "Weight must be positive", code: "INVALID_INPUT" };
  */
 export type CalculationResult<T> =
-  | { ok: true; value: T }
-  | { ok: false; error: string; code: string };
+  { ok: true; value: T } | { ok: false; error: string; code: string };

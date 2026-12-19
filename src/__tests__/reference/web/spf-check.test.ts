@@ -8,7 +8,10 @@ describe("spf-check reference cases (record parsing only; no DNS)", () => {
     expect(parseSPF("v=spf1 include:_spf.google.com ~all").lookupCount).toBe(1);
     expect(parseSPF("v=spf1 a mx -all").lookupCount).toBe(2);
     expect(parseSPF("v=spf1 ip4:192.0.2.0/24 ip4:198.51.100.7 -all").lookupCount).toBe(0);
-    expect(parseSPF("v=spf1 a:mail.example.com mx:example.org ptr exists:%{i}.example.com -all").lookupCount).toBe(4);
+    expect(
+      parseSPF("v=spf1 a:mail.example.com mx:example.org ptr exists:%{i}.example.com -all")
+        .lookupCount
+    ).toBe(4);
     expect(parseSPF("v=spf1 redirect=_spf.example.com").lookupCount).toBe(1);
   });
 
@@ -25,7 +28,11 @@ describe("spf-check reference cases (record parsing only; no DNS)", () => {
     const r = parseSPF(rec);
     expect(r.lookupCount).toBe(11);
     expect(r.isValid).toBe(false);
-    expect(parseSPF(`v=spf1 ${Array.from({ length: 10 }, (_, i) => `include:s${i}.example.com`).join(" ")} -all`).isValid).toBe(true);
+    expect(
+      parseSPF(
+        `v=spf1 ${Array.from({ length: 10 }, (_, i) => `include:s${i}.example.com`).join(" ")} -all`
+      ).isValid
+    ).toBe(true);
   });
 
   it(`'+all' and 'ptr' are flagged; a record without 'v=spf1' is invalid — source: ${RFC} §5.1 (+all matches everything), §5.5 (ptr SHOULD NOT be used), §4.5`, () => {

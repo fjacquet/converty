@@ -12,7 +12,14 @@ describe("profit-margin reference", () => {
   });
 
   it("revenue 1,000,000, COGS 600,000, opex 250,000, taxes 30,000: operating 15%, net 12% — source: Investopedia profit margin definitions", () => {
-    const v = unwrap(calculateProfitMargin({ revenue: 1000000, costOfGoodsSold: 600000, operatingExpenses: 250000, taxes: 30000 }));
+    const v = unwrap(
+      calculateProfitMargin({
+        revenue: 1000000,
+        costOfGoodsSold: 600000,
+        operatingExpenses: 250000,
+        taxes: 30000,
+      })
+    );
     expect(v.operatingProfit).toBe(150000);
     expect(v.operatingMargin).toBe(15);
     expect(v.netProfit).toBe(120000);

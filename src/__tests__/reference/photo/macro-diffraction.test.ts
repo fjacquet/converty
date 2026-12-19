@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { calculateMacroDiffraction, generateEffectiveApertureTable } from "@/lib/converters/photo/macro-diffraction";
+import {
+  calculateMacroDiffraction,
+  generateEffectiveApertureTable,
+} from "@/lib/converters/photo/macro-diffraction";
 
 // Effective f-number N_eff = N (1 + m) (bellows factor; https://en.wikipedia.org/wiki/Magnification#Photography
 // and https://en.wikipedia.org/wiki/F-number), light loss = 2*log2(1+m) stops. Values by python3.
