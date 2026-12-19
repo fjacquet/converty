@@ -5,70 +5,72 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { GlobalSearch } from "@/components/search/global-search";
 import { Button } from "@/components/ui/button";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Link } from "@/i18n/navigation";
 import { categories } from "@/lib/registry/categories";
-import { cn } from "@/lib/utils";
 import { LanguageSwitcher } from "./language-switcher";
 import { ThemeToggle } from "./theme-toggle";
 
+const linkClass =
+  "flex min-h-11 items-center gap-2 rounded-md px-2 text-sm font-medium hover:bg-accent hover:text-accent-foreground";
+
 export function Header() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [open, setOpen] = useState(false);
   const t = useTranslations("common");
   const tc = useTranslations("nav");
+  const close = () => setOpen(false);
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-14 items-center">
-        <Link href="/" className="flex items-center space-x-2 mr-6">
+    <header className="sticky top-0 z-50 bg-header text-header-foreground">
+      <div className="container flex h-13 items-center gap-3">
+        <Link href="/" className="flex shrink-0 items-center gap-2">
           <Calculator className="h-6 w-6" />
-          <span className="font-bold">{t("siteName")}</span>
+          <span className="hidden font-bold sm:inline">{t("siteName")}</span>
         </Link>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden sm:flex items-center space-x-6 text-sm font-medium">
-          <Link
-            href="/all"
-            className="transition-colors hover:text-foreground/80 text-foreground/60"
-          >
-            {t("allTools")}
-          </Link>
-        </nav>
-
-        {/* Search */}
-        <div className="hidden sm:block mr-4">
+        <div className="flex-1">
           <GlobalSearch />
         </div>
 
-        <div className="flex items-center space-x-2 ml-auto">
-          <LanguageSwitcher />
-          <ThemeToggle />
-          <Button
-            variant="ghost"
-            size="icon"
-            className="md:hidden"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          >
-            <Menu className="h-5 w-5" />
-            <span className="sr-only">Toggle menu</span>
-          </Button>
-        </div>
-      </div>
-
-      {/* Mobile Navigation */}
-      <div className={cn("md:hidden border-t", mobileMenuOpen ? "block" : "hidden")}>
-        <nav className="container py-4 flex flex-col space-y-3">
-          {categories.map((category) => (
-            <Link
-              key={category.id}
-              href={`/${category.slug}`}
-              className="flex items-center gap-2 text-sm font-medium transition-colors hover:text-foreground/80 text-foreground/60"
-              onClick={() => setMobileMenuOpen(false)}
+        <Popover open={open} onOpenChange={setOpen}>
+          <PopoverTrigger asChild>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="size-11 shrink-0 hover:bg-header-field hover:text-header-foreground"
+              aria-label={t("menu")}
             >
-              <category.icon className="h-4 w-4" />
-              {tc(`${category.id}.name`)}
-            </Link>
-          ))}
-        </nav>
+              <Menu className="h-5 w-5" />
+            </Button>
+          </PopoverTrigger>
+          <PopoverContent align="end" className="max-h-[80vh] w-72 overflow-y-auto">
+            <div className="flex items-center justify-between gap-2 px-2">
+              <span className="text-sm">{t("selectLanguage")}</span>
+              <LanguageSwitcher />
+            </div>
+            <div className="flex items-center justify-between gap-2 px-2">
+              <span className="text-sm">{t("theme")}</span>
+              <ThemeToggle />
+            </div>
+            <hr className="my-2" />
+            <nav className="flex flex-col">
+              <Link href="/all" className={linkClass} onClick={close}>
+                {t("allTools")}
+              </Link>
+              {categories.map((category) => (
+                <Link
+                  key={category.id}
+                  href={`/${category.slug}`}
+                  className={linkClass}
+                  onClick={close}
+                >
+                  <category.icon className="h-4 w-4" />
+                  {tc(`${category.id}.name`)}
+                </Link>
+              ))}
+            </nav>
+          </PopoverContent>
+        </Popover>
       </div>
     </header>
   );

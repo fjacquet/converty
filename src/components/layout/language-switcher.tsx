@@ -1,6 +1,6 @@
 "use client";
 
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import {
   Select,
   SelectContent,
@@ -27,6 +27,7 @@ const localeFullLabels: Record<Locale, string> = {
 
 export function LanguageSwitcher() {
   const locale = useLocale() as Locale;
+  const t = useTranslations("common");
   const router = useRouter();
   const pathname = usePathname();
 
@@ -36,7 +37,7 @@ export function LanguageSwitcher() {
 
   return (
     <Select value={locale} onValueChange={handleLocaleChange}>
-      <SelectTrigger className="w-[70px] h-9">
+      <SelectTrigger aria-label={t("selectLanguage")} className="w-[70px] h-9">
         <SelectValue>{localeLabels[locale]}</SelectValue>
       </SelectTrigger>
       <SelectContent>
