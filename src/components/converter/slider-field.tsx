@@ -37,7 +37,7 @@ export function SliderField({
           {unit ? ` ${unit}` : ""}
         </span>
       </div>
-      <div className="flex flex-wrap items-center gap-3">
+      <div className="flex items-start gap-3">
         <input
           id={`${id}-range`}
           type="range"
@@ -54,12 +54,13 @@ export function SliderField({
         <NumberField
           id={id}
           label={label}
+          hideLabel
           value={value}
           min={min}
           max={max}
           format={formatValue}
           onCommit={onValueChange}
-          className="w-24"
+          className="w-24 shrink-0"
         />
       </div>
     </div>

@@ -134,38 +134,37 @@ export function CookingUnitsCalculator() {
         ]}
       />
 
-      <div className="space-y-1.5">
-        <Label htmlFor="cooking-amount">{t("quantity")}</Label>
-        <div className="flex flex-wrap items-center gap-2">
-          <Button
-            type="button"
-            variant="outline"
-            className="h-11 w-11 shrink-0"
-            aria-label={t("decrease")}
-            onClick={() => bump(-1)}
-          >
-            <Minus className="h-5 w-5" aria-hidden="true" />
-          </Button>
-          <NumberField
-            id="cooking-amount"
-            label={t("quantity")}
-            value={amount}
-            min={0.01}
-            max={MAX_AMOUNT}
-            onCommit={setAmount}
-            className="flex-1 text-center"
-          />
-          <Button
-            type="button"
-            variant="outline"
-            className="h-11 w-11 shrink-0"
-            aria-label={t("increase")}
-            onClick={() => bump(1)}
-          >
-            <Plus className="h-5 w-5" aria-hidden="true" />
-          </Button>
-        </div>
-      </div>
+      <NumberField
+        id="cooking-amount"
+        label={t("quantity")}
+        value={amount}
+        min={0.001}
+        max={MAX_AMOUNT}
+        onCommit={setAmount}
+        inputClassName="text-center"
+        end={
+          <>
+            <Button
+              type="button"
+              variant="outline"
+              className="h-11 w-11 shrink-0"
+              aria-label={t("decrease")}
+              onClick={() => bump(-1)}
+            >
+              <Minus className="h-5 w-5" aria-hidden="true" />
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              className="h-11 w-11 shrink-0"
+              aria-label={t("increase")}
+              onClick={() => bump(1)}
+            >
+              <Plus className="h-5 w-5" aria-hidden="true" />
+            </Button>
+          </>
+        }
+      />
 
       <div className="flex items-end gap-2">
         <div className="min-w-0 flex-1 space-y-1.5">

@@ -7,7 +7,6 @@ import { SegmentedControl } from "@/components/converter/segmented-control";
 import { SliderField } from "@/components/converter/slider-field";
 import { TimeSeriesChart } from "@/components/converter/time-series-chart";
 import { Card, CardContent } from "@/components/ui/card";
-import { Label } from "@/components/ui/label";
 import { type Locale, localeFormats } from "@/i18n/config";
 import {
   type CompoundFrequency,
@@ -127,36 +126,26 @@ export function CompoundInterestCalculator() {
         )}
 
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-          <div className="space-y-2">
-            <Label htmlFor="principal">{t("initial")}</Label>
-            <div className="flex flex-wrap gap-2">
-              <NumberField
-                id="principal"
-                label={t("initial")}
-                unit={currency}
-                min={0}
-                value={values.principal}
-                onCommit={(n) => setValue("principal", n)}
-                error={errors.principal}
-                className="flex-1 text-left"
-              />
-            </div>
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="monthlyContribution">{t("monthlyContribution")}</Label>
-            <div className="flex flex-wrap gap-2">
-              <NumberField
-                id="monthlyContribution"
-                label={t("monthlyContribution")}
-                unit={currency}
-                min={0}
-                value={values.monthlyContribution}
-                onCommit={(n) => setValue("monthlyContribution", n)}
-                error={errors.monthlyContribution}
-                className="flex-1 text-left"
-              />
-            </div>
-          </div>
+          <NumberField
+            id="principal"
+            label={t("initial")}
+            unit={currency}
+            min={0}
+            value={values.principal}
+            onCommit={(n) => setValue("principal", n)}
+            error={errors.principal}
+            inputClassName="text-left"
+          />
+          <NumberField
+            id="monthlyContribution"
+            label={t("monthlyContribution")}
+            unit={currency}
+            min={0}
+            value={values.monthlyContribution}
+            onCommit={(n) => setValue("monthlyContribution", n)}
+            error={errors.monthlyContribution}
+            inputClassName="text-left"
+          />
         </div>
 
         <SliderField
