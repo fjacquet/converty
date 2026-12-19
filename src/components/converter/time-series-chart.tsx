@@ -84,13 +84,21 @@ export function TimeSeriesChart<Row extends Record<string, number>>({
                 content={({ active, payload, label: x }) =>
                   active && payload?.length ? (
                     <div className="rounded-lg border bg-card p-2 text-sm shadow">
-                      <p className="font-medium">{formatX(Number(x))}</p>
+                      <p className="font-medium text-foreground">{formatX(Number(x))}</p>
                       {payload.map((p) => (
-                        <p key={String(p.dataKey)} style={{ color: p.color }}>
-                          {p.name}: {formatValue(Number(p.value))}
+                        <p key={String(p.dataKey)} className="flex items-center gap-1.5">
+                          <span
+                            aria-hidden
+                            className="inline-block size-2.5 rounded-sm"
+                            style={{
+                              background: `var(--color-${series.find((s) => s.key === p.dataKey)?.color})`,
+                            }}
+                          />
+                          <span className="text-muted-foreground">{p.name}:</span>
+                          <span className="text-foreground">{formatValue(Number(p.value))}</span>
                         </p>
                       ))}
-                      <p className="font-medium">
+                      <p className="font-medium text-foreground">
                         {formatValue(payload.reduce((sum, p) => sum + Number(p.value), 0))}
                       </p>
                     </div>

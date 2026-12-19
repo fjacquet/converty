@@ -19,7 +19,12 @@ vi.mock("recharts", () => {
     CartesianGrid: () => null,
     XAxis: () => null,
     YAxis: () => null,
-    Tooltip: () => null,
+    Tooltip: ({ content }: { content: (p: unknown) => ReactNode }) =>
+      content({
+        active: true,
+        label: 1,
+        payload: [{ dataKey: "a", name: "Capital", value: 10, color: "#fff" }],
+      }),
   };
 });
 
@@ -71,6 +76,18 @@ describe("TimeSeriesChart", () => {
     expect(label).toContain("Prêt");
     expect(label).toContain("15 CHF");
     expect(label).toContain("28 CHF");
+  });
+
+  it("tooltip text uses text tokens, series colour only on the swatch", () => {
+    vi.stubGlobal("matchMedia", () => ({ matches: false }));
+    const { container } = setup();
+    const row = screen.getAllByText("10 CHF")[0].closest("p") as HTMLElement;
+    expect(row.innerHTML).not.toContain("#fff");
+    expect(screen.getAllByText("10 CHF")[0].className).toContain("text-foreground");
+    expect(row.querySelector("span[aria-hidden]")?.getAttribute("style")).toContain(
+      "--color-series-1"
+    );
+    expect(container.querySelector("[style*='color: rgb(255']")).toBeNull();
   });
 
   it("disables animation under reduced motion", () => {
