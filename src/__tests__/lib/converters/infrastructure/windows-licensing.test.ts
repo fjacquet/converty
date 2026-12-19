@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   calculateWindowsLicensing,
   getPricingWarning,
+  getPricingWarningSteps,
 } from "@/lib/converters/infrastructure/windows-licensing";
 
 const BASE_INPUT = {
@@ -157,5 +158,20 @@ describe("windows licensing and the clock", () => {
     expect(r.ok && r.value.steps.every((s) => !s.includes("\u202f") && !s.includes("’"))).toBe(
       true
     );
+  });
+});
+
+describe("windows licensing stale-pricing steps", () => {
+  it("builds the two warning lines, identical to the ones calculate adds for a `now`", () => {
+    const w = getPricingWarning(new Date("2030-01-01T00:00:00Z"));
+    expect(w).toBeDefined();
+    const lines = getPricingWarningSteps(w!);
+    expect(lines[0]).toContain(`${w!.daysOld} days old`);
+    expect(lines[1]).toContain(w!.vendorUrl);
+    const r = calculateWindowsLicensing(
+      { hostCount: 4, coresPerCpu: 16, socketsPerHost: 2, vmCount: 50, calculationMode: "compare" },
+      new Date("2030-01-01T00:00:00Z")
+    );
+    expect(r.ok && r.value.steps.slice(-2)).toEqual(lines);
   });
 });

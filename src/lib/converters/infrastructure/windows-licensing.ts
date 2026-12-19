@@ -96,6 +96,14 @@ export function getPricingWarning(now: Date): WindowsLicensingResult["pricingWar
   };
 }
 
+/** The two calculation-step lines shown for a stale-pricing warning. */
+export function getPricingWarningSteps(w: NonNullable<WindowsLicensingResult["pricingWarning"]>) {
+  return [
+    `\n⚠️  WARNING: Pricing data is ${w.daysOld} days old (last updated: ${w.lastUpdated})`,
+    `Please verify current prices at: ${w.vendorUrl}`,
+  ];
+}
+
 // Explicit locale: steps are English text, and an implicit one differs between build and browser
 const usd = (n: number) => n.toLocaleString("en-US");
 
@@ -253,12 +261,7 @@ export function calculateWindowsLicensing(
   }
 
   const pricingWarning = now ? getPricingWarning(now) : undefined;
-  if (pricingWarning) {
-    steps.push(
-      `\n⚠️  WARNING: Pricing data is ${pricingWarning.daysOld} days old (last updated: ${pricingWarning.lastUpdated})`
-    );
-    steps.push(`Please verify current prices at: ${pricingWarning.vendorUrl}`);
-  }
+  if (pricingWarning) steps.push(...getPricingWarningSteps(pricingWarning));
 
   return {
     ok: true,

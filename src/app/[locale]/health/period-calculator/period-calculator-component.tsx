@@ -1,7 +1,6 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useEffect } from "react";
 import { InputField, ResultGrid } from "@/components/converter";
 import { Label } from "@/components/ui/label";
 import {
@@ -9,10 +8,8 @@ import {
   type PeriodInput,
   type PeriodResult,
 } from "@/lib/converters/health/period-calculator";
-import { withoutUrlSync } from "@/lib/middleware/url-sync";
 import { PeriodFormSchema } from "@/lib/schemas/health";
-import { todayLocalISO } from "@/lib/utils/format";
-import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
+import { createCalculatorStore, useTodayDefault, useUrlHydration } from "@/stores/calculator-store";
 
 interface FormValues {
   lastPeriodDate: string;
@@ -44,10 +41,7 @@ export function PeriodCalculatorComponent() {
 
   const { values, setValue, result, errors, calculationError } = useStore();
   useUrlHydration(useStore);
-  useEffect(() => {
-    if (!useStore.getState().values.lastPeriodDate)
-      withoutUrlSync(() => setValue("lastPeriodDate", todayLocalISO()));
-  }, [setValue]);
+  useTodayDefault(useStore, "lastPeriodDate");
 
   const getPhaseColor = (phase: string) => {
     switch (phase) {

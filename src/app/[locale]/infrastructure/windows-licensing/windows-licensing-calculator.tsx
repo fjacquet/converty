@@ -16,6 +16,7 @@ import {
 import {
   calculateWindowsLicensing,
   getPricingWarning,
+  getPricingWarningSteps,
   type WindowsLicensingInput,
   type WindowsLicensingResult,
 } from "@/lib/converters/infrastructure/windows-licensing";
@@ -324,7 +325,10 @@ export function WindowsLicensingCalculator() {
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-2 rounded-lg bg-muted p-4">
-                    {result.steps.map((step, index) => (
+                    {[
+                      ...result.steps,
+                      ...(pricingWarning ? getPricingWarningSteps(pricingWarning) : []),
+                    ].map((step, index) => (
                       <div key={`step-${index}-${step.slice(0, 20)}`} className="flex gap-3">
                         <span className="text-sm font-medium text-muted-foreground">
                           {index + 1}.
