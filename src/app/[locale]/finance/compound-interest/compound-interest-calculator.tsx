@@ -50,8 +50,23 @@ const useCompoundInterestStore = createCalculatorStore<
     monthlyContribution: 200,
     contributionTiming: "end" as const,
   },
-  calculate: (v) => calculateCompoundInterest(normalise(v)),
+  calculate: calculateCompoundInterest,
 });
+
+// Normalise before validation: URL values read at creation and every later write, so the
+// stored state is always valid and the unchanged z.enum never rejects a hidden value.
+{
+  const { setValue, setValues } = useCompoundInterestStore.getState();
+  useCompoundInterestStore.setState((s) => ({ values: normalise(s.values) }));
+  useCompoundInterestStore.setState({
+    setValue: (key, value) => {
+      const next = normalise({ ...useCompoundInterestStore.getState().values, [key]: value });
+      setValue(key, next[key]);
+    },
+    setValues: (v) => setValues(normalise(v)),
+  });
+}
+
 const FREQUENCY_KEY = { annually: "annual", quarterly: "quarterly", monthly: "monthly" } as const;
 
 export function CompoundInterestCalculator() {
