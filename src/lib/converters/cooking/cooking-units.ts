@@ -3,6 +3,7 @@
 import { getIngredientDensity, INGREDIENT_DENSITIES } from "@/lib/data/cooking-densities";
 import { toCookingFraction } from "@/lib/format/cooking-fraction";
 import { toReadableUnit, UNIT_FAMILIES } from "@/lib/format/readable-unit";
+import { math } from "@/lib/math";
 import type { CalculationResult } from "@/types";
 import {
   type CookingUnit,
@@ -32,51 +33,27 @@ export interface CookingUnitResult {
   steps: string[];
 }
 
-// Volume conversion to ml (base unit)
-const VOLUME_TO_ML: Record<VolumeUnit, number> = {
-  ml: 1,
-  l: 1000,
-  cup: 240, // US cup
-  tbsp: 15, // US tablespoon
-  tsp: 5, // US teaspoon
-  "fl-oz": 29.5735, // US fluid ounce
+// mathjs unit names; cup/tbsp/tsp are the US labelling measures (240/15/5 ml) from @/lib/math
+const MATH_UNIT: Record<CookingUnit, string> = {
+  ml: "ml",
+  l: "l",
+  cup: "cupLabel",
+  tbsp: "tbspLabel",
+  tsp: "tspLabel",
+  "fl-oz": "floz",
+  g: "g",
+  kg: "kg",
+  oz: "oz",
+  lb: "lb",
 };
 
-// Weight conversion to grams (base unit)
-const WEIGHT_TO_G: Record<WeightUnit, number> = {
-  g: 1,
-  kg: 1000,
-  oz: 28.3495, // ounce
-  lb: 453.592, // pound
-};
+const convertUnit = (amount: number, from: CookingUnit, to: CookingUnit): number =>
+  math.unit(amount, MATH_UNIT[from]).toNumber(MATH_UNIT[to]);
 
-/**
- * Convert volume unit to ml
- */
-function convertToMl(amount: number, unit: VolumeUnit): number {
-  return amount * VOLUME_TO_ML[unit];
-}
-
-/**
- * Convert ml to target volume unit
- */
-function convertFromMl(ml: number, unit: VolumeUnit): number {
-  return ml / VOLUME_TO_ML[unit];
-}
-
-/**
- * Convert weight unit to grams
- */
-function convertToGrams(amount: number, unit: WeightUnit): number {
-  return amount * WEIGHT_TO_G[unit];
-}
-
-/**
- * Convert grams to target weight unit
- */
-function convertFromGrams(grams: number, unit: WeightUnit): number {
-  return grams / WEIGHT_TO_G[unit];
-}
+const convertToMl = (amount: number, unit: VolumeUnit) => convertUnit(amount, unit, "ml");
+const convertFromMl = (ml: number, unit: VolumeUnit) => convertUnit(ml, "ml", unit);
+const convertToGrams = (amount: number, unit: WeightUnit) => convertUnit(amount, unit, "g");
+const convertFromGrams = (grams: number, unit: WeightUnit) => convertUnit(grams, "g", unit);
 
 const READABLE_FAMILY: Partial<Record<CookingUnit, "volume" | "mass">> = {
   ml: "volume",
