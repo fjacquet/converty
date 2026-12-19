@@ -20,7 +20,7 @@ import {
 } from "@/lib/converters/infrastructure/windows-licensing";
 import type { CsvRow } from "@/lib/utils/csv-export";
 import type { PdfSection } from "@/lib/utils/pdf-export";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 const useWindowsLicensingStore = createCalculatorStore<
   WindowsLicensingInput,
@@ -41,6 +41,7 @@ export function WindowsLicensingCalculator() {
   const t = useTranslations("calculator.windowsLicensing");
   const format = useFormatter();
   const { values, setValue, result, calculationError } = useWindowsLicensingStore();
+  useUrlHydration(useWindowsLicensingStore);
 
   // PDF export sections
   const pdfSections: PdfSection[] = useMemo(() => {

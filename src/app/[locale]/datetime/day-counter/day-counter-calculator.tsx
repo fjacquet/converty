@@ -11,7 +11,7 @@ import {
   type DayCounterResult,
 } from "@/lib/converters/datetime/day-counter";
 import { DayCounterFormSchema } from "@/lib/schemas/datetime";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 const useDayCounterStore = createCalculatorStore<DayCounterInput, DayCounterResult>({
   name: "day-counter-calculator",
@@ -30,6 +30,7 @@ export function DayCounterCalculator() {
   const tResults = useTranslations("calculator.results");
   const tDatetime = useTranslations("calculator.datetime");
   const { values, setValue, result, calculationError } = useDayCounterStore();
+  useUrlHydration(useDayCounterStore);
 
   // Format duration using translations with plural support
   const formatDuration = (weeks: number, days: number) => {

@@ -8,7 +8,7 @@ import {
   type TargetHeartRateResult,
 } from "@/lib/converters/health/target-heart-rate";
 import { TargetHeartRateFormSchema } from "@/lib/schemas/health";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 interface FormValues {
   age: string;
@@ -36,6 +36,7 @@ export function TargetHeartRateCalculator() {
   const tResults = useTranslations("calculator.results");
 
   const { values, setValue, result, errors, calculationError } = useStore();
+  useUrlHydration(useStore);
 
   return (
     <div className="space-y-6">

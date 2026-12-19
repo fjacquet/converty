@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/select";
 import { type AreaInput, type AreaResult, calculateArea } from "@/lib/converters/math/area";
 import { AreaFormSchema } from "@/lib/schemas/math";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 interface FormValues {
   shape:
@@ -81,6 +81,7 @@ export function AreaCalculator() {
   const tMath = useTranslations("calculator.math");
 
   const { values, setValue, result, errors, calculationError } = useAreaStore();
+  useUrlHydration(useAreaStore);
 
   const areaResult = result;
 

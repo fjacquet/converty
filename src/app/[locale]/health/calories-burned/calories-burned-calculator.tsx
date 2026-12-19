@@ -17,7 +17,7 @@ import {
   getAvailableActivities,
 } from "@/lib/converters/health/calories-burned";
 import { CaloriesBurnedFormSchema } from "@/lib/schemas/health";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 interface FormValues {
   weight: string;
@@ -51,6 +51,7 @@ export function CaloriesBurnedCalculator() {
   const tActivities = useTranslations("calculator.activities");
 
   const { values, setValue, result, errors, calculationError } = useStore();
+  useUrlHydration(useStore);
 
   return (
     <div className="space-y-6">

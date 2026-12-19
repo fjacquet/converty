@@ -1,6 +1,7 @@
 "use client";
 
 import { decompressFromEncodedURIComponent } from "lz-string";
+import { useEffect } from "react";
 import { toast } from "sonner";
 import type { ZodType } from "zod";
 import { create, type StateCreator } from "zustand";
@@ -26,8 +27,10 @@ export interface CalculatorState<T extends object, R> {
   setValue: <K extends keyof T>(key: K, value: T[K]) => void;
   /** Set all values at once */
   setValues: (values: T) => void;
-  /** Reset to initial values */
+  /** Reset to the computed initial state */
   reset: () => void;
+  /** Load values from the URL (?z= or legacy params); call after hydration, see useUrlHydration */
+  hydrateFromUrl: () => void;
 }
 
 /**
@@ -42,6 +45,8 @@ export interface CreateCalculatorStoreOptions<T extends object, R> {
   initialValues: T;
   /** Calculation function — returns CalculationResult<R> instead of R | null */
   calculate: (values: T) => CalculationResult<R>;
+  /** Optional canonicaliser (e.g. unknown option -> default), applied before validation, on set and on URL values */
+  normalise?: (values: T) => T;
   /** Optional validation function */
   validate?: (values: T) => Partial<Record<keyof T, string>>;
   /** Optional Zod schema for automatic validation. When provided, derives validate internally. */
@@ -53,7 +58,7 @@ export interface CreateCalculatorStoreOptions<T extends object, R> {
   /**
    * Optional callback invoked when calculate() returns null after a user action.
    * Return a string message to show as a toast.error notification.
-   * NOT called on initial mount — only called from setValue/setValues.
+   * NOT called on the initial compute nor on URL hydration — only from setValue/setValues.
    */
   onCalculationError?: (values: T) => string;
 }
@@ -77,6 +82,7 @@ export interface CreateCalculatorStoreOptions<T extends object, R> {
  */
 export function createCalculatorStore<T extends object, R>({
   initialValues,
+  normalise,
   calculate,
   validate,
   schema,
@@ -100,109 +106,78 @@ export function createCalculatorStore<T extends object, R>({
       }
     : validate;
 
-  const storeCreator: StateCreator<CalculatorState<T, R>> = (set, get) => {
-    // Load initial values from URL if syncUrl is enabled
-    let mergedInitialValues = initialValues;
-    if (syncUrl && typeof window !== "undefined") {
-      const urlParams = getUrlParams();
-      const compressedParam = urlParams.get("z");
+  const norm = normalise ?? ((v: T) => v);
 
-      if (compressedParam) {
-        // R4.3: New compressed path — decompress and parse JSON
-        try {
-          const json = decompressFromEncodedURIComponent(compressedParam);
-          if (json !== null) {
-            // R4.6 guard: null means corrupted input — skip and use initialValues
-            const parsed = JSON.parse(json) as Record<string, unknown>;
-            mergedInitialValues = { ...initialValues };
-            for (const key of Object.keys(initialValues)) {
-              if (Object.hasOwn(parsed, key) && parsed[key] !== undefined) {
-                (mergedInitialValues as Record<string, unknown>)[key] = parsed[key];
-              }
-            }
-          }
-          // If json is null (corrupted): silently use initialValues (already set)
-        } catch {
-          // Corrupted URL param — fall back to initialValues
-        }
-      } else if (urlParams.size > 0) {
-        // R4.5: Legacy path — plain ?key=value params (existing code, unchanged)
-        mergedInitialValues = { ...initialValues };
-        for (const [key, value] of urlParams.entries()) {
-          if (Object.hasOwn(mergedInitialValues, key)) {
-            const originalValue = (mergedInitialValues as Record<string, unknown>)[key];
-            if (typeof originalValue === "number") {
-              (mergedInitialValues as Record<string, unknown>)[key] = parseNumberParam(
-                value,
-                originalValue
-              );
-            } else if (typeof originalValue === "string") {
-              (mergedInitialValues as Record<string, unknown>)[key] = parseStringParam(
-                value,
-                originalValue
-              );
-            } else {
-              // For other types, keep the URL value as-is (e.g., boolean, object)
-              (mergedInitialValues as Record<string, unknown>)[key] = value;
-            }
-          }
-        }
-      }
+  const compute = (values: T, notify: boolean) => {
+    const errors = effectiveValidate?.(values) ?? {};
+    const calcResult = Object.keys(errors).length === 0 ? calculate(values) : null;
+    // Toast only on user actions, never on the initial compute or URL hydration
+    if (notify && !calcResult?.ok && onCalculationError) {
+      toast.error(onCalculationError(values));
     }
-
     return {
-      values: mergedInitialValues,
-      result: null,
-      calculationError: undefined,
-      errors: {},
-
-      setValue: <K extends keyof T>(key: K, value: T[K]) => {
-        const currentState = get();
-        const newValues = { ...currentState.values, [key]: value };
-
-        // Validate
-        const errors = effectiveValidate?.(newValues) ?? {};
-
-        // Calculate if no errors
-        const calcResult = Object.keys(errors).length === 0 ? calculate(newValues) : null;
-        const result = calcResult?.ok ? calcResult.value : null;
-        const calculationError = calcResult && !calcResult.ok ? calcResult.error : undefined;
-
-        // Fire toast only when user changes a value and calculation fails
-        if (!calcResult?.ok && onCalculationError) {
-          toast.error(onCalculationError(newValues));
-        }
-
-        set({ values: newValues, errors, result, calculationError });
-      },
-
-      setValues: (values: T) => {
-        // Validate
-        const errors = effectiveValidate?.(values) ?? {};
-
-        // Calculate if no errors
-        const calcResult = Object.keys(errors).length === 0 ? calculate(values) : null;
-        const result = calcResult?.ok ? calcResult.value : null;
-        const calculationError = calcResult && !calcResult.ok ? calcResult.error : undefined;
-
-        // Fire toast only when user changes values and calculation fails
-        if (!calcResult?.ok && onCalculationError) {
-          toast.error(onCalculationError(values));
-        }
-
-        set({ values, errors, result, calculationError });
-      },
-
-      reset: () => {
-        set({
-          values: initialValues,
-          errors: {},
-          result: null,
-          calculationError: undefined,
-        });
-      },
+      values,
+      errors,
+      result: calcResult?.ok ? calcResult.value : null,
+      calculationError: calcResult && !calcResult.ok ? calcResult.error : undefined,
     };
   };
+
+  // Computed once so the first render already has a result (server and client agree)
+  const initialState = compute(norm(initialValues), false);
+
+  const readUrlValues = (): T | null => {
+    if (typeof window === "undefined") return null;
+    const urlParams = getUrlParams();
+    const compressedParam = urlParams.get("z");
+    const merged = { ...initialValues } as Record<string, unknown>;
+
+    if (compressedParam) {
+      try {
+        const json = decompressFromEncodedURIComponent(compressedParam);
+        if (json === null) return null; // corrupted input
+        const parsed = JSON.parse(json) as Record<string, unknown>;
+        for (const key of Object.keys(initialValues)) {
+          if (Object.hasOwn(parsed, key) && parsed[key] !== undefined) merged[key] = parsed[key];
+        }
+        return merged as T;
+      } catch {
+        return null;
+      }
+    }
+    if (urlParams.size === 0) return null;
+    // Legacy path: plain ?key=value params
+    for (const [key, value] of urlParams.entries()) {
+      if (!Object.hasOwn(merged, key)) continue;
+      const original = merged[key];
+      if (typeof original === "number") merged[key] = parseNumberParam(value, original);
+      else if (typeof original === "string") merged[key] = parseStringParam(value, original);
+      else merged[key] = value;
+    }
+    return merged as T;
+  };
+
+  const storeCreator: StateCreator<CalculatorState<T, R>> = (set, get) => ({
+    ...initialState,
+
+    setValue: <K extends keyof T>(key: K, value: T[K]) => {
+      set(compute(norm({ ...get().values, [key]: value }), true));
+    },
+
+    setValues: (values: T) => {
+      set(compute(norm(values), true));
+    },
+
+    reset: () => {
+      set(initialState);
+    },
+
+    hydrateFromUrl: () => {
+      if (!syncUrl) return;
+      const urlValues = readUrlValues();
+      if (urlValues) set(compute(norm(urlValues), false));
+    },
+  });
 
   // Apply URL sync middleware conditionally
   if (syncUrl) {
@@ -216,6 +191,14 @@ export function createCalculatorStore<T extends object, R>({
   }
 
   return create<CalculatorState<T, R>>()(storeCreator);
+}
+
+/**
+ * Load the URL values once, after hydration, so server and first client render agree.
+ * Call next to the store hook: `useUrlHydration(useMyStore);`
+ */
+export function useUrlHydration(store: { getState: () => { hydrateFromUrl: () => void } }) {
+  useEffect(() => store.getState().hydrateFromUrl(), [store]);
 }
 
 /**

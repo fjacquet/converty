@@ -16,7 +16,7 @@ import {
   calculateBodyType,
 } from "@/lib/converters/health/body-type-calculator";
 import { BodyTypeFormSchema } from "@/lib/schemas/health";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 interface FormValues {
   gender: "male" | "female";
@@ -53,6 +53,7 @@ export function BodyTypeCalculator() {
   const tResults = useTranslations("calculator.results");
 
   const { values, setValue, result, errors, calculationError } = useStore();
+  useUrlHydration(useStore);
 
   const getBodyTypeColor = (type: string) => {
     switch (type) {

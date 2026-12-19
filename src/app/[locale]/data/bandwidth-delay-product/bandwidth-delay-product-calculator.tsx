@@ -8,7 +8,7 @@ import {
   calculateBandwidthDelayProduct,
 } from "@/lib/converters/network/bandwidth-delay-product";
 import { BandwidthDelayProductFormSchema } from "@/lib/schemas/data";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 interface FormValues {
   bandwidth: string;
@@ -37,6 +37,7 @@ const useStore = createCalculatorStore<FormValues, BandwidthDelayProductResult>(
 export function BandwidthDelayProductCalculator() {
   const t = useTranslations("calculator.network");
   const { values, setValue, result, errors, calculationError } = useStore();
+  useUrlHydration(useStore);
 
   return (
     <div className="space-y-6">

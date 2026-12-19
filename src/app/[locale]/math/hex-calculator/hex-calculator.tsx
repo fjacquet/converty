@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/select";
 import { calculateHex, type HexInput, type HexResult } from "@/lib/converters/math/hex";
 import { HexFormSchema } from "@/lib/schemas/math";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 interface FormValues {
   mode: "decimalToHex" | "hexToDecimal" | "hexOperation" | "hexToRgb" | "rgbToHex";
@@ -56,6 +56,7 @@ export function HexCalculator() {
   const tMath = useTranslations("calculator.math");
 
   const { values, setValue, result, errors, calculationError } = useHexStore();
+  useUrlHydration(useHexStore);
 
   const hexResult = result;
 

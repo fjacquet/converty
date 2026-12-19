@@ -21,7 +21,7 @@ import {
   type StressStrainInput,
   type StressStrainResult,
 } from "@/lib/converters/engineering/stress-strain";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 const useStressStrainStore = createCalculatorStore<StressStrainInput, StressStrainResult>({
   name: "stress-strain",
@@ -44,6 +44,7 @@ export default function StressStrainCalculator() {
   const tModes = useTranslations("calculator.engineering.modes");
 
   const { values, setValue, result, calculationError } = useStressStrainStore();
+  useUrlHydration(useStressStrainStore);
 
   const materials = getMaterials();
 

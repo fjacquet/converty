@@ -8,7 +8,7 @@ import {
   type ExponentResult,
 } from "@/lib/converters/math/exponent";
 import { ExponentFormSchema } from "@/lib/schemas/math";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 interface FormValues {
   base: string;
@@ -35,6 +35,7 @@ export function ExponentCalculator() {
   const tMath = useTranslations("calculator.math");
 
   const { values, setValue, result, errors, calculationError } = useExponentStore();
+  useUrlHydration(useExponentStore);
 
   const expResult = result;
 

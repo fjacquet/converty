@@ -22,7 +22,7 @@ import {
   type MortgageResult,
 } from "@/lib/converters/finance/mortgage";
 import { MortgageFormSchema } from "@/lib/schemas/finance";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 const useMortgageStore = createCalculatorStore<MortgageInput, MortgageResult>({
   name: "mortgage-calculator",
@@ -48,6 +48,7 @@ export function MortgageCalculator() {
   const t = useTranslations("calculator");
   const format = useFormatter();
   const { values, setValue, result, errors, calculationError } = useMortgageStore();
+  useUrlHydration(useMortgageStore);
 
   const formatCurrency = (value: number) => {
     return format.number(value, {

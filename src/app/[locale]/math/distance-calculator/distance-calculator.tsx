@@ -16,7 +16,7 @@ import {
   type DistanceResult,
 } from "@/lib/converters/math/distance";
 import { DistanceFormSchema } from "@/lib/schemas/math";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 type DistanceMode = "twoPoints2D" | "twoPoints3D" | "pointToLine" | "manhattan" | "haversine";
 
@@ -82,6 +82,7 @@ export function DistanceCalculator() {
   const tMath = useTranslations("calculator.math");
 
   const { values, setValue, result, errors, calculationError } = useDistanceStore();
+  useUrlHydration(useDistanceStore);
 
   const distResult = result;
 

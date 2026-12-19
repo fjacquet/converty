@@ -8,7 +8,7 @@ import {
   type PercentErrorResult,
 } from "@/lib/converters/math/percent-error";
 import { PercentErrorFormSchema } from "@/lib/schemas/math";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 interface FormValues {
   experimental: string;
@@ -35,6 +35,7 @@ export function PercentErrorCalculator() {
   const tMath = useTranslations("calculator.math");
 
   const { values, setValue, result, errors, calculationError } = usePercentErrorStore();
+  useUrlHydration(usePercentErrorStore);
 
   const errorResult = result;
 

@@ -21,7 +21,7 @@ import {
 } from "@/lib/converters/infrastructure/hyperv-consolidation";
 import type { CsvRow } from "@/lib/utils/csv-export";
 import type { PdfSection } from "@/lib/utils/pdf-export";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 const useHypervConsolidationStore = createCalculatorStore<
   HypervConsolidationInput,
@@ -51,6 +51,7 @@ export function HypervConsolidationCalculator() {
   const t = useTranslations("calculator.hypervConsolidation");
   const format = useFormatter();
   const { values, setValue, result, calculationError } = useHypervConsolidationStore();
+  useUrlHydration(useHypervConsolidationStore);
 
   // PDF export sections
   const pdfSections: PdfSection[] = useMemo(() => {

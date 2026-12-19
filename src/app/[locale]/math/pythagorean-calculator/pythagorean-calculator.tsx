@@ -16,7 +16,7 @@ import {
   type PythagoreanResult,
 } from "@/lib/converters/math/pythagorean";
 import { PythagoreanFormSchema } from "@/lib/schemas/math";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 interface FormValues {
   mode: "findHypotenuse" | "findLeg";
@@ -49,6 +49,7 @@ export function PythagoreanCalculator() {
   const tMath = useTranslations("calculator.math");
 
   const { values, setValue, result, errors, calculationError } = usePythagoreanStore();
+  useUrlHydration(usePythagoreanStore);
 
   const pythagoreanResult = result;
 

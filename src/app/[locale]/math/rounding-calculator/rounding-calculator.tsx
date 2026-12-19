@@ -16,7 +16,7 @@ import {
   type RoundingResult,
 } from "@/lib/converters/math/rounding";
 import { RoundingFormSchema } from "@/lib/schemas/math";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 interface FormValues {
   mode: "round" | "ceil" | "floor" | "truncate" | "toFixed" | "toSignificant";
@@ -50,6 +50,7 @@ export function RoundingCalculator() {
   const tMath = useTranslations("calculator.math");
 
   const { values, setValue, result, errors, calculationError } = useRoundingStore();
+  useUrlHydration(useRoundingStore);
 
   const roundingResult = result;
 

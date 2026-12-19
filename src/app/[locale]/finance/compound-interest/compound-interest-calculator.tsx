@@ -17,7 +17,7 @@ import {
 } from "@/lib/converters/finance/compound-interest";
 import { useFormatNumber } from "@/lib/format/use-format-number";
 import { CompoundInterestFormSchema } from "@/lib/schemas/finance";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 const FREQUENCIES = ["annually", "quarterly", "monthly"] as const;
 const TIMINGS = ["end", "beginning"] as const;
@@ -82,6 +82,7 @@ export function CompoundInterestCalculator() {
     errors,
     calculationError,
   } = useCompoundInterestStore();
+  useUrlHydration(useCompoundInterestStore);
 
   const values = normalise(raw);
   // The store only computes after a write; derive the first-render result from the same values.

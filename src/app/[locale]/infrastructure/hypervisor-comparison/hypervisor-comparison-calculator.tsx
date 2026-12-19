@@ -21,7 +21,7 @@ import {
 } from "@/lib/converters/infrastructure";
 import type { CsvRow } from "@/lib/utils/csv-export";
 import type { PdfSection } from "@/lib/utils/pdf-export";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 import { FeatureMatrixTable } from "./FeatureMatrixTable";
 
 const useHypervisorComparisonStore = createCalculatorStore<
@@ -57,6 +57,7 @@ export function HypervisorComparisonCalculator() {
   const t = useTranslations("converter.hypervisor-comparison");
   const format = useFormatter();
   const { values, setValue, result, calculationError } = useHypervisorComparisonStore();
+  useUrlHydration(useHypervisorComparisonStore);
 
   const platformNames: Record<string, string> = {
     vmware: "VMware vSphere",

@@ -16,7 +16,7 @@ import {
   type HalfLifeResult,
 } from "@/lib/converters/math/half-life";
 import { HalfLifeFormSchema } from "@/lib/schemas/math";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 type HalfLifeMode = "decay" | "remaining" | "findHalfLife" | "carbon14";
 
@@ -57,6 +57,7 @@ export function HalfLifeCalculator() {
   const tMath = useTranslations("calculator.math");
 
   const { values, setValue, result, errors, calculationError } = useHalfLifeStore();
+  useUrlHydration(useHalfLifeStore);
 
   const halfLifeResult = result;
 

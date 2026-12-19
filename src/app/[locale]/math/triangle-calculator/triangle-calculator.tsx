@@ -16,7 +16,7 @@ import {
   type TriangleResult,
 } from "@/lib/converters/math/triangle";
 import { TriangleFormSchema } from "@/lib/schemas/math";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 interface FormValues {
   mode: "sides" | "sasAngle" | "asaAngles" | "aasAngles";
@@ -58,6 +58,7 @@ export function TriangleCalculator() {
   const tMath = useTranslations("calculator.math");
 
   const { values, setValue, result, errors, calculationError } = useTriangleStore();
+  useUrlHydration(useTriangleStore);
 
   const triangleResult = result;
 

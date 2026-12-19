@@ -20,7 +20,7 @@ import {
 } from "@/lib/converters/infrastructure/vmware-licensing";
 import type { CsvRow } from "@/lib/utils/csv-export";
 import type { PdfSection } from "@/lib/utils/pdf-export";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 const useVmwareLicensingStore = createCalculatorStore<VmwareLicensingInput, VmwareLicensingResult>({
   name: "vmware-licensing",
@@ -39,6 +39,7 @@ export function VmwareLicensingCalculator() {
   const tCommon = useTranslations("common");
   const format = useFormatter();
   const { values, setValue, result, calculationError } = useVmwareLicensingStore();
+  useUrlHydration(useVmwareLicensingStore);
 
   // PDF export sections
   const pdfSections: PdfSection[] = useMemo(() => {

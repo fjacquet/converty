@@ -16,7 +16,7 @@ import {
   type SampleSizeResult,
 } from "@/lib/converters/math/sample-size";
 import { SampleSizeFormSchema } from "@/lib/schemas/math";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 type SampleSizeMode = "proportion" | "mean";
 
@@ -57,6 +57,7 @@ export function SampleSizeCalculator() {
   const tMath = useTranslations("calculator.math");
 
   const { values, setValue, result, errors, calculationError } = useSampleSizeStore();
+  useUrlHydration(useSampleSizeStore);
 
   const sizeResult = result;
 

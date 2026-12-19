@@ -16,7 +16,7 @@ import {
   calculateArmyBodyFat,
 } from "@/lib/converters/health/army-body-fat";
 import { ArmyBodyFatFormSchema } from "@/lib/schemas/health";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 interface FormValues {
   gender: "male" | "female";
@@ -56,6 +56,7 @@ export function ArmyBodyFatCalculator() {
   const tResults = useTranslations("calculator.results");
 
   const { values, setValue, result, errors, calculationError } = useStore();
+  useUrlHydration(useStore);
 
   const getStatusColor = (category: "pass" | "tape" | "fail") => {
     switch (category) {

@@ -16,7 +16,7 @@ import {
   type ProbabilityResult,
 } from "@/lib/converters/math/probability";
 import { ProbabilityFormSchema } from "@/lib/schemas/math";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 interface FormValues {
   mode:
@@ -69,6 +69,7 @@ export function ProbabilityCalculator() {
   const tMath = useTranslations("calculator.math");
 
   const { values, setValue, result, errors, calculationError } = useProbabilityStore();
+  useUrlHydration(useProbabilityStore);
 
   const probabilityResult = result;
 

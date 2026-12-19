@@ -23,7 +23,7 @@ import {
 import type { HypervisorPlatform } from "@/lib/converters/infrastructure/types";
 import type { CsvRow } from "@/lib/utils/csv-export";
 import type { PdfSection } from "@/lib/utils/pdf-export";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 const useServerVirtualizationStore = createCalculatorStore<
   ServerVirtualizationInput,
@@ -49,6 +49,7 @@ export function ServerVirtualizationCalculator() {
   const t = useTranslations("calculator.serverVirtualizationCalculator");
   const tCommon = useTranslations("common");
   const { values, setValue, result, calculationError } = useServerVirtualizationStore();
+  useUrlHydration(useServerVirtualizationStore);
 
   // PDF export sections
   const pdfSections: PdfSection[] = useMemo(() => {

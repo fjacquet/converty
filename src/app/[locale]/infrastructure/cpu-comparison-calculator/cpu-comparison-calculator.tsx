@@ -19,7 +19,7 @@ import {
   calculateCpuComparison,
   getFilteredCpus,
 } from "@/lib/converters/infrastructure";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 const useCpuComparisonStore = createCalculatorStore<CpuComparisonInput, CpuComparisonResult>({
   name: "cpu-comparison-calculator",
@@ -34,6 +34,7 @@ const useCpuComparisonStore = createCalculatorStore<CpuComparisonInput, CpuCompa
 export function CpuComparisonCalculator() {
   const t = useTranslations("converter.cpu-comparison-calculator");
   const { values, setValue, result, calculationError } = useCpuComparisonStore();
+  useUrlHydration(useCpuComparisonStore);
 
   const filteredCpus = useMemo(
     () => getFilteredCpus(values.vendor, values.generation),

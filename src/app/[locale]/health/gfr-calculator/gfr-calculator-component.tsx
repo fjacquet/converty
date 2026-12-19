@@ -16,7 +16,7 @@ import {
   type GfrResult,
 } from "@/lib/converters/health/gfr-calculator";
 import { GfrFormSchema } from "@/lib/schemas/health";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 interface FormValues {
   creatinine: string;
@@ -57,6 +57,7 @@ export function GfrCalculatorComponent() {
   const tHealth = useTranslations("calculator.health");
 
   const { values, setValue, result, errors, calculationError } = useStore();
+  useUrlHydration(useStore);
 
   const getStageColor = (stage: number) => {
     switch (stage) {

@@ -9,7 +9,7 @@ import {
   type TimeDurationResult,
 } from "@/lib/converters/datetime/time-duration";
 import { TimeDurationFormSchema } from "@/lib/schemas/datetime";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 const useTimeDurationStore = createCalculatorStore<TimeDurationInput, TimeDurationResult>({
   name: "time-duration-calculator",
@@ -28,6 +28,7 @@ export function TimeDurationCalculator() {
   const tSections = useTranslations("calculator.sections");
   const tDatetime = useTranslations("calculator.datetime");
   const { values, setValue, result, calculationError } = useTimeDurationStore();
+  useUrlHydration(useTimeDurationStore);
 
   const formatDuration = (): string => {
     if (!result?.timeComponents || result.timeComponents.length === 0) {

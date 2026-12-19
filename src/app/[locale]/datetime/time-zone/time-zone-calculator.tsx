@@ -25,7 +25,7 @@ import {
 } from "@/lib/converters/datetime/time-zone";
 import { TimeZoneFormSchema } from "@/lib/schemas/datetime";
 import { cn } from "@/lib/utils";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 const useTimeZoneStore = createCalculatorStore<TimeZoneInput, TimeZoneResult>({
   name: "time-zone-calculator",
@@ -121,6 +121,7 @@ export function TimeZoneCalculator() {
   const tSections = useTranslations("calculator.sections");
   const tDatetime = useTranslations("calculator.datetime");
   const { values, setValue, result, calculationError } = useTimeZoneStore();
+  useUrlHydration(useTimeZoneStore);
 
   // Get timezone groups (memoized since it's computed)
   const timezoneGroups = useMemo(() => getTimezonesByRegion(), []);

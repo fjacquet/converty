@@ -20,7 +20,7 @@ import {
   type PipeFlowInput,
   type PipeFlowResult,
 } from "@/lib/converters/engineering/pipe-flow";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 const usePipeFlowStore = createCalculatorStore<PipeFlowInput, PipeFlowResult>({
   name: "pipe-flow",
@@ -42,6 +42,7 @@ export default function PipeFlowCalculator() {
   const tSections = useTranslations("calculator.sections");
 
   const { values, setValue, result, calculationError } = usePipeFlowStore();
+  useUrlHydration(usePipeFlowStore);
 
   const pipeMaterials = getPipeMaterials();
   const fluids = getFluids();

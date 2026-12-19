@@ -5,7 +5,7 @@ import { InputField, OutputDisplay, ResultGrid } from "@/components/converter";
 import { Badge } from "@/components/ui/badge";
 import { calculateFactor, type FactorInput, type FactorResult } from "@/lib/converters/math/factor";
 import { FactorFormSchema } from "@/lib/schemas/math";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 interface FormValues {
   number: string;
@@ -30,6 +30,7 @@ export function FactorCalculator() {
   const tMath = useTranslations("calculator.math");
 
   const { values, setValue, result, errors, calculationError } = useFactorStore();
+  useUrlHydration(useFactorStore);
 
   const factorResult = result;
 

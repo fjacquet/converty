@@ -5,7 +5,7 @@ import { InputField, ResultGrid } from "@/components/converter";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { calculateHours, type HoursInput, type HoursResult } from "@/lib/converters/datetime/hours";
 import { HoursFormSchema } from "@/lib/schemas/datetime";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 const useHoursStore = createCalculatorStore<HoursInput, HoursResult>({
   name: "hours-calculator",
@@ -23,6 +23,7 @@ export function HoursCalculator() {
   const t = useTranslations("calculator.labels");
   const tSections = useTranslations("calculator.sections");
   const { values, setValue, result, calculationError } = useHoursStore();
+  useUrlHydration(useHoursStore);
 
   return (
     <div className="space-y-6">

@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/select";
 import { calculateTime, type TimeInput, type TimeResult } from "@/lib/converters/datetime/time";
 import { TimeFormSchema } from "@/lib/schemas/datetime";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 const useTimeStore = createCalculatorStore<TimeInput, TimeResult>({
   name: "time-calculator",
@@ -32,6 +32,7 @@ export function TimeCalculator() {
   const t = useTranslations("calculator.labels");
   const tSections = useTranslations("calculator.sections");
   const { values, setValue, result, errors, calculationError } = useTimeStore();
+  useUrlHydration(useTimeStore);
 
   return (
     <div className="space-y-6">

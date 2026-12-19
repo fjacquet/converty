@@ -8,7 +8,7 @@ import {
   type TcpThroughputResult,
 } from "@/lib/converters/network/tcp-throughput";
 import { TcpThroughputFormSchema } from "@/lib/schemas/data";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 interface FormValues {
   mss: string;
@@ -40,6 +40,7 @@ const useStore = createCalculatorStore<FormValues, TcpThroughputResult>({
 export function TcpThroughputCalculator() {
   const t = useTranslations("calculator.network");
   const { values, setValue, result, errors, calculationError } = useStore();
+  useUrlHydration(useStore);
 
   return (
     <div className="space-y-6">

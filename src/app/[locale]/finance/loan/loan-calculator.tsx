@@ -18,7 +18,7 @@ import { InputField, ResultGrid } from "@/components/converter";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { calculateLoan, type LoanInput, type LoanResult } from "@/lib/converters/finance/loan";
 import { LoanFormSchema } from "@/lib/schemas/finance";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 const useLoanStore = createCalculatorStore<LoanInput, LoanResult>({
   name: "loan-calculator",
@@ -36,6 +36,7 @@ export function LoanCalculator() {
   const t = useTranslations("calculator");
   const format = useFormatter();
   const { values, setValue, result, errors, calculationError } = useLoanStore();
+  useUrlHydration(useLoanStore);
 
   const formatCurrency = (value: number) => {
     return format.number(value, {

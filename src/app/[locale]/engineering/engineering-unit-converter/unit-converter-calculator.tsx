@@ -18,7 +18,7 @@ import {
   type UnitConverterInput,
   type UnitConverterResult,
 } from "@/lib/converters/engineering/unit-converter";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 const useUnitConverterStore = createCalculatorStore<UnitConverterInput, UnitConverterResult>({
   name: "engineering-unit-converter",
@@ -36,6 +36,7 @@ export default function UnitConverterCalculator() {
   const tSections = useTranslations("calculator.sections");
 
   const { values, setValue, result, calculationError } = useUnitConverterStore();
+  useUrlHydration(useUnitConverterStore);
 
   const categories = getUnitCategories();
   const currentCategory = getUnitCategoryById(values.categoryId);

@@ -15,7 +15,7 @@ import {
   type BacResult,
   calculateBac,
 } from "@/lib/converters/health/bac-calculator";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 interface FormValues {
   gender: "male" | "female";
@@ -51,6 +51,7 @@ export function BacCalculatorComponent() {
   const tResults = useTranslations("calculator.results");
 
   const { values, setValue, result, calculationError } = useStore();
+  useUrlHydration(useStore);
 
   return (
     <div className="space-y-6">

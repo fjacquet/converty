@@ -8,7 +8,7 @@ import {
   type QuadraticResult,
 } from "@/lib/converters/math/quadratic";
 import { QuadraticFormSchema } from "@/lib/schemas/math";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 interface FormValues {
   a: string;
@@ -38,6 +38,7 @@ export function QuadraticCalculator() {
   const tMath = useTranslations("calculator.math");
 
   const { values, setValue, result, errors, calculationError } = useQuadraticStore();
+  useUrlHydration(useQuadraticStore);
 
   const quadResult = result;
 

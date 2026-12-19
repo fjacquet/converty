@@ -14,7 +14,7 @@ import {
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import acidsBasesData from "@/data/chemistry/acids-bases.json";
 import { calculatePh, type PhInput, type PhResult } from "@/lib/converters/chemistry/ph-calculator";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 import { PhScaleSvg } from "./PhScaleSvg";
 
 const usePhStore = createCalculatorStore<PhInput, PhResult>({
@@ -32,6 +32,7 @@ export default function PhCalculatorCalculator() {
   const tModes = useTranslations("calculator.chemistry.phModes");
 
   const { values, setValue, result, calculationError } = usePhStore();
+  useUrlHydration(usePhStore);
 
   const acids = acidsBasesData.filter((c) => c.type === "acid");
 

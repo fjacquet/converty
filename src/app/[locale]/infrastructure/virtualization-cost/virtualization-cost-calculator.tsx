@@ -21,7 +21,7 @@ import {
 } from "@/lib/converters/infrastructure/virtualization-cost";
 import type { CsvRow } from "@/lib/utils/csv-export";
 import type { PdfSection } from "@/lib/utils/pdf-export";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 const useVirtualizationCostStore = createCalculatorStore<
   VirtualizationCostInput,
@@ -52,6 +52,7 @@ export default function VirtualizationCostCalculator() {
   const t = useTranslations("calculator.virtualizationCost");
   const format = useFormatter();
   const { values, setValue, result, calculationError } = useVirtualizationCostStore();
+  useUrlHydration(useVirtualizationCostStore);
 
   // PDF export sections
   const pdfSections: PdfSection[] = useMemo(() => {

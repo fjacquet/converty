@@ -17,7 +17,7 @@ import {
   type WaterIntakeResult,
 } from "@/lib/converters/health/water-intake-calculator";
 import { WaterIntakeFormSchema } from "@/lib/schemas/health";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 interface FormValues {
   weight: string;
@@ -55,6 +55,7 @@ export function WaterIntakeCalculator() {
   const tWater = useTranslations("calculator.health.water");
 
   const { values, setValue, result, errors, calculationError } = useStore();
+  useUrlHydration(useStore);
 
   return (
     <div className="space-y-6">

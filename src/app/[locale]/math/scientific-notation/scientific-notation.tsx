@@ -16,7 +16,7 @@ import {
   type ScientificNotationResult,
 } from "@/lib/converters/math/scientific-notation";
 import { ScientificNotationFormSchema } from "@/lib/schemas/math";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 type NotationMode = "toScientific" | "fromScientific";
 
@@ -54,6 +54,7 @@ export function ScientificNotationCalculator() {
   const tMath = useTranslations("calculator.math");
 
   const { values, setValue, result, errors, calculationError } = useScientificNotationStore();
+  useUrlHydration(useScientificNotationStore);
 
   const notationResult = result;
 

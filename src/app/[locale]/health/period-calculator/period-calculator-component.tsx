@@ -9,7 +9,7 @@ import {
   type PeriodResult,
 } from "@/lib/converters/health/period-calculator";
 import { PeriodFormSchema } from "@/lib/schemas/health";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 interface FormValues {
   lastPeriodDate: string;
@@ -42,6 +42,7 @@ export function PeriodCalculatorComponent() {
   const tResults = useTranslations("calculator.results");
 
   const { values, setValue, result, errors, calculationError } = useStore();
+  useUrlHydration(useStore);
 
   const getPhaseColor = (phase: string) => {
     switch (phase) {

@@ -16,7 +16,7 @@ import {
   type FatIntakeResult,
 } from "@/lib/converters/health/fat-intake-calculator";
 import { FatIntakeFormSchema } from "@/lib/schemas/health";
-import { createCalculatorStore } from "@/stores/calculator-store";
+import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
 
 interface FormValues {
   calories: string;
@@ -45,6 +45,7 @@ export function FatIntakeCalculator() {
   const tFats = useTranslations("calculator.health.fats");
 
   const { values, setValue, result, errors, calculationError } = useStore();
+  useUrlHydration(useStore);
 
   return (
     <div className="space-y-6">
