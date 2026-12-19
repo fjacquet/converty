@@ -1,5 +1,5 @@
-import CryptoJS from "crypto-js";
 import type { CalculationResult } from "@/types";
+import { md5 } from "./md5";
 
 export type HashAlgorithm = "MD5" | "SHA-1" | "SHA-256" | "SHA-512";
 
@@ -38,7 +38,7 @@ function bufferToHex(buffer: ArrayBuffer): string {
 }
 
 /**
- * Calculate hash using WebCrypto (SHA) or crypto-js (MD5)
+ * Calculate hash using WebCrypto (SHA) or md5.ts (MD5)
  */
 export async function calculateHash(
   input: string,
@@ -61,8 +61,8 @@ export async function calculateHash(
   let hash: string;
 
   if (algorithm === "MD5") {
-    // Use crypto-js for MD5 (not available in WebCrypto)
-    hash = CryptoJS.MD5(input).toString();
+    // MD5 is not available in WebCrypto
+    hash = md5(input);
   } else {
     // Use WebCrypto for SHA algorithms
     const encoder = new TextEncoder();
