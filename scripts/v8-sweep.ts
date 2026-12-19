@@ -64,17 +64,37 @@ function serve(): Promise<http.Server> {
   return new Promise((resolve) => server.listen(0, () => resolve(server)));
 }
 
-const INPUT_SEL =
-  "input:not([disabled]):not([readonly]):is([type=text],[type=number],[type=range],[inputmode=numeric],[inputmode=decimal])";
+const PICKED = "[data-sweep-input]";
 
-/** Index (among visible matching inputs) of the first usable numeric input, or -1. */
-const firstInput = (page: Page) =>
-  page.evaluate((sel) => {
-    const els = Array.from(document.querySelectorAll<HTMLInputElement>(sel)).filter(
-      (e) => e.offsetParent !== null
+/** Tags the best calculator input inside main and returns its label, or null. Priority: inputmode numeric/decimal, number, range, text. */
+const pickInput = (page: Page) =>
+  page.evaluate(() => {
+    document
+      .querySelectorAll("[data-sweep-input]")
+      .forEach((e) => e.removeAttribute("data-sweep-input"));
+    const ok = Array.from(document.querySelectorAll<HTMLInputElement>("main input")).filter(
+      (e) =>
+        e.offsetParent !== null &&
+        !e.disabled &&
+        !e.readOnly &&
+        e.type !== "search" &&
+        e.getAttribute("role") !== "combobox"
     );
-    return els.length ? Array.from(document.querySelectorAll(sel)).indexOf(els[0]) : -1;
-  }, INPUT_SEL);
+    const tiers = [
+      (e: HTMLInputElement) => ["decimal", "numeric"].includes(e.inputMode),
+      (e: HTMLInputElement) => e.type === "number",
+      (e: HTMLInputElement) => e.type === "range",
+      (e: HTMLInputElement) => e.type === "text",
+    ];
+    for (const t of tiers) {
+      const el = ok.find(t);
+      if (el) {
+        el.setAttribute("data-sweep-input", "");
+        return el.id || el.name || el.getAttribute("aria-label") || el.type;
+      }
+    }
+    return null;
+  });
 
 async function sweepPage(
   browser: Awaited<ReturnType<typeof chromium.launch>>,
@@ -87,7 +107,7 @@ async function sweepPage(
   let errors: string[] = [];
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
   page.on("pageerror", (e) => errors.push(e.message));
-  const row = { errors: 0, hydration: 0, overflow: false, hero: false, share: "n/a" };
+  const row = { errors: 0, hydration: 0, overflow: false, hero: false, share: "n/a", input: "-" };
   const settle = async () => {
     await page.waitForLoadState("networkidle");
     await page.waitForTimeout(300);
@@ -113,9 +133,10 @@ async function sweepPage(
     row.overflow = m.overflow;
     row.hero = m.hero;
 
-    const idx = await firstInput(page);
-    if (idx >= 0) {
-      const input = page.locator(INPUT_SEL).nth(idx);
+    const label = await pickInput(page);
+    if (label) {
+      row.input = label.replace(/\|/g, "/");
+      const input = page.locator(PICKED);
       const cur = Number(
         ((await input.inputValue()) || "").replace(/['\s]/g, "").replace(",", ".")
       );
@@ -126,15 +147,17 @@ async function sweepPage(
         el.dispatchEvent(new Event("change", { bubbles: true }));
       }, String(next));
       await page
-        .waitForFunction(() => location.search.includes("z="), null, { timeout: 3000 })
+        .waitForFunction(() => /[?&](z|key)=/.test(location.href), null, { timeout: 2000 })
         .catch(() => {});
-      if (page.url() === url) row.share = "no-url";
+      if (!/[?&](z|key)=/.test(page.url())) row.share = "no-url";
       else {
         errors = [];
         await page.goto(page.url());
         await settle();
-        const i2 = await firstInput(page);
-        const shown = i2 >= 0 ? await page.locator(INPUT_SEL).nth(i2).inputValue() : "";
+        await pickInput(page);
+        const shown = (await page.locator(PICKED).count())
+          ? await page.locator(PICKED).inputValue()
+          : "";
         const shownNum = Number(shown.replace(/['\s]/g, "").replace(",", "."));
         const h = count().hydration;
         row.share = h ? `hydration x${h}` : shownNum === next ? "ok" : `stale (${shown})`;
@@ -177,7 +200,7 @@ async function main() {
   const name = (i: number) => `${multi ? `${pages[i].l}:` : ""}${pages[i].p}`;
   const rows = results.map(
     (r, i) =>
-      `| ${name(i)} | ${r.errors} | ${r.hydration} | ${r.overflow ? "OVERFLOW" : "ok"} | ${r.hero ? "ok" : "no"} | ${r.share} |`
+      `| ${name(i)} | ${r.errors} | ${r.hydration} | ${r.overflow ? "OVERFLOW" : "ok"} | ${r.hero ? "ok" : "no"} | ${r.share} | ${r.input} |`
   );
   const n = (f: (r: (typeof results)[number]) => boolean) => results.filter(f).length;
   const md = [
@@ -185,8 +208,8 @@ async function main() {
     "",
     `Viewport 375x812, locale(s): ${locales.join(", ")}. Généré par \`npm run sweep\`.`,
     "",
-    "| Page | errors | hydration | overflow | hero | share |",
-    "|---|--:|--:|:-:|:-:|:-:|",
+    "| Page | errors | hydration | overflow | hero | share | input |",
+    "|---|--:|--:|:-:|:-:|:-:|---|",
     ...rows,
     "",
     "## Summary",
