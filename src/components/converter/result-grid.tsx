@@ -26,7 +26,7 @@ export function ResultGrid({ results, columns = 2, className }: ResultGridProps)
       {results.map((result) => (
         <div key={result.label} className="rounded-lg border bg-card p-4 text-card-foreground">
           <p className="text-sm font-medium text-muted-foreground mb-1">{result.label}</p>
-          <p className="text-lg font-semibold font-mono">
+          <p className="text-lg font-semibold tabular-nums">
             {result.value}
             {result.unit && (
               <span className="ml-1 text-sm font-normal text-muted-foreground">{result.unit}</span>
