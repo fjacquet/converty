@@ -1,11 +1,12 @@
 /**
  * Page sweep for converty v8: serves out/ under /converty and checks every calculator page at 375x812.
- * Run: npm run sweep -- --out <file.md> [--only <cat>[/<slug>]] [--locale fr] [--all-locales]
+ * Run: npm run sweep -- --out <file.md> [--only <cat>[/<slug>]] [--locale fr] [--all-locales] [--check]
  */
 import * as fs from "node:fs";
 import * as http from "node:http";
 import * as path from "node:path";
 import { chromium, type Page } from "playwright";
+import { parseShown } from "./v8-sweep-parse";
 
 const OUT_DIR = path.join(__dirname, "../out");
 const APP = path.join(__dirname, "../src/app/[locale]");
@@ -28,6 +29,7 @@ const arg = (name: string) => {
   return i >= 0 ? process.argv[i + 1] : undefined;
 };
 const outFile = arg("out");
+const check = process.argv.includes("--check");
 const only = arg("only");
 const locales = process.argv.includes("--all-locales") ? LOCALES : [arg("locale") ?? "fr"];
 
@@ -69,9 +71,9 @@ const PICKED = "[data-sweep-input]";
 /** Tags the best calculator input inside main and returns its label, or null. Priority: inputmode numeric/decimal, number, range, text. */
 const pickInput = (page: Page) =>
   page.evaluate(() => {
-    document
-      .querySelectorAll("[data-sweep-input]")
-      .forEach((e) => e.removeAttribute("data-sweep-input"));
+    document.querySelectorAll("[data-sweep-input]").forEach((e) => {
+      e.removeAttribute("data-sweep-input");
+    });
     const ok = Array.from(document.querySelectorAll<HTMLInputElement>("main input")).filter(
       (e) =>
         e.offsetParent !== null &&
@@ -102,12 +104,22 @@ async function sweepPage(
   locale: string,
   slug: string
 ) {
-  const ctx = await browser.newContext({ viewport: { width: 375, height: 812 } });
+  const ctx = await browser.newContext({
+    viewport: { width: 375, height: 812 },
+  });
   const page = await ctx.newPage();
   let errors: string[] = [];
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
   page.on("pageerror", (e) => errors.push(e.message));
-  const row = { errors: 0, hydration: 0, overflow: false, hero: false, share: "n/a", input: "-" };
+  const row = {
+    errors: 0,
+    hydration: 0,
+    overflow: false,
+    hero: false,
+    share: "n/a",
+    input: "-",
+    status: 0,
+  };
   const settle = async () => {
     await page.waitForLoadState("networkidle");
     await page.waitForTimeout(300);
@@ -118,7 +130,7 @@ async function sweepPage(
   });
   try {
     const url = `${origin}${BASE}/${locale}/${slug}/`;
-    await page.goto(url);
+    row.status = (await page.goto(url))?.status() ?? 0;
     await settle();
     const c = count();
     row.errors = c.other;
@@ -137,10 +149,8 @@ async function sweepPage(
     if (label) {
       row.input = label.replace(/\|/g, "/");
       const input = page.locator(PICKED);
-      const cur = Number(
-        ((await input.inputValue()) || "").replace(/['\s]/g, "").replace(",", ".")
-      );
-      const next = Number.isFinite(cur) && cur !== 0 ? cur + 1 : 2;
+      const cur = parseShown((await input.inputValue()) || "", locale);
+      const next = cur !== null && cur !== 0 ? cur + 1 : 2;
       await input.evaluate((el: HTMLInputElement, v) => {
         Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set?.call(el, v);
         el.dispatchEvent(new Event("input", { bubbles: true }));
@@ -158,9 +168,12 @@ async function sweepPage(
         const shown = (await page.locator(PICKED).count())
           ? await page.locator(PICKED).inputValue()
           : "";
-        const shownNum = Number(shown.replace(/['\s]/g, "").replace(",", "."));
         const h = count().hydration;
-        row.share = h ? `hydration x${h}` : shownNum === next ? "ok" : `stale (${shown})`;
+        row.share = h
+          ? `hydration x${h}`
+          : parseShown(shown, locale) === next
+            ? "ok"
+            : `stale (${shown})`;
       }
     }
   } catch (e) {
@@ -196,11 +209,18 @@ async function main() {
   await browser.close();
   server.close();
 
+  const failed = (r: (typeof results)[number]) =>
+    r.status !== 200 ||
+    r.errors > 0 ||
+    r.hydration > 0 ||
+    r.overflow ||
+    !r.hero ||
+    (r.share !== "ok" && r.share !== "n/a");
   const multi = locales.length > 1;
   const name = (i: number) => `${multi ? `${pages[i].l}:` : ""}${pages[i].p}`;
   const rows = results.map(
     (r, i) =>
-      `| ${name(i)} | ${r.errors} | ${r.hydration} | ${r.overflow ? "OVERFLOW" : "ok"} | ${r.hero ? "ok" : "no"} | ${r.share} | ${r.input} |`
+      `| ${name(i)} | ${r.status !== 200 ? `HTTP ${r.status}` : r.errors} | ${r.hydration} | ${r.overflow ? "OVERFLOW" : "ok"} | ${r.hero ? "ok" : "no"} | ${r.share} | ${r.input} |`
   );
   const n = (f: (r: (typeof results)[number]) => boolean) => results.filter(f).length;
   const md = [
@@ -219,6 +239,8 @@ async function main() {
     `- with hydration errors (#418/#423/#425), initial load: ${n((r) => r.hydration > 0)}`,
     `- horizontal overflow: ${n((r) => r.overflow)}`,
     `- result hero missing or below the fold: ${n((r) => !r.hero)}`,
+    `- HTTP status not 200: ${n((r) => r.status !== 200)}`,
+    `- FAIL (any of the above, no-url included): ${n(failed)}`,
     `- shared link ok: ${n((r) => r.share === "ok")}`,
     `- shared link n/a (no numeric input): ${n((r) => r.share === "n/a")}`,
     `- shared link no-url (URL did not change): ${n((r) => r.share === "no-url")}`,
@@ -227,6 +249,7 @@ async function main() {
   ].join("\n");
   if (outFile) fs.writeFileSync(outFile, md);
   else console.log(md);
+  if (check && results.some(failed)) process.exitCode = 1;
 }
 
 main().catch((e) => {
