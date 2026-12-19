@@ -112,11 +112,11 @@ export function calculateMortgage(input: MortgageInput): CalculationResult<Mortg
     totalInterest += interestPayment;
 
     const paymentDate = new Date(start);
-    paymentDate.setMonth(paymentDate.getMonth() + month);
+    paymentDate.setUTCMonth(paymentDate.getUTCMonth() + month);
 
     amortizationSchedule.push({
       month,
-      year: paymentDate.getFullYear(),
+      year: paymentDate.getUTCFullYear(),
       payment: monthlyPrincipalInterest,
       principal: principalPayment,
       interest: interestPayment,
@@ -153,7 +153,7 @@ export function calculateMortgage(input: MortgageInput): CalculationResult<Mortg
 
   // Calculate payoff date
   const payoffDate = new Date(start);
-  payoffDate.setMonth(payoffDate.getMonth() + numberOfPayments);
+  payoffDate.setUTCMonth(payoffDate.getUTCMonth() + numberOfPayments);
 
   const totalPayments = monthlyPrincipalInterest * numberOfPayments;
   const totalCost =
