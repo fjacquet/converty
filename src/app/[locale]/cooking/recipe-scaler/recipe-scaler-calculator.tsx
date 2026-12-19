@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowRight, Info, Plus, RotateCcw, Trash2, Utensils } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -23,8 +23,10 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { type Locale, localeFormats } from "@/i18n/config";
 import { COMMON_UNITS } from "@/lib/converters/cooking/recipe-scaler";
 import type { IngredientType } from "@/lib/converters/cooking/types";
+import { formatValue } from "@/lib/format/number";
 import { useRecipeScalerStore } from "@/stores/recipe-scaler-store";
 
 const INGREDIENT_TYPES: IngredientType[] = [
@@ -39,6 +41,7 @@ const INGREDIENT_TYPES: IngredientType[] = [
 export function RecipeScalerCalculator() {
   const t = useTranslations("calculator.cooking.recipeScaler");
   const commonT = useTranslations("common");
+  const { numberLocale } = localeFormats[useLocale() as Locale];
 
   const {
     recipeName,
@@ -299,7 +302,9 @@ export function RecipeScalerCalculator() {
                         {ing.scaledAmountDisplay}
                       </TableCell>
                       <TableCell className="text-right font-mono text-muted-foreground">
-                        {ing.scaledAmountFractional}
+                        {ing.scaledAmountFractional
+                          ? `${ing.scaledAmountFractional} ${ing.unit}`
+                          : formatValue(ing.scaledAmount, numberLocale, { unit: ing.unit })}
                       </TableCell>
                     </TableRow>
                   ))}

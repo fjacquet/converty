@@ -1,7 +1,8 @@
 // src/lib/converters/cooking/recipe-scaler.ts
 
+import { toCookingFraction } from "@/lib/format/cooking-fraction";
 import type { CalculationResult } from "@/types";
-import { formatAsFraction, type IngredientType } from "./types";
+import type { IngredientType } from "./types";
 
 export interface RecipeIngredient {
   id: string;
@@ -25,7 +26,7 @@ export interface ScaledIngredient {
   originalAmountDisplay: string;
   scaledAmount: number;
   scaledAmountDisplay: string;
-  scaledAmountFractional: string;
+  scaledAmountFractional: string | null;
   unit: string;
   type: IngredientType;
   scaleFactor: number;
@@ -190,7 +191,7 @@ export function scaleRecipe(input: RecipeScaleInput): CalculationResult<RecipeSc
       originalAmountDisplay: `${formatAmount(ing.amount)} ${ing.unit}`,
       scaledAmount,
       scaledAmountDisplay: `${formatAmount(scaledAmount)} ${ing.unit}`,
-      scaledAmountFractional: `${formatAsFraction(scaledAmount)} ${ing.unit}`,
+      scaledAmountFractional: toCookingFraction(scaledAmount, ing.unit),
       unit: ing.unit,
       type: ing.type,
       scaleFactor: baseFactor,

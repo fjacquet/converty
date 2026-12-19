@@ -133,3 +133,17 @@ describe("SCALING_RULES", () => {
     expect(SCALING_RULES.extract(2)).toBeCloseTo(1.75, 4);
   });
 });
+
+describe("scaleRecipe - fractions", () => {
+  it("cup gets a fraction, free unit (pinch) does not and does not throw", () => {
+    const result = scaleRecipe(
+      makeInput(4, 6, [
+        { id: "1", name: "flour", amount: 2, unit: "cup", type: "standard" as const },
+        { id: "2", name: "salt", amount: 1, unit: "pinch", type: "standard" as const },
+      ])
+    );
+    expect(
+      result.ok && result.value.scaledIngredients.map((i) => i.scaledAmountFractional)
+    ).toEqual(["3", null]);
+  });
+});
