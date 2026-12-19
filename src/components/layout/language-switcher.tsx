@@ -37,7 +37,7 @@ export function LanguageSwitcher() {
 
   return (
     <Select value={locale} onValueChange={handleLocaleChange}>
-      <SelectTrigger aria-label={t("selectLanguage")} className="w-[70px] h-9">
+      <SelectTrigger aria-label={t("selectLanguage")} className="h-11 w-[70px]">
         <SelectValue>{localeLabels[locale]}</SelectValue>
       </SelectTrigger>
       <SelectContent>
