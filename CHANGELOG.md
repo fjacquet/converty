@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Whole-graph minor refresh; Biome 2.6.11.
+- `vitest` / `@vitest/coverage-v8` 5.1.2, `jsdom` 31, `@vitejs/plugin-react` 6.
+- `lint-staged` 17.
+- `@testing-library/jest-dom` 8.
+- TypeScript `target` ES2020 → ES2024.
+
+### Reporté
+
+- ESLint 10 (`eslint`, `@eslint/js`): `eslint-plugin-react@7.37.5` (latest) peers `eslint ^9.7` at most.
+- TypeScript 7: `typescript-eslint@8.76` and `eslint-config-next@16.5.3` require `typescript <6.1.0`.
+- `@types/node` 26: CI and releases run Node 24; stay on the matching types major.
+
 ## [7.3.3] - 2026-10-24
 
 ### Security
