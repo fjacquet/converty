@@ -23,5 +23,7 @@ describe("check-diacritics", () => {
     const r = await findIssues({ a: "Unita" }, "it", true);
     expect(r[0]?.suggestion).toContain("Unità");
     expect(await findIssues({ a: "Unità" }, "it", true)).toEqual([]);
+    expect(await findIssues({ a: "Eta" }, "it", true)).toHaveLength(1);
+    expect(await findIssues({ a: "Abilita gratuita Meta" }, "it", true)).toEqual([]);
   });
 });
