@@ -63,7 +63,15 @@ describe("ArcGauge", () => {
   ])("ticks use the CH formatter in %s", (locale, tick) => {
     const { container } = render(
       <NextIntlClientProvider locale={locale} messages={{}}>
-        <ArcGauge min={15} max={40} value={22.9} valueLabel="22.9" zones={BMI} title="BMI" source="" />
+        <ArcGauge
+          min={15}
+          max={40}
+          value={22.9}
+          valueLabel="22.9"
+          zones={BMI}
+          title="BMI"
+          source=""
+        />
       </NextIntlClientProvider>
     );
     const ticks = [...container.querySelectorAll("text")].map((t) => t.textContent);
