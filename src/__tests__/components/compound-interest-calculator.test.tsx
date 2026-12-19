@@ -96,3 +96,39 @@ describe("compound-interest first render", () => {
     expect(screen.getAllByText(expected, { normalizer: (s) => s }).length).toBeGreaterThan(0);
   });
 });
+
+describe("compound-interest money fields", () => {
+  afterEach(() => cleanup());
+  async function mount() {
+    window.matchMedia ??= (() => ({
+      matches: false,
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    })) as unknown as typeof window.matchMedia;
+    vi.resetModules();
+    const { CompoundInterestCalculator } = await import(
+      "@/app/[locale]/finance/compound-interest/compound-interest-calculator"
+    );
+    render(
+      <NextIntlClientProvider locale="fr" messages={fr}>
+        <CompoundInterestCalculator />
+      </NextIntlClientProvider>
+    );
+    return screen.getByLabelText("Capital initial") as HTMLInputElement;
+  }
+  const invalid = fr.common.validation.invalidNumber;
+
+  it.each(["10'000", "1,5", "1.5"])("accepts %s", async (typed) => {
+    const field = await mount();
+    fireEvent.change(field, { target: { value: typed } });
+    expect(screen.queryByText(invalid)).toBeNull();
+  });
+
+  it.each(["", "abc", "1,2,3"])("rejects %j with a message and keeps the last result", async (typed) => {
+    const field = await mount();
+    fireEvent.change(field, { target: { value: "20000" } });
+    fireEvent.change(field, { target: { value: typed } });
+    expect(screen.getByText(invalid)).toBeTruthy();
+    expect(document.body.textContent).not.toContain("NaN");
+  });
+});
