@@ -1,14 +1,14 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { useState } from "react";
 import { BreakdownBar } from "@/components/converter/breakdown-bar";
-import { InputField } from "@/components/converter/input-field";
+import { NumberField } from "@/components/converter/number-field";
 import { ResultHero } from "@/components/converter/result-hero";
 import { SegmentedControl } from "@/components/converter/segmented-control";
-import { parseLocaleNumber, SliderField } from "@/components/converter/slider-field";
+import { SliderField } from "@/components/converter/slider-field";
 import { TimeSeriesChart } from "@/components/converter/time-series-chart";
 import { Card, CardContent } from "@/components/ui/card";
+import { Label } from "@/components/ui/label";
 import { type Locale, localeFormats } from "@/i18n/config";
 import {
   type CompoundFrequency,
@@ -71,45 +71,6 @@ const useCompoundInterestStore = createCalculatorStore<
 
 const FREQUENCY_KEY = { annually: "annual", quarterly: "quarterly", monthly: "monthly" } as const;
 
-/** Money field: locale-aware text parsing; empty or unparsable input shows an error and is not stored. */
-function MoneyField(props: {
-  id: string;
-  label: string;
-  unit: string;
-  value: number;
-  storeError?: string;
-  onValue: (n: number) => void;
-}) {
-  const { id, label, unit, value, storeError, onValue } = props;
-  const tv = useTranslations("common.validation");
-  const [text, setText] = useState(String(value));
-  const [error, setError] = useState<string>();
-
-  function onText(raw: string) {
-    setText(raw);
-    const n = parseLocaleNumber(raw);
-    if (n === null || !Number.isFinite(n)) setError(tv("invalidNumber"));
-    else if (n < 0) setError(tv("positiveNumber"));
-    else {
-      setError(undefined);
-      onValue(n);
-    }
-  }
-
-  return (
-    <InputField
-      id={id}
-      label={label}
-      unit={unit}
-      type="text"
-      inputMode="decimal"
-      value={text}
-      onChange={onText}
-      error={error ?? storeError}
-    />
-  );
-}
-
 export function CompoundInterestCalculator() {
   const t = useTranslations("converter.compound-interest");
   const fmt = useFormatNumber();
@@ -156,22 +117,36 @@ export function CompoundInterestCalculator() {
         )}
 
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-          <MoneyField
-            id="principal"
-            label={t("initial")}
-            unit={currency}
-            value={values.principal}
-            onValue={(n) => setValue("principal", n)}
-            storeError={errors.principal}
-          />
-          <MoneyField
-            id="monthlyContribution"
-            label={t("monthlyContribution")}
-            unit={currency}
-            value={values.monthlyContribution}
-            onValue={(n) => setValue("monthlyContribution", n)}
-            storeError={errors.monthlyContribution}
-          />
+          <div className="space-y-2">
+            <Label htmlFor="principal">{t("initial")}</Label>
+            <div className="flex flex-wrap gap-2">
+              <NumberField
+                id="principal"
+                label={t("initial")}
+                unit={currency}
+                min={0}
+                value={values.principal}
+                onCommit={(n) => setValue("principal", n)}
+                error={errors.principal}
+                className="flex-1 text-left"
+              />
+            </div>
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="monthlyContribution">{t("monthlyContribution")}</Label>
+            <div className="flex flex-wrap gap-2">
+              <NumberField
+                id="monthlyContribution"
+                label={t("monthlyContribution")}
+                unit={currency}
+                min={0}
+                value={values.monthlyContribution}
+                onCommit={(n) => setValue("monthlyContribution", n)}
+                error={errors.monthlyContribution}
+                className="flex-1 text-left"
+              />
+            </div>
+          </div>
         </div>
 
         <SliderField
