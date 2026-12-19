@@ -225,8 +225,8 @@
       "gaugeTitle": "BMI",
       "source": "Bereiche: WHO-Klassifikation für Erwachsene.",
       "healthyTitle": "Gesundes Gewicht",
-      "healthyFormula": "18,5 × h² bis 25 × h² (h in Metern)",
-      "toGain": "{value} zunehmen, um 18,5 zu erreichen",
+      "healthyFormula": "18.5 × h² bis 25 × h² (h in Metern)",
+      "toGain": "{value} zunehmen, um 18.5 zu erreichen",
       "toLose": "{value} abnehmen, um unter 25 zu kommen"
     },
     "corpulence": {

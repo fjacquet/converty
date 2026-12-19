@@ -55,4 +55,18 @@ describe("ArcGauge", () => {
     expect(items[1].getAttribute("aria-current")).toBe("true");
     expect(screen.getByText("OMS 2000")).toBeTruthy();
   });
+
+  it.each([
+    ["de", "18.5"],
+    ["it", "18.5"],
+    ["fr", "18,5"],
+  ])("ticks use the CH formatter in %s", (locale, tick) => {
+    const { container } = render(
+      <NextIntlClientProvider locale={locale} messages={{}}>
+        <ArcGauge min={15} max={40} value={22.9} valueLabel="22.9" zones={BMI} title="BMI" source="" />
+      </NextIntlClientProvider>
+    );
+    const ticks = [...container.querySelectorAll("text")].map((t) => t.textContent);
+    expect(ticks).toContain(tick);
+  });
 });

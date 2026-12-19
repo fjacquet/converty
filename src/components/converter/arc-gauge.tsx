@@ -1,5 +1,5 @@
-import { useLocale } from "next-intl";
 import { TONE_VAR, type Tone } from "@/components/converter/tone";
+import { useFormatNumber } from "@/lib/format/use-format-number";
 
 export type GaugeZone = { from: number; to: number; tone: Tone; label: string; range: string };
 
@@ -30,7 +30,7 @@ export function ArcGauge(props: {
   source: string;
 }) {
   const { min, max, value, valueLabel, zones, title, source } = props;
-  const nf = new Intl.NumberFormat(useLocale());
+  const fmt = useFormatNumber();
   const active = activeZone(value, zones);
   const needle = pt(90, gaugeAngle(value, min, max));
   const ticks = [zones[0].from, ...zones.map((z) => z.to)];
@@ -69,7 +69,7 @@ export function ArcGauge(props: {
               fill="currentColor"
               className="text-muted-foreground"
             >
-              {nf.format(t)}
+              {fmt.value(t)}
             </text>
           );
         })}

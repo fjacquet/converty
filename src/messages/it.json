@@ -225,8 +225,8 @@
       "gaugeTitle": "IMC",
       "source": "Zone: classificazione OMS per gli adulti.",
       "healthyTitle": "Peso sano",
-      "healthyFormula": "18,5 × h² a 25 × h² (h in metri)",
-      "toGain": "Aumentare {value} per raggiungere 18,5",
+      "healthyFormula": "18.5 × h² a 25 × h² (h in metri)",
+      "toGain": "Aumentare {value} per raggiungere 18.5",
       "toLose": "Perdere {value} per scendere sotto 25"
     },
     "corpulence": {
