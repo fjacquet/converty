@@ -5,3 +5,6 @@ export function val<T>(r: CalculationResult<T>): T {
   if (!r.ok) throw new Error(`calculation failed: ${r.error}`);
   return r.value;
 }
+
+/** Alias of {@link val}. */
+export const unwrap = val;
