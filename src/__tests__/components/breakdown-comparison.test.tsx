@@ -98,7 +98,8 @@ describe("ComparisonBars", () => {
   ];
   it("has table equivalent with headers, clamps widths, prints value at bar end", () => {
     wrap(<ComparisonBars items={items} format={f} unitLabel="CHF/month" />);
-    expect(screen.getAllByRole("columnheader")).toHaveLength(2);
+    expect(screen.getByRole("columnheader", { name: "Item" })).toBeTruthy();
+    expect(screen.getByRole("columnheader", { name: "Value" })).toBeTruthy();
     expect(screen.getAllByText("CHF/month").length).toBeGreaterThan(1);
     expect(screen.getAllByText("50 CHF").length).toBe(2); // bar end + table cell
     const bars = screen.getAllByTestId("comparison-bar");

@@ -9,6 +9,7 @@ interface ComparisonBarsProps {
 
 export function ComparisonBars({ items, format, unitLabel }: ComparisonBarsProps) {
   const t = useTranslations("common");
+  const tl = useTranslations("calculator.labels");
   const hl = t("highlighted");
   const max = Math.max(0, ...items.map((i) => (Number.isFinite(i.value) ? i.value : 0)));
   const width = (v: number) => (max > 0 && v > 0 ? (v / max) * 100 : 0);
@@ -43,8 +44,8 @@ export function ComparisonBars({ items, format, unitLabel }: ComparisonBarsProps
         {unitLabel && <caption>{unitLabel}</caption>}
         <thead>
           <tr>
-            <th scope="col">{t("chart")}</th>
-            <th scope="col">{unitLabel ?? t("table")}</th>
+            <th scope="col">{t("item")}</th>
+            <th scope="col">{tl("value")}</th>
           </tr>
         </thead>
         <tbody>
