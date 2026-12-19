@@ -130,3 +130,12 @@ describe("getAllCookingUnits", () => {
     expect(all).toContain("g");
   });
 });
+
+// Non-regression: mobile capture of 2026-12-19 showed "1/8 L" for 1 ml → l.
+describe("convertCookingUnit - metric results are never fractions", () => {
+  it("1 ml → l: 0.001, no fraction", () => {
+    const r = convertCookingUnit({ amount: 1, fromUnit: "ml", toUnit: "l" });
+    expect(r.ok && r.value.convertedAmount).toBeCloseTo(0.001, 12);
+    expect(r.ok && r.value.convertedAmountFractional).toBeNull();
+  });
+});

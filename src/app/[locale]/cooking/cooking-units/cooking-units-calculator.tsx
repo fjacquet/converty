@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowRightLeft, Info, RotateCcw, Scale } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -16,13 +16,19 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { type Locale, localeFormats } from "@/i18n/config";
 import { isVolumeUnit, isWeightUnit, UNIT_LABELS } from "@/lib/converters/cooking/types";
 import { INGREDIENT_DENSITIES } from "@/lib/data/cooking-densities";
+import { formatValue } from "@/lib/format/number";
+import { toReadableUnit, UNIT_FAMILIES } from "@/lib/format/readable-unit";
 import { useCookingUnitsStore } from "@/stores/cooking-units-store";
+
+const READABLE_FAMILY = { ml: "volume", l: "volume", g: "mass", kg: "mass" } as const;
 
 export function CookingUnitsCalculator() {
   const t = useTranslations("calculator.cooking.units");
   const commonT = useTranslations("common");
+  const { numberLocale } = localeFormats[useLocale() as Locale];
 
   const {
     amount,
@@ -41,6 +47,12 @@ export function CookingUnitsCalculator() {
   } = useCookingUnitsStore();
 
   // Calculate on mount with URL params
+  const unitKey = result?.convertedUnit as keyof typeof READABLE_FAMILY | undefined;
+  const readable =
+    result && unitKey && unitKey in READABLE_FAMILY
+      ? toReadableUnit(result.convertedAmount, unitKey, UNIT_FAMILIES[READABLE_FAMILY[unitKey]])
+      : null;
+
   useEffect(() => {
     calculate();
   }, [calculate]);
@@ -259,11 +271,17 @@ export function CookingUnitsCalculator() {
           <CardContent className="space-y-4">
             <div className="text-center p-6 bg-muted rounded-lg">
               <div className="text-4xl font-bold mb-2">
-                {result.convertedAmountFractional} {UNIT_LABELS[result.convertedUnit]}
+                {result.convertedAmountFractional
+                  ? `${result.convertedAmountFractional} ${UNIT_LABELS[result.convertedUnit]}`
+                  : formatValue(result.convertedAmount, numberLocale, {
+                      unit: UNIT_LABELS[result.convertedUnit],
+                    })}
               </div>
-              <div className="text-lg text-muted-foreground">
-                ({result.convertedAmount.toFixed(4)} {UNIT_LABELS[result.convertedUnit]})
-              </div>
+              {readable && (
+                <div className="text-lg text-muted-foreground">
+                  {formatValue(readable.value, numberLocale, { unit: readable.unit })}
+                </div>
+              )}
               {result.ingredientName && (
                 <div className="text-sm text-muted-foreground mt-2">
                   {t("forIngredient")}: {result.ingredientName}

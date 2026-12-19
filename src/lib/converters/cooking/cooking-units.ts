@@ -1,10 +1,10 @@
 // src/lib/converters/cooking/cooking-units.ts
 
 import { getIngredientDensity, INGREDIENT_DENSITIES } from "@/lib/data/cooking-densities";
+import { toCookingFraction } from "@/lib/format/cooking-fraction";
 import type { CalculationResult } from "@/types";
 import {
   type CookingUnit,
-  formatAsFraction,
   isVolumeUnit,
   UNIT_LABELS,
   type VolumeUnit,
@@ -22,7 +22,7 @@ export interface CookingUnitResult {
   originalAmount: number;
   originalUnit: CookingUnit;
   convertedAmount: number;
-  convertedAmountFractional: string;
+  convertedAmountFractional: string | null;
   convertedUnit: CookingUnit;
   formula: string;
   requiresIngredient: boolean;
@@ -185,7 +185,7 @@ export function convertCookingUnit(input: CookingUnitInput): CalculationResult<C
       originalAmount: amount,
       originalUnit: fromUnit,
       convertedAmount,
-      convertedAmountFractional: formatAsFraction(convertedAmount),
+      convertedAmountFractional: toCookingFraction(convertedAmount, toUnit),
       convertedUnit: toUnit,
       formula,
       requiresIngredient,
