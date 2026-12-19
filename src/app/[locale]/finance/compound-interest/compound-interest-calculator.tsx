@@ -18,6 +18,24 @@ import { useFormatNumber } from "@/lib/format/use-format-number";
 import { CompoundInterestFormSchema } from "@/lib/schemas/finance";
 import { createCalculatorStore } from "@/stores/calculator-store";
 
+const FREQUENCIES = ["annually", "quarterly", "monthly"] as const;
+const TIMINGS = ["end", "beginning"] as const;
+type UiFrequency = (typeof FREQUENCIES)[number];
+type UiTiming = (typeof TIMINGS)[number];
+
+// The URL can carry values the UI has no control for; fall back to the defaults.
+export function normalise(v: CompoundInterestInput) {
+  return {
+    ...v,
+    compoundFrequency: (FREQUENCIES as readonly string[]).includes(v.compoundFrequency)
+      ? (v.compoundFrequency as UiFrequency)
+      : ("monthly" as const),
+    contributionTiming: (TIMINGS as readonly string[]).includes(v.contributionTiming)
+      ? (v.contributionTiming as UiTiming)
+      : ("end" as const),
+  };
+}
+
 const useCompoundInterestStore = createCalculatorStore<
   CompoundInterestInput,
   CompoundInterestResult
@@ -32,10 +50,8 @@ const useCompoundInterestStore = createCalculatorStore<
     monthlyContribution: 200,
     contributionTiming: "end" as const,
   },
-  calculate: calculateCompoundInterest,
+  calculate: (v) => calculateCompoundInterest(normalise(v)),
 });
-
-const FREQUENCIES = ["annually", "quarterly", "monthly"] as const;
 const FREQUENCY_KEY = { annually: "annual", quarterly: "quarterly", monthly: "monthly" } as const;
 
 export function CompoundInterestCalculator() {
@@ -43,8 +59,9 @@ export function CompoundInterestCalculator() {
   const fmt = useFormatNumber();
   const locale = useLocale() as Locale;
   const { currency } = localeFormats[locale];
-  const { values, setValue, result, errors, calculationError } = useCompoundInterestStore();
+  const { values: raw, setValue, result, errors, calculationError } = useCompoundInterestStore();
 
+  const values = normalise(raw);
   const fixed = (n: number) => fmt.value(n);
   const money = (n: number) => fmt.money(n);
 
@@ -127,8 +144,17 @@ export function CompoundInterestCalculator() {
         <SegmentedControl
           aria-label={t("frequency")}
           options={FREQUENCIES.map((f) => ({ value: f, label: t(FREQUENCY_KEY[f]) }))}
-          value={values.compoundFrequency as (typeof FREQUENCIES)[number]}
+          value={values.compoundFrequency}
           onValueChange={(f) => setValue("compoundFrequency", f)}
+        />
+        <SegmentedControl
+          aria-label={t("timing")}
+          options={[
+            { value: "end", label: t("timingEnd") },
+            { value: "beginning", label: t("timingStart") },
+          ]}
+          value={values.contributionTiming}
+          onValueChange={(m) => setValue("contributionTiming", m)}
         />
 
         {result && (

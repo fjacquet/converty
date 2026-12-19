@@ -672,7 +672,10 @@
       "contributions": "Contributions",
       "interest": "Interest",
       "chartTitle": "Growth over time",
-      "yearLabel": "Year {n}"
+      "yearLabel": "Year {n}",
+      "timing": "Contribution timing",
+      "timingEnd": "End of period",
+      "timingStart": "Start of period"
     },
     "loan": {
       "name": "Loan",
