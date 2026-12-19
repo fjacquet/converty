@@ -45,7 +45,7 @@
       "calculationError": "Calcolo impossibile — controllare i dati inseriti"
     },
     "validation": {
-      "required": "Questo campo e obbligatorio",
+      "required": "Questo campo è obbligatorio",
       "invalidNumber": "Inserisci un numero valido",
       "positiveNumber": "Inserisci un numero positivo",
       "invalidDate": "Inserisci una data valida",
@@ -499,7 +499,7 @@
       "metaDescription": "Trova gli orari dell'ora d'oro e dell'ora blu per la tua posizione"
     },
     "cooking-units": {
-      "name": "Unita di Cucina",
+      "name": "Unità di Cucina",
       "description": "Converti tra misure metriche e imperiali con densità degli ingredienti",
       "metaDescription": "Convertitore gratuito di unità di cucina. Converti tazze, cucchiai, cucchiaini in ml, grammi con conversioni basate sulla densità per farina, zucchero e altro."
     },
@@ -3792,8 +3792,8 @@
         "input": "Ingresso",
         "inputDescription": "Inserisci la quantità e seleziona le unità da convertire",
         "amount": "Quantità",
-        "from": "Da Unita",
-        "to": "A Unita",
+        "from": "Da unità",
+        "to": "A unità",
         "volumeMetric": "Volume (Metrico)",
         "volumeImperial": "Volume (Imperiale)",
         "weightMetric": "Peso (Metrico)",
