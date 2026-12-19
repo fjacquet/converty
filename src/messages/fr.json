@@ -3793,7 +3793,7 @@
         "inputDescription": "Entrez la quantité et sélectionnez les unités a convertir",
         "amount": "Quantité",
         "from": "De l'unité",
-        "to": "A l'unité",
+        "to": "À l'unité",
         "volumeMetric": "Volume (Métrique)",
         "volumeImperial": "Volume (Impérial)",
         "weightMetric": "Poids (Métrique)",
