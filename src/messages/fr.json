@@ -3782,7 +3782,32 @@
         "result": "Résultat",
         "forIngredient": "Pour l'ingrédient",
         "conversionSteps": "Étapes de Conversion",
-        "selectIngredientNotice": "Sélectionnez un ingrédient ci-dessus pour convertir entre les unités de volume et de poids"
+        "selectIngredientNotice": "Sélectionnez un ingrédient ci-dessus pour convertir entre les unités de volume et de poids",
+        "mode": {
+          "label": "Type de mesure",
+          "volume": "Volume",
+          "weight": "Poids"
+        },
+        "quantity": "Quantité",
+        "increase": "Augmenter la quantité",
+        "decrease": "Diminuer la quantité",
+        "readable": "soit {value}",
+        "equivalents": "Équivalences",
+        "footnote": "Mesures US d'étiquetage : c. à café 5 ml, c. à soupe 15 ml, tasse 240 ml (21 CFR 101.9).",
+        "unit": {
+          "ml": "ml",
+          "cl": "cl",
+          "dl": "dl",
+          "l": "L",
+          "tsp": "c. à café",
+          "tbsp": "c. à soupe",
+          "cup": "tasse",
+          "fl-oz": "fl oz (US)",
+          "g": "g",
+          "kg": "kg",
+          "oz": "oz",
+          "lb": "lb"
+        }
       },
       "foodCost": {
         "recipeInfo": "Informations sur la recette",

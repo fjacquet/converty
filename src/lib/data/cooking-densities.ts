@@ -37,14 +37,14 @@ export const INGREDIENT_DENSITIES: IngredientDensity[] = [
   { id: "yogurt", name: "Yogurt", density: 1.03, category: "dairy" },
 
   // Fats
-  { id: "lard", name: "Lard", density: 0.92, category: "fat" },
-  { id: "shortening", name: "Shortening", density: 0.91, category: "fat" },
+  { id: "lard", name: "Lard", density: 0.867, category: "fat" },
+  { id: "shortening", name: "Shortening", density: 0.867, category: "fat" },
   { id: "coconut-oil", name: "Coconut oil", density: 0.92, category: "fat" },
 
   // Other common ingredients
-  { id: "cocoa-powder", name: "Cocoa powder", density: 0.42, category: "other" },
+  { id: "cocoa-powder", name: "Cocoa powder", density: 0.364, category: "other" },
   { id: "cornstarch", name: "Cornstarch", density: 0.54, category: "other" },
-  { id: "oats-rolled", name: "Rolled oats", density: 0.38, category: "other" },
+  { id: "oats-rolled", name: "Rolled oats", density: 0.342, category: "other" },
   { id: "rice-uncooked", name: "Rice (uncooked)", density: 0.79, category: "other" },
   { id: "salt-table", name: "Table salt", density: 1.22, category: "other" },
   { id: "baking-powder", name: "Baking powder", density: 0.9, category: "other" },
