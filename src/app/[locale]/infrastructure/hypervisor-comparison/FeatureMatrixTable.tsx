@@ -1,4 +1,5 @@
 import { Check, X } from "lucide-react";
+import { useFormatter } from "next-intl";
 
 interface FeatureMatrixTableProps {
   features: {
@@ -81,6 +82,7 @@ interface FeatureMatrixTableProps {
 }
 
 export function FeatureMatrixTable({ features }: FeatureMatrixTableProps) {
+  const format = useFormatter();
   const hypervisors = features.hypervisors;
 
   const renderBooleanIcon = (value: boolean) => {
@@ -324,7 +326,7 @@ export function FeatureMatrixTable({ features }: FeatureMatrixTableProps) {
               <td className="border p-2 font-medium">Max VMs/Cluster</td>
               {hypervisors.map((h) => (
                 <td key={h.id} className="border p-2">
-                  {h.features.scalability.maxVmsPerCluster.toLocaleString()}
+                  {format.number(h.features.scalability.maxVmsPerCluster)}
                 </td>
               ))}
             </tr>

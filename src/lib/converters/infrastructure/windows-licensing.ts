@@ -74,9 +74,8 @@ export interface WindowsLicensingResult {
 /**
  * Check if pricing data is stale
  */
-function checkPricingStaleness(lastUpdated: string, staleDays: number) {
+function checkPricingStaleness(lastUpdated: string, staleDays: number, now: Date) {
   const updateDate = new Date(lastUpdated);
-  const now = new Date();
   const daysDiff = Math.floor((now.getTime() - updateDate.getTime()) / (1000 * 60 * 60 * 24));
 
   return {
@@ -85,11 +84,28 @@ function checkPricingStaleness(lastUpdated: string, staleDays: number) {
   };
 }
 
+/** Stale-pricing warning for `now`, or undefined. Needs the clock, so the UI calls it after mount. */
+export function getPricingWarning(now: Date): WindowsLicensingResult["pricingWarning"] {
+  const staleness = checkPricingStaleness(licensingData.lastUpdated, licensingData.staleDays, now);
+  if (!staleness.isStale) return undefined;
+  return {
+    lastUpdated: licensingData.lastUpdated,
+    daysOld: staleness.daysOld,
+    warning: licensingData.staleWarning,
+    vendorUrl: licensingData.windowsServer.datacenter.vendorUrl,
+  };
+}
+
+// Explicit locale: steps are English text, and an implicit one differs between build and browser
+const usd = (n: number) => n.toLocaleString("en-US");
+
 /**
- * Calculate Windows Server licensing
+ * Calculate Windows Server licensing.
+ * `now` is optional: without it no staleness warning is produced, so the result does not depend on the clock.
  */
 export function calculateWindowsLicensing(
-  input: WindowsLicensingInput
+  input: WindowsLicensingInput,
+  now?: Date
 ): CalculationResult<WindowsLicensingResult> {
   if (
     input.hostCount <= 0 ||
@@ -143,9 +159,9 @@ export function calculateWindowsLicensing(
   steps.push(
     `Total core packs: ${datacenterCorePacksPerHost} × ${input.hostCount} hosts = ${datacenterTotalCorePacks}`
   );
-  steps.push(`Cost per core pack: $${windowsServer.datacenter.pricePerCorePack.toLocaleString()}`);
+  steps.push(`Cost per core pack: $${usd(windowsServer.datacenter.pricePerCorePack)}`);
   steps.push(
-    `Total cost: ${datacenterTotalCorePacks} × $${windowsServer.datacenter.pricePerCorePack.toLocaleString()} = $${datacenterTotalCost.toLocaleString()}`
+    `Total cost: ${datacenterTotalCorePacks} × $${usd(windowsServer.datacenter.pricePerCorePack)} = $${usd(datacenterTotalCost)}`
   );
   steps.push(`VMs included: Unlimited`);
 
@@ -180,9 +196,9 @@ export function calculateWindowsLicensing(
   steps.push(
     `Total core packs: ${standardLicensesRequired} × ${standardCorePacksPerHost} = ${standardTotalCorePacks}`
   );
-  steps.push(`Cost per core pack: $${windowsServer.standard.pricePerCorePack.toLocaleString()}`);
+  steps.push(`Cost per core pack: $${usd(windowsServer.standard.pricePerCorePack)}`);
   steps.push(
-    `Total cost: ${standardTotalCorePacks} × $${windowsServer.standard.pricePerCorePack.toLocaleString()} = $${standardTotalCost.toLocaleString()}`
+    `Total cost: ${standardTotalCorePacks} × $${usd(windowsServer.standard.pricePerCorePack)} = $${usd(standardTotalCost)}`
   );
   steps.push(
     `VMs included: ${input.vmCount} (${windowsServer.standard.vmsPerLicense} per license)`
@@ -206,17 +222,17 @@ export function calculateWindowsLicensing(
   const breakEvenVms = windowsServer.datacenter.breakEvenVms;
   const currentVmsPerHost = input.vmCount / input.hostCount;
 
-  steps.push(`Datacenter total: $${datacenterTotalCost.toLocaleString()}`);
-  steps.push(`Standard total: $${standardTotalCost.toLocaleString()}`);
+  steps.push(`Datacenter total: $${usd(datacenterTotalCost)}`);
+  steps.push(`Standard total: $${usd(standardTotalCost)}`);
 
   if (recommendation === "datacenter") {
     steps.push(
-      `Savings with Datacenter: $${Math.abs(savings).toLocaleString()} (${Math.abs(savingsPercent).toFixed(1)}%)`
+      `Savings with Datacenter: $${usd(Math.abs(savings))} (${Math.abs(savingsPercent).toFixed(1)}%)`
     );
     steps.push(`✓ RECOMMENDATION: Datacenter Edition`);
   } else {
     steps.push(
-      `Savings with Standard: $${Math.abs(savings).toLocaleString()} (${Math.abs(savingsPercent).toFixed(1)}%)`
+      `Savings with Standard: $${usd(Math.abs(savings))} (${Math.abs(savingsPercent).toFixed(1)}%)`
     );
     steps.push(`✓ RECOMMENDATION: Standard Edition`);
   }
@@ -236,24 +252,12 @@ export function calculateWindowsLicensing(
     steps.push(`Standard Edition is more cost-effective`);
   }
 
-  // Check pricing staleness
-  const staleness = checkPricingStaleness(licensingData.lastUpdated, licensingData.staleDays);
-
-  let pricingWarning:
-    | { lastUpdated: string; daysOld: number; warning: string; vendorUrl: string }
-    | undefined;
-  if (staleness.isStale) {
-    pricingWarning = {
-      lastUpdated: licensingData.lastUpdated,
-      daysOld: staleness.daysOld,
-      warning: licensingData.staleWarning,
-      vendorUrl: windowsServer.datacenter.vendorUrl,
-    };
-
+  const pricingWarning = now ? getPricingWarning(now) : undefined;
+  if (pricingWarning) {
     steps.push(
-      `\n⚠️  WARNING: Pricing data is ${staleness.daysOld} days old (last updated: ${licensingData.lastUpdated})`
+      `\n⚠️  WARNING: Pricing data is ${pricingWarning.daysOld} days old (last updated: ${pricingWarning.lastUpdated})`
     );
-    steps.push(`Please verify current prices at: ${windowsServer.datacenter.vendorUrl}`);
+    steps.push(`Please verify current prices at: ${pricingWarning.vendorUrl}`);
   }
 
   return {
