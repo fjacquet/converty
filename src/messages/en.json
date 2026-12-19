@@ -658,7 +658,21 @@
     "compound-interest": {
       "name": "Compound Interest",
       "description": "Calculate compound interest on investments with regular contributions",
-      "metaDescription": "Calculate compound interest growth over time"
+      "metaDescription": "Calculate compound interest growth over time",
+      "initial": "Initial investment",
+      "monthlyContribution": "Monthly contribution",
+      "rate": "Annual interest rate",
+      "years": "Duration",
+      "yearsUnit": "years",
+      "frequency": "Compounding",
+      "annual": "Annual",
+      "quarterly": "Quarterly",
+      "monthly": "Monthly",
+      "balance": "Final balance",
+      "contributions": "Contributions",
+      "interest": "Interest",
+      "chartTitle": "Growth over time",
+      "yearLabel": "Year {n}"
     },
     "loan": {
       "name": "Loan",

@@ -657,8 +657,22 @@
     },
     "compound-interest": {
       "name": "Zinseszins",
-      "description": "Berechnen Sie Zinseszinsen auf Investitionen mit regelmaessigen Beitraegen",
-      "metaDescription": "Berechnen Sie das Zinseszinswachstum ueber die Zeit"
+      "description": "Berechnen Sie Zinseszinsen auf Investitionen mit regelmäßigen Beiträgen",
+      "metaDescription": "Berechnen Sie das Zinseszinswachstum über die Zeit",
+      "initial": "Anfangskapital",
+      "monthlyContribution": "Monatliche Einzahlung",
+      "rate": "Jährlicher Zinssatz",
+      "years": "Laufzeit",
+      "yearsUnit": "Jahre",
+      "frequency": "Verzinsung",
+      "annual": "Jährlich",
+      "quarterly": "Vierteljährlich",
+      "monthly": "Monatlich",
+      "balance": "Endguthaben",
+      "contributions": "Einzahlungen",
+      "interest": "Zinsen",
+      "chartTitle": "Wachstum über die Zeit",
+      "yearLabel": "Jahr {n}"
     },
     "loan": {
       "name": "Kredit",

@@ -49,7 +49,7 @@ Maths = mathjs, sans facteur maison · Réf. = 2–3 cas sourcés testés sur la
 | finance | auto-loan |   |   |   |   |   |   |   |
 | finance | bond-calculator |   |   |   |   |   |   |   |
 | finance | break-even |   |   |   |   |   |   |   |
-| finance | compound-interest |   |   |   |   |   |   |   |
+| finance | compound-interest | x | x | x | x | x | x | x |
 | finance | credit-card |   |   |   |   |   |   |   |
 | finance | currency |   |   |   |   |   |   |   |
 | finance | debt-payoff |   |   |   |   |   |   |   |

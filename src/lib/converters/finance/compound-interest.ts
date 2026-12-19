@@ -1,3 +1,4 @@
+import { math } from "@/lib/math";
 import type { CalculationResult } from "@/types";
 
 export type CompoundFrequency = "annually" | "semi-annually" | "quarterly" | "monthly" | "daily";
@@ -101,8 +102,8 @@ export function calculateCompoundInterest(
       year,
       principal,
       contributions: totalContributions,
-      interest: balance - principal - totalContributions,
-      balance: Math.round(balance * 100) / 100,
+      interest: math.round(balance - principal - totalContributions, 2),
+      balance: math.round(balance, 2),
     });
   }
 
@@ -112,11 +113,11 @@ export function calculateCompoundInterest(
   return {
     ok: true,
     value: {
-      finalBalance: Math.round(finalBalance * 100) / 100,
+      finalBalance: math.round(finalBalance, 2),
       totalPrincipal: principal,
-      totalContributions: Math.round(totalContributions * 100) / 100,
-      totalInterest: Math.round(totalInterest * 100) / 100,
-      effectiveAnnualRate: Math.round(effectiveAnnualRate * 10000) / 100, // as percentage
+      totalContributions: math.round(totalContributions, 2),
+      totalInterest: math.round(totalInterest, 2),
+      effectiveAnnualRate: math.round(effectiveAnnualRate * 100, 2), // as percentage
       yearlyBreakdown,
     },
   };
