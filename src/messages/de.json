@@ -3782,7 +3782,32 @@
         "result": "Ergebnis",
         "forIngredient": "Für Zutat",
         "conversionSteps": "Umrechnungsschritte",
-        "selectIngredientNotice": "Wahlen Sie oben eine Zutat aus, um zwischen Volumen- und Gewichtseinheiten zu konvertieren"
+        "selectIngredientNotice": "Wahlen Sie oben eine Zutat aus, um zwischen Volumen- und Gewichtseinheiten zu konvertieren",
+        "mode": {
+          "label": "Messart",
+          "volume": "Volumen",
+          "weight": "Gewicht"
+        },
+        "quantity": "Menge",
+        "increase": "Menge erhöhen",
+        "decrease": "Menge verringern",
+        "readable": "also {value}",
+        "equivalents": "Entsprechungen",
+        "footnote": "US-Etikettenmaße: TL 5 ml, EL 15 ml, Tasse 240 ml (21 CFR 101.9).",
+        "unit": {
+          "ml": "ml",
+          "cl": "cl",
+          "dl": "dl",
+          "l": "L",
+          "tsp": "TL",
+          "tbsp": "EL",
+          "cup": "Tasse",
+          "fl-oz": "fl oz (US)",
+          "g": "g",
+          "kg": "kg",
+          "oz": "oz",
+          "lb": "lb"
+        }
       },
       "foodCost": {
         "recipeInfo": "Rezeptinformationen",

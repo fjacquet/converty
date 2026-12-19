@@ -17,7 +17,7 @@ Maths = mathjs, sans facteur maison · Réf. = 2–3 cas sourcés testés sur la
 | chemistry | ph-calculator |   |   |   |   |   |   |   |
 | chemistry | stoichiometry |   |   |   |   |   |   |   |
 | color | rgb |   |   |   |   |   |   |   |
-| cooking | cooking-units |   |   |   |   |   |   |   |
+| cooking | cooking-units | x | x | x | x | x | x | x |
 | cooking | food-cost |   |   |   |   |   |   |   |
 | cooking | nutrition-calculator |   |   |   |   |   |   |   |
 | cooking | recipe-scaler |   |   |   |   |   |   |   |

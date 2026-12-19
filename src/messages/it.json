@@ -3782,7 +3782,32 @@
         "result": "Risultato",
         "forIngredient": "Per ingrediente",
         "conversionSteps": "Passaggi di Conversione",
-        "selectIngredientNotice": "Seleziona un ingrediente sopra per convertire tra unità di volume e peso"
+        "selectIngredientNotice": "Seleziona un ingrediente sopra per convertire tra unità di volume e peso",
+        "mode": {
+          "label": "Tipo di misura",
+          "volume": "Volume",
+          "weight": "Peso"
+        },
+        "quantity": "Quantità",
+        "increase": "Aumenta la quantità",
+        "decrease": "Diminuisci la quantità",
+        "readable": "ovvero {value}",
+        "equivalents": "Equivalenze",
+        "footnote": "Misure USA per l'etichettatura: cucchiaino 5 ml, cucchiaio 15 ml, tazza 240 ml (21 CFR 101.9).",
+        "unit": {
+          "ml": "ml",
+          "cl": "cl",
+          "dl": "dl",
+          "l": "L",
+          "tsp": "cucchiaino",
+          "tbsp": "cucchiaio",
+          "cup": "tazza",
+          "fl-oz": "fl oz (US)",
+          "g": "g",
+          "kg": "kg",
+          "oz": "oz",
+          "lb": "lb"
+        }
       },
       "foodCost": {
         "recipeInfo": "Informazioni sulla ricetta",
