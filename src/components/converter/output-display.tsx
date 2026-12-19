@@ -1,6 +1,7 @@
 "use client";
 
 import { Check, Copy } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -24,16 +25,17 @@ export function OutputDisplay({
   size = "default",
 }: OutputDisplayProps) {
   const [copied, setCopied] = useState(false);
+  const t = useTranslations("common");
 
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(String(value));
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
-      toast.success("Copied to clipboard");
+      toast.success(t("toast.copySuccess"));
     } catch (error) {
       console.error("Failed to copy to clipboard:", error);
-      toast.error("Failed to copy to clipboard");
+      toast.error(t("toast.copyError"));
     }
   };
 
@@ -46,7 +48,7 @@ export function OutputDisplay({
         >
           <span
             className={cn(
-              "font-mono",
+              "tabular-nums",
               size === "default" && "text-lg",
               size === "lg" && "text-2xl font-bold"
             )}
@@ -58,7 +60,7 @@ export function OutputDisplay({
         {copyable && (
           <Button variant="outline" size="icon" onClick={handleCopy} className="shrink-0">
             {copied ? <Check className="h-4 w-4 text-green-500" /> : <Copy className="h-4 w-4" />}
-            <span className="sr-only">Copy value</span>
+            <span className="sr-only">{t("copy")}</span>
           </Button>
         )}
       </div>
