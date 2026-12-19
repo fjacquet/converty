@@ -25,6 +25,16 @@ const toKg = (weight: number, unit: WeightUnit) => math.unit(weight, unit).toNum
 const toMeters = (height: number, unit: HeightUnit) =>
   math.unit(height, unit === "in" ? "inch" : unit).toNumber("m");
 
+/** WHO adult zones on the gauge scale; class II and III share the last zone. Labels live in messages. */
+export const BMI_SCALE = { min: 15, max: 40 } as const;
+export const BMI_ZONES = [
+  { id: "underweight", from: 15, to: 18.5, tone: "warning" },
+  { id: "normal", from: 18.5, to: 25, tone: "good" },
+  { id: "overweight", from: 25, to: 30, tone: "warning" },
+  { id: "obese-1", from: 30, to: 35, tone: "serious" },
+  { id: "obese-23", from: 35, to: 40, tone: "critical" },
+] as const;
+
 function getBMICategory(bmi: number): BMICategory {
   if (bmi < 18.5) return "underweight";
   if (bmi < 25) return "normal";

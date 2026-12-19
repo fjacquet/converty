@@ -6,7 +6,7 @@ import { ArcGauge, activeZone, type GaugeZone } from "@/components/converter/arc
 import { ResultHero } from "@/components/converter/result-hero";
 import { SegmentedControl } from "@/components/converter/segmented-control";
 import { SliderField } from "@/components/converter/slider-field";
-import { calculateBMI } from "@/lib/converters/health/bmi";
+import { BMI_SCALE, BMI_ZONES, calculateBMI } from "@/lib/converters/health/bmi";
 import { useFormatNumber } from "@/lib/format/use-format-number";
 import { math } from "@/lib/math";
 
@@ -18,8 +18,15 @@ const SYSTEMS = {
   imperial: { weightUnit: "lb", heightUnit: "in", weight: [66, 440], height: [39, 87] },
 } as const;
 
-const convert = (v: number, from: string, to: string) =>
-  Math.round(math.unit(v, from === "in" ? "inch" : from).toNumber(to === "in" ? "inch" : to));
+const inch = (u: string) => (u === "in" ? "inch" : u);
+
+/** Converts, rounds to a whole unit, and clamps to the target slider range. */
+export const convertInRange = (
+  v: number,
+  from: string,
+  to: string,
+  [min, max]: readonly number[]
+) => Math.min(max, Math.max(min, Math.round(math.unit(v, inch(from)).toNumber(inch(to)))));
 
 export function BMICalculator() {
   const t = useTranslations("converter.bmi");
@@ -34,8 +41,8 @@ export function BMICalculator() {
 
   function switchSystem(next: System) {
     const to = SYSTEMS[next];
-    setWeight(convert(weight, cfg.weightUnit, to.weightUnit));
-    setHeight(convert(height, cfg.heightUnit, to.heightUnit));
+    setWeight(convertInRange(weight, cfg.weightUnit, to.weightUnit, to.weight));
+    setHeight(convertInRange(height, cfg.heightUnit, to.heightUnit, to.height));
     setSystem(next);
   }
 
@@ -49,43 +56,19 @@ export function BMICalculator() {
   const { bmi, healthyWeightRange: range, weightToHealthy } = calc.value;
 
   const n = (v: number) => fmt.value(v);
-  const zones: GaugeZone[] = [
-    {
-      from: 15,
-      to: 18.5,
-      tone: "warning",
-      label: tr("underweight"),
-      range: t("rangeBelow", { to: n(18.5) }),
-    },
-    {
-      from: 18.5,
-      to: 25,
-      tone: "good",
-      label: tr("normal"),
-      range: t("rangeBetween", { from: n(18.5), to: n(24.9) }),
-    },
-    {
-      from: 25,
-      to: 30,
-      tone: "warning",
-      label: tr("overweight"),
-      range: t("rangeBetween", { from: n(25), to: n(29.9) }),
-    },
-    {
-      from: 30,
-      to: 35,
-      tone: "serious",
-      label: tr("obese-1"),
-      range: t("rangeBetween", { from: n(30), to: n(34.9) }),
-    },
-    {
-      from: 35,
-      to: 40,
-      tone: "critical",
-      label: t("obese23"),
-      range: t("rangeFrom", { from: n(35) }),
-    },
-  ];
+  const lastIdx = BMI_ZONES.length - 1;
+  const zones: GaugeZone[] = BMI_ZONES.map((z, i) => ({
+    from: z.from,
+    to: z.to,
+    tone: z.tone,
+    label: z.id === "obese-23" ? t("obese23") : tr(z.id),
+    range:
+      i === 0
+        ? t("rangeBelow", { to: n(z.to) })
+        : i === lastIdx
+          ? t("rangeFrom", { from: n(z.from) })
+          : t("rangeBetween", { from: n(z.from), to: n(Math.round((z.to - 0.1) * 10) / 10) }),
+  }));
   // Same unrounded number as the hero and the gauge, so label and display cannot disagree.
   const zone = activeZone(bmi, zones);
   const shown = n(bmi);
@@ -129,8 +112,8 @@ export function BMICalculator() {
         onValueChange={setHeight}
       />
       <ArcGauge
-        min={15}
-        max={40}
+        min={BMI_SCALE.min}
+        max={BMI_SCALE.max}
         value={bmi}
         valueLabel={shown}
         zones={zones}
