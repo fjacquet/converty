@@ -139,3 +139,12 @@ describe("convertCookingUnit - metric results are never fractions", () => {
     expect(r.ok && r.value.convertedAmountFractional).toBeNull();
   });
 });
+
+describe("convertCookingUnit - readable suggestion", () => {
+  it("1 ml → l suggests 1 ml; 1 cup → tbsp suggests nothing", () => {
+    const a = convertCookingUnit({ amount: 1, fromUnit: "ml", toUnit: "l" });
+    expect(a.ok && a.value.readable).toEqual({ value: expect.closeTo(1, 9), unit: "ml" });
+    const b = convertCookingUnit({ amount: 1, fromUnit: "cup", toUnit: "tbsp" });
+    expect(b.ok && b.value.readable).toBeNull();
+  });
+});

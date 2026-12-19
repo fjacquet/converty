@@ -2,6 +2,7 @@
 
 import { getIngredientDensity, INGREDIENT_DENSITIES } from "@/lib/data/cooking-densities";
 import { toCookingFraction } from "@/lib/format/cooking-fraction";
+import { toReadableUnit, UNIT_FAMILIES } from "@/lib/format/readable-unit";
 import type { CalculationResult } from "@/types";
 import {
   type CookingUnit,
@@ -23,6 +24,7 @@ export interface CookingUnitResult {
   originalUnit: CookingUnit;
   convertedAmount: number;
   convertedAmountFractional: string | null;
+  readable: { value: number; unit: string } | null;
   convertedUnit: CookingUnit;
   formula: string;
   requiresIngredient: boolean;
@@ -74,6 +76,18 @@ function convertToGrams(amount: number, unit: WeightUnit): number {
  */
 function convertFromGrams(grams: number, unit: WeightUnit): number {
   return grams / WEIGHT_TO_G[unit];
+}
+
+const READABLE_FAMILY: Partial<Record<CookingUnit, "volume" | "mass">> = {
+  ml: "volume",
+  l: "volume",
+  g: "mass",
+  kg: "mass",
+};
+
+function readableFor(amount: number, unit: CookingUnit) {
+  const family = READABLE_FAMILY[unit];
+  return family ? toReadableUnit(amount, unit, UNIT_FAMILIES[family]) : null;
 }
 
 /**
@@ -186,6 +200,7 @@ export function convertCookingUnit(input: CookingUnitInput): CalculationResult<C
       originalUnit: fromUnit,
       convertedAmount,
       convertedAmountFractional: toCookingFraction(convertedAmount, toUnit),
+      readable: readableFor(convertedAmount, toUnit),
       convertedUnit: toUnit,
       formula,
       requiresIngredient,
