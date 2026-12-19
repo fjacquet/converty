@@ -16,12 +16,12 @@
     "close": "Schliessen",
     "copy": "Kopieren",
     "copied": "Kopiert!",
-    "reset": "Zuruecksetzen",
+    "reset": "Zurücksetzen",
     "calculate": "Berechnen",
     "every": "Alle",
     "or": "oder",
-    "clear": "Loeschen",
-    "selectLanguage": "Sprache waehlen",
+    "clear": "Löschen",
+    "selectLanguage": "Sprache wählen",
     "footer": {
       "builtWith": "Erstellt mit Next.js und Tailwind CSS",
       "copyright": "Alle Rechte vorbehalten"
@@ -46,16 +46,16 @@
     },
     "validation": {
       "required": "Dieses Feld ist erforderlich",
-      "invalidNumber": "Bitte geben Sie eine gueltige Zahl ein",
+      "invalidNumber": "Bitte geben Sie eine gültige Zahl ein",
       "positiveNumber": "Bitte geben Sie eine positive Zahl ein",
-      "invalidDate": "Bitte geben Sie ein gueltiges Datum ein",
+      "invalidDate": "Bitte geben Sie ein gültiges Datum ein",
       "endDateAfterStart": "Das Enddatum muss nach dem Startdatum liegen",
-      "invalidUrl": "Bitte geben Sie eine gueltige URL ein",
+      "invalidUrl": "Bitte geben Sie eine gültige URL ein",
       "outOfRange": "Geben Sie einen Wert zwischen {min} und {max} ein"
     },
     "metadata": {
       "titleSuffix": "Converty",
-      "defaultDescription": "Kostenlose Online-Rechner und Konverter fuer den taeglichen Bedarf"
+      "defaultDescription": "Kostenlose Online-Rechner und Konverter für den täglichen Bedarf"
     },
     "menu": "Menü",
     "chart": "Diagramm",
@@ -501,7 +501,7 @@
     "cooking-units": {
       "name": "Kocheinheiten",
       "description": "Konvertieren zwischen metrischen und imperialen Kochmassen mit Zutatendichten",
-      "metaDescription": "Kostenloser Kocheinheitenumrechner. Konvertieren Sie Tassen, Esslöffel, Teelöffel in ml, Gramm mit dichteabhangigen Umrechnungen fuer Mehl, Zucker und mehr."
+      "metaDescription": "Kostenloser Kocheinheitenumrechner. Konvertieren Sie Tassen, Esslöffel, Teelöffel in ml, Gramm mit dichteabhängigen Umrechnungen für Mehl, Zucker und mehr."
     },
     "exchange-rate": {
       "name": "Wechselkurs",
@@ -1446,9 +1446,9 @@
       "age": "Alter",
       "weight": "Gewicht (kg)",
       "weightSimple": "Gewicht",
-      "heightSimple": "Groesse",
+      "heightSimple": "Größe",
       "enterWeight": "Gewicht eingeben",
-      "enterHeight": "Groesse eingeben",
+      "enterHeight": "Größe eingeben",
       "neck": "Halsumfang (cm)",
       "waist": "Taillenumfang (cm)",
       "hip": "Hueftumfang (cm)",
@@ -3799,11 +3799,11 @@
         "weightMetric": "Gewicht (Metrisch)",
         "weightImperial": "Gewicht (Imperial)",
         "ingredient": "Zutat",
-        "selectIngredient": "Wahlen Sie eine Zutat...",
+        "selectIngredient": "Wählen Sie eine Zutat...",
         "ingredientHint": "Erforderlich für Volumen-Gewicht-Umrechnungen aufgrund unterschiedlicher Zutatendichten",
         "ingredientCategories": {
           "flour": "Mehle",
-          "sugar": "Zucker und Sussstoffe",
+          "sugar": "Zucker und Süßstoffe",
           "liquid": "Flüssigkeiten",
           "dairy": "Milchprodukte",
           "fat": "Fette und Öle",
@@ -3812,7 +3812,7 @@
         "result": "Ergebnis",
         "forIngredient": "Für Zutat",
         "conversionSteps": "Umrechnungsschritte",
-        "selectIngredientNotice": "Wahlen Sie oben eine Zutat aus, um zwischen Volumen- und Gewichtseinheiten zu konvertieren",
+        "selectIngredientNotice": "Wählen Sie oben eine Zutat aus, um zwischen Volumen- und Gewichtseinheiten zu konvertieren",
         "mode": {
           "label": "Messart",
           "volume": "Volumen",
@@ -3821,7 +3821,7 @@
         "quantity": "Menge",
         "increase": "Menge erhöhen",
         "decrease": "Menge verringern",
-        "readable": "also {value}",
+        "readable": "auch {value}",
         "equivalents": "Entsprechungen",
         "footnote": "US-Etikettenmaße: TL 5 ml, EL 15 ml, Tasse 240 ml (21 CFR 101.9).",
         "unit": {
