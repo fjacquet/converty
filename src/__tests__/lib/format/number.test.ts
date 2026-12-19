@@ -1,0 +1,33 @@
+import { describe, expect, it } from "vitest";
+import { formatMoney, formatValue } from "@/lib/format/number";
+
+// Expected strings: Intl/CLDR output (Node 26 ICU) for the Swiss locales.
+describe("formatValue", () => {
+  it.each([
+    ["fr-CH", 1234.5, "1'234,5"],
+    ["de-CH", 1234.5, "1'234.5"],
+    ["it-CH", 1234.5, "1234.5"],
+    ["fr-CH", 0.001, "0,001"],
+    ["de-CH", 0.001234567, "0.001235"],
+    ["de-CH", 12345678.91, "12'345'678.91"],
+    ["de-CH", 10.000000000000002, "10"],
+    ["de-CH", -3.5, "-3.5"],
+  ])("formatValue %s %d", (l, v, s) => expect(formatValue(v, l)).toBe(s));
+
+  it("unit with nbsp", () =>
+    expect(formatValue(0.001, "fr-CH", { unit: "L" })).toBe("0,001\u00a0L"));
+
+  it.each([Number.NaN, Number.POSITIVE_INFINITY, -0])("non-displayable %d", (v) =>
+    expect(formatValue(v, "fr-CH")).toBe("—")
+  );
+
+  it("tiny non-zero never 0", () => expect(formatValue(1e-9, "de-CH")).not.toMatch(/^0$/));
+  it("huge values go scientific", () => expect(formatValue(1e15, "de-CH")).toMatch(/E15$/));
+});
+
+describe("formatMoney", () => {
+  it("money", () => {
+    expect(formatMoney(1234.5, "fr-CH", "CHF")).toBe("1'234.50\u00a0CHF");
+    expect(formatMoney(1234.5, "de-CH", "CHF")).toBe("CHF\u00a01'234.50");
+  });
+});
