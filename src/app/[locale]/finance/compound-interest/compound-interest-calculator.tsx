@@ -7,7 +7,6 @@ import { ResultHero } from "@/components/converter/result-hero";
 import { SegmentedControl } from "@/components/converter/segmented-control";
 import { SliderField } from "@/components/converter/slider-field";
 import { TimeSeriesChart } from "@/components/converter/time-series-chart";
-import { Card, CardContent } from "@/components/ui/card";
 import { type Locale, localeFormats } from "@/i18n/config";
 import {
   type CompoundFrequency,
@@ -25,7 +24,7 @@ type UiFrequency = (typeof FREQUENCIES)[number];
 type UiTiming = (typeof TIMINGS)[number];
 
 // The URL can carry values the UI has no control for; fall back to the defaults.
-export function normalise(v: CompoundInterestInput) {
+function normalise(v: CompoundInterestInput) {
   return {
     ...v,
     compoundFrequency: (FREQUENCIES as readonly string[]).includes(v.compoundFrequency)
@@ -51,46 +50,19 @@ const useCompoundInterestStore = createCalculatorStore<
     monthlyContribution: 200,
     contributionTiming: "end" as const,
   },
+  normalise,
   calculate: calculateCompoundInterest,
 });
-
-// Normalise before validation: URL values read at creation and every later write, so the
-// stored state is always valid and the unchanged z.enum never rejects a hidden value.
-{
-  const { setValue, setValues } = useCompoundInterestStore.getState();
-  useCompoundInterestStore.setState((s) => ({ values: normalise(s.values) }));
-  useCompoundInterestStore.setState({
-    setValue: (key, value) => {
-      const next = normalise({ ...useCompoundInterestStore.getState().values, [key]: value });
-      setValue(key, next[key]);
-    },
-    setValues: (v) => setValues(normalise(v)),
-  });
-}
 
 const FREQUENCY_KEY = { annually: "annual", quarterly: "quarterly", monthly: "monthly" } as const;
 
 export function CompoundInterestCalculator() {
-  const t = useTranslations("converter.compound-interest");
+  const t = useTranslations("calculator.finance.compoundInterest");
   const fmt = useFormatNumber();
   const locale = useLocale() as Locale;
   const { currency } = localeFormats[locale];
-  const {
-    values: raw,
-    setValue,
-    result: stored,
-    errors,
-    calculationError,
-  } = useCompoundInterestStore();
+  const { values, setValue, result, errors, calculationError } = useCompoundInterestStore();
   useUrlHydration(useCompoundInterestStore);
-
-  const values = normalise(raw);
-  // The store only computes after a write; derive the first-render result from the same values.
-  const fresh =
-    stored || calculationError || !CompoundInterestFormSchema.safeParse(values).success
-      ? null
-      : calculateCompoundInterest(values);
-  const result = stored ?? (fresh?.ok ? fresh.value : null);
   const fixed = (n: number) => fmt.value(n);
   const money = (n: number) => fmt.money(n);
 
@@ -102,103 +74,101 @@ export function CompoundInterestCalculator() {
   }));
 
   return (
-    <Card>
-      <CardContent className="space-y-4 p-3 md:p-4">
+    <div className="space-y-4">
+      <ResultHero label={t("balance")} value={result ? money(result.finalBalance) : "—"}>
         {result && (
-          <ResultHero label={t("balance")} value={money(result.finalBalance)}>
-            <BreakdownBar
-              parts={[
-                { label: t("contributions"), value: invested },
-                { label: t("interest"), value: result.totalInterest },
-              ]}
-              format={money}
-            />
-          </ResultHero>
-        )}
-
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-          <NumberField
-            id="principal"
-            label={t("initial")}
-            unit={currency}
-            min={0}
-            value={values.principal}
-            onCommit={(n) => setValue("principal", n)}
-            error={errors.principal}
-            inputClassName="text-left"
-          />
-          <NumberField
-            id="monthlyContribution"
-            label={t("monthlyContribution")}
-            unit={currency}
-            min={0}
-            value={values.monthlyContribution}
-            onCommit={(n) => setValue("monthlyContribution", n)}
-            error={errors.monthlyContribution}
-            inputClassName="text-left"
-          />
-        </div>
-
-        <SliderField
-          id="interestRate"
-          label={t("rate")}
-          unit="%"
-          value={values.interestRate}
-          min={0}
-          max={15}
-          step={0.1}
-          formatValue={fixed}
-          onValueChange={(n) => setValue("interestRate", n)}
-        />
-        <SliderField
-          id="years"
-          label={t("years")}
-          unit={t("yearsUnit")}
-          value={values.years}
-          min={1}
-          max={50}
-          formatValue={fixed}
-          onValueChange={(n) => setValue("years", Math.round(n))}
-        />
-
-        <SegmentedControl
-          aria-label={t("frequency")}
-          options={FREQUENCIES.map((f) => ({ value: f, label: t(FREQUENCY_KEY[f]) }))}
-          value={values.compoundFrequency}
-          onValueChange={(f) => setValue("compoundFrequency", f)}
-        />
-        <SegmentedControl
-          aria-label={t("timing")}
-          options={[
-            { value: "end", label: t("timingEnd") },
-            { value: "beginning", label: t("timingStart") },
-          ]}
-          value={values.contributionTiming}
-          onValueChange={(m) => setValue("contributionTiming", m)}
-        />
-
-        {result && (
-          <TimeSeriesChart
-            title={t("chartTitle")}
-            data={data}
-            xKey="year"
-            stacked
-            series={[
-              { key: "contributions", label: t("contributions"), color: "series-1" },
-              { key: "interest", label: t("interest"), color: "series-2" },
+          <BreakdownBar
+            parts={[
+              { label: t("contributions"), value: invested },
+              { label: t("interest"), value: result.totalInterest },
             ]}
-            formatValue={money}
-            formatTick={fmt.compact}
-            formatX={(y) => t("yearLabel", { n: y })}
+            format={money}
           />
         )}
+      </ResultHero>
 
-        {calculationError && (
-          <p role="alert" className="text-sm text-destructive">
-            {calculationError}
-          </p>
-        )}
-      </CardContent>
-    </Card>
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+        <NumberField
+          id="principal"
+          label={t("initial")}
+          unit={currency}
+          min={0}
+          value={values.principal}
+          onCommit={(n) => setValue("principal", n)}
+          error={errors.principal}
+          inputClassName="text-left"
+        />
+        <NumberField
+          id="monthlyContribution"
+          label={t("monthlyContribution")}
+          unit={currency}
+          min={0}
+          value={values.monthlyContribution}
+          onCommit={(n) => setValue("monthlyContribution", n)}
+          error={errors.monthlyContribution}
+          inputClassName="text-left"
+        />
+      </div>
+
+      <SliderField
+        id="interestRate"
+        label={t("rate")}
+        unit="%"
+        value={values.interestRate}
+        min={0}
+        max={15}
+        step={0.1}
+        formatValue={fixed}
+        onValueChange={(n) => setValue("interestRate", n)}
+      />
+      <SliderField
+        id="years"
+        label={t("years")}
+        unit={t("yearsUnit")}
+        value={values.years}
+        min={1}
+        max={50}
+        formatValue={fixed}
+        onValueChange={(n) => setValue("years", Math.round(n))}
+      />
+
+      <SegmentedControl
+        aria-label={t("frequency")}
+        options={FREQUENCIES.map((f) => ({ value: f, label: t(FREQUENCY_KEY[f]) }))}
+        value={values.compoundFrequency}
+        onValueChange={(f) => setValue("compoundFrequency", f)}
+      />
+      <SegmentedControl
+        aria-label={t("timing")}
+        options={[
+          { value: "end", label: t("timingEnd") },
+          { value: "beginning", label: t("timingStart") },
+        ]}
+        value={values.contributionTiming}
+        onValueChange={(m) => setValue("contributionTiming", m)}
+      />
+
+      {result && (
+        <TimeSeriesChart
+          title={t("chartTitle")}
+          data={data}
+          xKey="year"
+          stacked
+          series={[
+            { key: "contributions", label: t("contributions"), color: "series-1" },
+            { key: "interest", label: t("interest"), color: "series-2" },
+          ]}
+          formatValue={money}
+          formatTick={fmt.compact}
+          formatX={(y) => t("yearLabel", { n: y })}
+        />
+      )}
+
+      {calculationError && (
+        <p role="alert" className="text-sm text-destructive">
+          {calculationError}
+        </p>
+      )}
+    </div>
   );
 }

@@ -218,20 +218,7 @@
     "bmi": {
       "name": "BMI",
       "description": "Calcola il tuo Indice di Massa Corporea e la categoria di salute",
-      "metaDescription": "Calcola il tuo Indice di Massa Corporea (BMI) e comprendi la tua categoria di salute",
-      "metric": "kg · cm",
-      "imperial": "lb · in",
-      "system": "Sistema di unità",
-      "rangeBelow": "< {to}",
-      "rangeBetween": "{from} – {to}",
-      "rangeFrom": "≥ {from}",
-      "obese23": "Obesità classe II e III",
-      "gaugeTitle": "IMC",
-      "source": "Zone: classificazione OMS per gli adulti.",
-      "healthyTitle": "Peso sano",
-      "healthyFormula": "18.5 × h² a 25 × h² (h in metri)",
-      "toGain": "Aumentare {value} per raggiungere 18.5",
-      "toLose": "Perdere {value} per scendere sotto 25"
+      "metaDescription": "Calcola il tuo Indice di Massa Corporea (BMI) e comprendi la tua categoria di salute"
     },
     "corpulence": {
       "name": "Corpulenza",
@@ -675,24 +662,7 @@
     "compound-interest": {
       "name": "Interesse Composto",
       "description": "Calcola l'interesse composto sugli investimenti con contributi regolari",
-      "metaDescription": "Calcola la crescita dell'interesse composto nel tempo",
-      "initial": "Capitale iniziale",
-      "monthlyContribution": "Versamento mensile",
-      "rate": "Tasso d'interesse annuo",
-      "years": "Durata",
-      "yearsUnit": "anni",
-      "frequency": "Capitalizzazione",
-      "annual": "Annuale",
-      "quarterly": "Trimestrale",
-      "monthly": "Mensile",
-      "balance": "Saldo finale",
-      "contributions": "Versamenti",
-      "interest": "Interessi",
-      "chartTitle": "Crescita nel tempo",
-      "yearLabel": "Anno {n}",
-      "timing": "Momento del versamento",
-      "timingEnd": "Fine periodo",
-      "timingStart": "Inizio periodo"
+      "metaDescription": "Calcola la crescita dell'interesse composto nel tempo"
     },
     "loan": {
       "name": "Prestito",
@@ -2811,6 +2781,25 @@
         "NZD": "Dollaro neozelandese",
         "ZAR": "Rand sudafricano",
         "RUB": "Rublo russo"
+      },
+      "compoundInterest": {
+        "initial": "Capitale iniziale",
+        "monthlyContribution": "Versamento mensile",
+        "rate": "Tasso d'interesse annuo",
+        "years": "Durata",
+        "yearsUnit": "anni",
+        "frequency": "Capitalizzazione",
+        "annual": "Annuale",
+        "quarterly": "Trimestrale",
+        "monthly": "Mensile",
+        "balance": "Saldo finale",
+        "contributions": "Versamenti",
+        "interest": "Interessi",
+        "chartTitle": "Crescita nel tempo",
+        "yearLabel": "Anno {n}",
+        "timing": "Momento del versamento",
+        "timingEnd": "Fine periodo",
+        "timingStart": "Inizio periodo"
       }
     },
     "math": {
@@ -3792,16 +3781,9 @@
       }
     },
     "cooking": {
-      "units": {
-        "input": "Ingresso",
-        "inputDescription": "Inserisci la quantità e seleziona le unità da convertire",
-        "amount": "Quantità",
+      "cookingUnits": {
         "from": "Da unità",
         "to": "A unità",
-        "volumeMetric": "Volume (Metrico)",
-        "volumeImperial": "Volume (Imperiale)",
-        "weightMetric": "Peso (Metrico)",
-        "weightImperial": "Peso (Imperiale)",
         "ingredient": "Ingrediente",
         "selectIngredient": "Seleziona un ingrediente...",
         "ingredientHint": "Richiesto per le conversioni volume-peso a causa delle diverse densità degli ingredienti",
@@ -3815,7 +3797,6 @@
         },
         "result": "Risultato",
         "forIngredient": "Per ingrediente",
-        "conversionSteps": "Passaggi di Conversione",
         "selectIngredientNotice": "Seleziona un ingrediente sopra per convertire tra unità di volume e peso",
         "mode": {
           "label": "Tipo di misura",
@@ -4153,6 +4134,21 @@
           "beforeMeals": "Bevi un bicchiere d'acqua prima dei pasti",
           "urineColor": "Controlla il colore delle urine - giallo chiaro indica buona idratazione"
         }
+      },
+      "bmi": {
+        "metric": "kg · cm",
+        "imperial": "lb · in",
+        "system": "Sistema di unità",
+        "rangeBelow": "< {to}",
+        "rangeBetween": "{from} – {to}",
+        "rangeFrom": "≥ {from}",
+        "obese23": "Obesità classe II e III",
+        "gaugeTitle": "IMC",
+        "source": "Zone: classificazione OMS per gli adulti.",
+        "healthyTitle": "Peso sano",
+        "healthyFormula": "18.5 × h² a 25 × h² (h in metri)",
+        "toGain": "Aumentare {value} per raggiungere 18.5",
+        "toLose": "Perdere {value} per scendere sotto 25"
       }
     },
     "datetime": {
