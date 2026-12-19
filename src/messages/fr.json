@@ -5104,5 +5104,11 @@
         "findM2": "Calculer la concentration finale après dilution"
       }
     }
+  },
+  "pwa": {
+    "install": {
+      "title": "Installer Converty",
+      "iosHint": "Touchez <icon></icon> puis « Sur l’écran d’accueil »"
+    }
   }
 }

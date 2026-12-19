@@ -5103,5 +5103,11 @@
         }
       }
     }
+  },
+  "pwa": {
+    "install": {
+      "title": "Installa Converty",
+      "iosHint": "Tocca <icon></icon>, poi “Aggiungi alla schermata Home”"
+    }
   }
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { Download, Share } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { Button } from "./button";
 
@@ -53,6 +54,7 @@ interface BeforeInstallPromptEvent extends Event {
  * ```
  */
 export function InstallPrompt() {
+  const t = useTranslations("pwa.install");
   // Chrome/Edge install prompt event (null on iOS)
   const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   // iOS device detection
@@ -116,11 +118,9 @@ export function InstallPrompt() {
           <div className="flex items-start gap-3">
             <Share className="mt-0.5 h-5 w-5 flex-shrink-0 text-blue-600 dark:text-blue-400" />
             <div className="flex-1">
-              <p className="text-sm font-medium text-blue-900 dark:text-blue-100">
-                Install Converty
-              </p>
+              <p className="text-sm font-medium text-blue-900 dark:text-blue-100">{t("title")}</p>
               <p className="mt-1 text-xs text-blue-700 dark:text-blue-300">
-                Tap <Share className="inline h-3 w-3" /> then "Add to Home Screen"
+                {t.rich("iosHint", { icon: () => <Share className="inline h-3 w-3" /> })}
               </p>
             </div>
           </div>
@@ -135,7 +135,7 @@ export function InstallPrompt() {
       <div className="fixed bottom-4 right-4 z-50">
         <Button onClick={handleInstallClick} size="lg" className="shadow-lg">
           <Download className="mr-2 h-5 w-5" />
-          Install Converty
+          {t("title")}
         </Button>
       </div>
     );
