@@ -15,8 +15,8 @@
     "error": "Erreur",
     "close": "Fermer",
     "copy": "Copier",
-    "copied": "Copie !",
-    "reset": "Reinitialiser",
+    "copied": "Copié !",
+    "reset": "Réinitialiser",
     "calculate": "Calculer",
     "every": "Tous les",
     "or": "ou",
@@ -50,12 +50,19 @@
       "positiveNumber": "Veuillez entrer un nombre positif",
       "invalidDate": "Veuillez entrer une date valide",
       "endDateAfterStart": "La date de fin doit être après la date de début",
-      "invalidUrl": "Veuillez entrer une URL valide"
+      "invalidUrl": "Veuillez entrer une URL valide",
+      "outOfRange": "Saisissez une valeur entre {min} et {max}"
     },
     "metadata": {
       "titleSuffix": "Converty",
       "defaultDescription": "Calculatrices et convertisseurs en ligne gratuits pour vos besoins quotidiens"
-    }
+    },
+    "menu": "Menu",
+    "chart": "Graphique",
+    "table": "Tableau",
+    "swapUnits": "Inverser les unités",
+    "about": "À propos : {title}",
+    "theme": "Thème"
   },
   "nav": {
     "color": {

@@ -50,12 +50,19 @@
       "positiveNumber": "Please enter a positive number",
       "invalidDate": "Please enter a valid date",
       "endDateAfterStart": "End date must be after start date",
-      "invalidUrl": "Please enter a valid URL"
+      "invalidUrl": "Please enter a valid URL",
+      "outOfRange": "Enter a value between {min} and {max}"
     },
     "metadata": {
       "titleSuffix": "Converty",
       "defaultDescription": "Free online calculators and converters for everyday needs"
-    }
+    },
+    "menu": "Menu",
+    "chart": "Chart",
+    "table": "Table",
+    "swapUnits": "Swap units",
+    "about": "About {title}",
+    "theme": "Theme"
   },
   "nav": {
     "color": {

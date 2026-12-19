@@ -1,25 +1,35 @@
 @import "tailwindcss";
 
 @theme {
-  --color-background: hsl(0 0% 100%);
-  --color-foreground: hsl(222.2 84% 4.9%);
-  --color-card: hsl(0 0% 100%);
-  --color-card-foreground: hsl(222.2 84% 4.9%);
-  --color-popover: hsl(0 0% 100%);
-  --color-popover-foreground: hsl(222.2 84% 4.9%);
-  --color-primary: hsl(221.2 83.2% 53.3%);
-  --color-primary-foreground: hsl(210 40% 98%);
-  --color-secondary: hsl(210 40% 96.1%);
-  --color-secondary-foreground: hsl(222.2 47.4% 11.2%);
-  --color-muted: hsl(210 40% 96.1%);
-  --color-muted-foreground: hsl(215.4 16.3% 46.9%);
-  --color-accent: hsl(210 40% 96.1%);
-  --color-accent-foreground: hsl(222.2 47.4% 11.2%);
-  --color-destructive: hsl(0 84.2% 60.2%);
-  --color-destructive-foreground: hsl(210 40% 98%);
-  --color-border: hsl(214.3 31.8% 91.4%);
-  --color-input: hsl(214.3 31.8% 91.4%);
-  --color-ring: hsl(221.2 83.2% 53.3%);
+  --color-background: oklch(0.975 0.005 258.3);
+  --color-foreground: oklch(0.212 0.013 258.4);
+  --color-card-foreground: oklch(0.212 0.013 258.4);
+  --color-popover-foreground: oklch(0.212 0.013 258.4);
+  --color-secondary-foreground: oklch(0.212 0.013 258.4);
+  --color-accent-foreground: oklch(0.212 0.013 258.4);
+  --color-card: oklch(1 0 0);
+  --color-popover: oklch(1 0 0);
+  --color-primary: oklch(0.553 0.176 256.9);
+  --color-ring: oklch(0.553 0.176 256.9);
+  --color-primary-foreground: oklch(1 0 0);
+  --color-muted: oklch(0.957 0.006 255.5);
+  --color-secondary: oklch(0.957 0.006 255.5);
+  --color-accent: oklch(0.957 0.006 255.5);
+  --color-muted-foreground: oklch(0.497 0.026 260.7);
+  --color-border: oklch(0.927 0.010 261.8);
+  --color-input: oklch(0.889 0.014 258.3);
+  --color-destructive: oklch(0.539 0.194 26.7);
+  --color-destructive-foreground: oklch(1 0 0);
+  --color-header: oklch(0.212 0.013 258.4);
+  --color-header-foreground: oklch(0.975 0.005 258.3);
+  --color-header-field: oklch(0.308 0.020 260.6);
+  --color-header-field-foreground: oklch(0.843 0.016 257.2);
+  --color-series-1: #257de0;
+  --color-series-2: #f47230;
+  --color-status-good: #0aac23;
+  --color-status-warning: #fbb315;
+  --color-status-serious: #f18a59;
+  --color-status-critical: #dc3c3d;
   --radius: 0.5rem;
   --radius-lg: var(--radius);
   --radius-md: calc(var(--radius) - 2px);
@@ -27,25 +37,31 @@
 }
 
 .dark {
-  --color-background: hsl(222.2 84% 4.9%);
-  --color-foreground: hsl(210 40% 98%);
-  --color-card: hsl(222.2 84% 4.9%);
-  --color-card-foreground: hsl(210 40% 98%);
-  --color-popover: hsl(222.2 84% 4.9%);
-  --color-popover-foreground: hsl(210 40% 98%);
-  --color-primary: hsl(217.2 91.2% 59.8%);
-  --color-primary-foreground: hsl(222.2 47.4% 11.2%);
-  --color-secondary: hsl(217.2 32.6% 17.5%);
-  --color-secondary-foreground: hsl(210 40% 98%);
-  --color-muted: hsl(217.2 32.6% 17.5%);
-  --color-muted-foreground: hsl(215 20.2% 65.1%);
-  --color-accent: hsl(217.2 32.6% 17.5%);
-  --color-accent-foreground: hsl(210 40% 98%);
-  --color-destructive: hsl(0 62.8% 30.6%);
-  --color-destructive-foreground: hsl(210 40% 98%);
-  --color-border: hsl(217.2 32.6% 17.5%);
-  --color-input: hsl(217.2 32.6% 17.5%);
-  --color-ring: hsl(224.3 76.3% 48%);
+  --color-background: oklch(0.187 0.011 268.1);
+  --color-foreground: oklch(0.957 0.006 255.5);
+  --color-card-foreground: oklch(0.957 0.006 255.5);
+  --color-popover-foreground: oklch(0.957 0.006 255.5);
+  --color-secondary-foreground: oklch(0.957 0.006 255.5);
+  --color-accent-foreground: oklch(0.957 0.006 255.5);
+  --color-card: oklch(0.222 0.010 268.2);
+  --color-popover: oklch(0.222 0.010 268.2);
+  --color-primary: oklch(0.661 0.157 255.9);
+  --color-ring: oklch(0.661 0.157 255.9);
+  --color-primary-foreground: oklch(0.183 0.031 263.4);
+  --color-muted: oklch(0.268 0.014 261.7);
+  --color-secondary: oklch(0.268 0.014 261.7);
+  --color-accent: oklch(0.268 0.014 261.7);
+  --color-muted-foreground: oklch(0.739 0.021 260.2);
+  --color-border: oklch(0.305 0.016 264.3);
+  --color-input: oklch(0.367 0.017 262.3);
+  --color-destructive: oklch(0.676 0.176 24.2);
+  --color-destructive-foreground: oklch(0.183 0.031 263.4);
+  --color-header: oklch(0.158 0.007 258.4);
+  --color-header-foreground: oklch(0.975 0.005 258.3);
+  --color-header-field: oklch(0.268 0.014 261.7);
+  --color-header-field-foreground: oklch(0.843 0.016 257.2);
+  --color-series-1: #338ced;
+  --color-series-2: #e76624;
 }
 
 * {
@@ -55,4 +71,13 @@
 body {
   background-color: var(--color-background);
   color: var(--color-foreground);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
