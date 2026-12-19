@@ -1,3 +1,6 @@
+"use client";
+
+import { useFormatNumber } from "@/lib/format/use-format-number";
 import { TONE_VAR, type Tone } from "./tone";
 
 interface Part {
@@ -30,6 +33,11 @@ function percents(values: number[], sum: number): number[] {
 }
 
 export function BreakdownBar({ parts, format, total }: BreakdownBarProps) {
+  const fmt = useFormatNumber();
+  const pctText = (i: number) =>
+    clamp(parts[i].value) > 0 && pct[i] === 0
+      ? `<\u00a0${fmt.value(1, { unit: "%" })}`
+      : fmt.value(pct[i], { unit: "%" });
   // Series index counts untoned parts only, so status parts do not shift the categorical order.
   let n = 0;
   const idx = parts.map((p) => (p.status ? -1 : n++));
@@ -69,7 +77,9 @@ export function BreakdownBar({ parts, format, total }: BreakdownBarProps) {
               className="inline-block size-3 rounded-sm"
               style={{ background: fill(p, idx[i]) }}
             />
-            {p.label} {format(p.value)} ({pct[i]}%)
+            <span className="text-foreground">
+              {p.label} {format(p.value)} ({pctText(i)})
+            </span>
           </li>
         ))}
       </ul>
