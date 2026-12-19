@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-import { compressToEncodedURIComponent } from "lz-string";
-import { afterEach, describe, expect, it } from "vitest";
+import { compressToEncodedURIComponent, decompressFromEncodedURIComponent } from "lz-string";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { createCalculatorStore } from "@/stores/calculator-store";
 
 interface In {
@@ -52,5 +52,62 @@ describe("createCalculatorStore", () => {
     s.getState().hydrateFromUrl();
     expect(s.getState().values).toEqual({ mode: "a", n: 7 });
     expect(s.getState().result).toBe(7);
+  });
+});
+
+describe("pristine load, URL sync, corrupt z", () => {
+  const failing = (extra = {}) =>
+    createCalculatorStore<In, number>({
+      name: "f",
+      initialValues: { mode: "a", n: 0 },
+      calculate: (v) =>
+        v.n > 0 ? { ok: true, value: v.n } : { ok: false, error: "required", code: "required" },
+      ...extra,
+    });
+
+  it("shows no error and no toast on a pristine !ok load, and on hydrate without URL values", async () => {
+    const { toast } = await import("sonner");
+    const spy = vi.spyOn(toast, "error").mockImplementation(() => "");
+    const s = failing({ onCalculationError: () => "boom" });
+    s.getState().hydrateFromUrl();
+    expect(s.getState().result).toBeNull();
+    expect(s.getState().calculationError).toBeUndefined();
+    expect(s.getState().errors).toEqual({});
+    expect(spy).not.toHaveBeenCalled();
+    s.getState().setValue("n", 0);
+    expect(s.getState().calculationError).toBe("required");
+    expect(spy).toHaveBeenCalledTimes(1);
+    spy.mockRestore();
+  });
+
+  it("shows the error when applied URL values are invalid, without a toast", () => {
+    window.history.replaceState({}, "", "/?n=0&mode=b");
+    const s = failing();
+    s.getState().hydrateFromUrl();
+    expect(s.getState().calculationError).toBe("required");
+  });
+
+  it("keeps defaults on a corrupt z", () => {
+    window.history.replaceState({}, "", "/?z=%%%not-valid");
+    const s = make();
+    s.getState().hydrateFromUrl();
+    expect(s.getState().values).toEqual({ mode: "a", n: 2 });
+  });
+
+  it("writes ?z= after the debounce on setValue", () => {
+    vi.useFakeTimers();
+    try {
+      const s = make();
+      s.getState().setValue("n", 9);
+      expect(window.location.search).toBe("");
+      vi.advanceTimersByTime(200);
+      const z = new URLSearchParams(window.location.search).get("z");
+      expect(JSON.parse(decompressFromEncodedURIComponent(z as string))).toEqual({
+        mode: "a",
+        n: 9,
+      });
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

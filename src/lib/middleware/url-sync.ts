@@ -48,32 +48,35 @@ export function createUrlSyncMiddleware<T extends object>(options: UrlSyncOption
   // Return the middleware function (standard Zustand middleware signature)
   return (config: StateCreator<T, [], []>): StateCreator<T, [], []> => {
     return (set, get, api) => {
-      // Wrap setState to add debounced URL sync
-      const originalSet = api.setState;
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- biome-ignore lint/suspicious/noExplicitAny: Zustand setState has complex generic signature
-      api.setState = ((...args: any[]) => {
-        // Call original setState first (update store)
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any -- biome-ignore lint/suspicious/noExplicitAny: Required to match Zustand setState signature
-        (originalSet as any)(...args);
-
-        // Then sync to URL (debounced)
+      // Debounced URL write after every state change
+      const scheduleSync = () => {
         if (!enabled) return;
-
-        // Clear previous timeout (debounce pattern)
-        if (debounceTimeout) {
-          clearTimeout(debounceTimeout);
-        }
-
-        // Schedule URL update after debounce delay
+        if (debounceTimeout) clearTimeout(debounceTimeout);
         debounceTimeout = setTimeout(() => {
           const state = get();
           const stateToSync = selectState ? selectState(state) : state;
           syncStateToUrl(stateToSync, { include, exclude });
         }, debounceMs);
+      };
+
+      // Wrap both api.setState (external callers) and the `set` handed to the creator
+      // (store actions), so every update syncs the URL
+      const originalApiSet = api.setState;
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- biome-ignore lint/suspicious/noExplicitAny: Zustand setState has complex generic signature
+      api.setState = ((...args: any[]) => {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any -- biome-ignore lint/suspicious/noExplicitAny: Required to match Zustand setState signature
+        (originalApiSet as any)(...args);
+        scheduleSync();
       }) as typeof api.setState;
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- biome-ignore lint/suspicious/noExplicitAny: Zustand setState has complex generic signature
+      const wrappedSet = ((...args: any[]) => {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any -- biome-ignore lint/suspicious/noExplicitAny: Required to match Zustand setState signature
+        (set as any)(...args);
+        scheduleSync();
+      }) as typeof set;
 
       // Call original config to create initial state
-      return config(set, get, api);
+      return config(wrappedSet, get, api);
     };
   };
 }

@@ -124,7 +124,10 @@ export function createCalculatorStore<T extends object, R>({
   };
 
   // Computed once so the first render already has a result (server and client agree)
-  const initialState = compute(norm(initialValues), false);
+  // A pristine load shows no error: a !ok result stays null with no message (errors only after user action)
+  const first = compute(norm(initialValues), false);
+  const initialState =
+    first.result === null ? { ...first, errors: {}, calculationError: undefined } : first;
 
   const readUrlValues = (): T | null => {
     if (typeof window === "undefined") return null;
