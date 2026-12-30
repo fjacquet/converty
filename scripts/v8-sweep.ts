@@ -1,18 +1,21 @@
 /**
  * Page sweep for converty v8: serves out/ under /converty and checks every calculator page at 375x812.
  * Run: npm run sweep -- --out <file.md> [--only <cat>[/<slug>]] [--locale fr] [--all-locales] [--check]
+ *   [--tz <IANA>] browser time zone, default Europe/Zurich
+ *   [--clock-days <n>] page clock n days after real time, default 0
+ * Reproduce production: build in UTC (`TZ=UTC npm run build`), browse from another zone, days later.
+ * The sweep warns when the browser zone equals the Node process zone (build and visit in the same zone hide bugs).
  */
 import * as fs from "node:fs";
 import * as http from "node:http";
 import * as path from "node:path";
 import { chromium, type Page } from "playwright";
-import { parseShown } from "./v8-sweep-parse";
+import { classifyErrors, parseShown } from "./v8-sweep-parse";
 
 const OUT_DIR = path.join(__dirname, "../out");
 const APP = path.join(__dirname, "../src/app/[locale]");
 const BASE = "/converty";
 const LOCALES = ["en", "fr", "de", "it"];
-const HYDRATION = /errors\/(418|423|425)\b|error #(418|423|425)\b/;
 const MIME: Record<string, string> = {
   ".html": "text/html",
   ".js": "text/javascript",
@@ -31,6 +34,9 @@ const arg = (name: string) => {
 const outFile = arg("out");
 const check = process.argv.includes("--check");
 const only = arg("only");
+const tz = arg("tz") ?? "Europe/Zurich";
+const clockDays = Number(arg("clock-days") ?? 0);
+const nodeTz = Intl.DateTimeFormat().resolvedOptions().timeZone;
 const locales = process.argv.includes("--all-locales") ? LOCALES : [arg("locale") ?? "fr"];
 
 function discover() {
@@ -106,14 +112,19 @@ async function sweepPage(
 ) {
   const ctx = await browser.newContext({
     viewport: { width: 375, height: 812 },
+    timezoneId: tz,
   });
   const page = await ctx.newPage();
+  // install keeps wall time flowing from the shifted start, so timers and debounces still run
+  if (clockDays) await page.clock.install({ time: Date.now() + clockDays * 86_400_000 });
   let errors: string[] = [];
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
   page.on("pageerror", (e) => errors.push(e.message));
   const row = {
     errors: 0,
     hydration: 0,
+    missing: 0,
+    urlOnLoad: "",
     overflow: false,
     hero: false,
     share: "n/a",
@@ -124,10 +135,7 @@ async function sweepPage(
     await page.waitForLoadState("networkidle");
     await page.waitForTimeout(300);
   };
-  const count = () => ({
-    hydration: errors.filter((e) => HYDRATION.test(e)).length,
-    other: errors.filter((e) => !HYDRATION.test(e)).length,
-  });
+  const count = () => classifyErrors(errors);
   try {
     const url = `${origin}${BASE}/${locale}/${slug}/`;
     row.status = (await page.goto(url))?.status() ?? 0;
@@ -135,6 +143,9 @@ async function sweepPage(
     const c = count();
     row.errors = c.other;
     row.hydration = c.hydration;
+    row.missing = c.missingKeys;
+    await page.waitForTimeout(900); // url-on-load: let the URL-sync debounce fire on the pristine page
+    row.urlOnLoad = new URL(page.url()).search;
     const m = await page.evaluate(() => {
       const h = document.querySelector("[data-result-hero]");
       return {
@@ -193,6 +204,10 @@ async function main() {
     throw new Error("out/ missing: run npm run build first");
   }
   const pages = discover().flatMap((p) => locales.map((l) => ({ l, p })));
+  if (tz === nodeTz)
+    console.error(
+      `WARNING: browser TZ equals Node TZ (${tz}); build with TZ=UTC to reproduce production.`
+    );
   const server = await serve();
   const origin = `http://localhost:${(server.address() as { port: number }).port}`;
   const browser = await chromium.launch();
@@ -213,6 +228,8 @@ async function main() {
     r.status !== 200 ||
     r.errors > 0 ||
     r.hydration > 0 ||
+    r.missing > 0 ||
+    r.urlOnLoad !== "" ||
     r.overflow ||
     !r.hero ||
     (r.share !== "ok" && r.share !== "n/a");
@@ -220,7 +237,7 @@ async function main() {
   const name = (i: number) => `${multi ? `${pages[i].l}:` : ""}${pages[i].p}`;
   const rows = results.map(
     (r, i) =>
-      `| ${name(i)} | ${r.status !== 200 ? `HTTP ${r.status}` : r.errors} | ${r.hydration} | ${r.overflow ? "OVERFLOW" : "ok"} | ${r.hero ? "ok" : "no"} | ${r.share} | ${r.input} |`
+      `| ${name(i)} | ${r.status !== 200 ? `HTTP ${r.status}` : r.errors} | ${r.hydration} | ${r.missing} | ${r.urlOnLoad ? `\`${r.urlOnLoad.replace(/\|/g, "/")}\`` : "ok"} | ${r.overflow ? "OVERFLOW" : "ok"} | ${r.hero ? "ok" : "no"} | ${r.share} | ${r.input} |`
   );
   const n = (f: (r: (typeof results)[number]) => boolean) => results.filter(f).length;
   const md = [
@@ -228,8 +245,13 @@ async function main() {
     "",
     `Viewport 375x812, locale(s): ${locales.join(", ")}. Généré par \`npm run sweep\`.`,
     "",
-    "| Page | errors | hydration | overflow | hero | share | input |",
-    "|---|--:|--:|:-:|:-:|:-:|---|",
+    `Browser TZ: ${tz}; Node process TZ: ${nodeTz}; clock: +${clockDays} day(s). Build with \`TZ=UTC npm run build\`.`,
+    ...(tz === nodeTz
+      ? [`WARNING: browser and Node time zones are both ${tz}; this hides time-zone bugs.`]
+      : []),
+    "",
+    "| Page | errors | hydration | missing keys | url on load | overflow | hero | share | input |",
+    "|---|--:|--:|--:|:-:|:-:|:-:|:-:|---|",
     ...rows,
     "",
     "## Summary",
@@ -237,6 +259,8 @@ async function main() {
     `- pages: ${results.length}`,
     `- with console errors: ${n((r) => r.errors > 0)}`,
     `- with hydration errors (#418/#423/#425), initial load: ${n((r) => r.hydration > 0)}`,
+    `- with missing i18n keys (MISSING_MESSAGE): ${n((r) => r.missing > 0)}`,
+    `- URL not empty on pristine load: ${n((r) => r.urlOnLoad !== "")}`,
     `- horizontal overflow: ${n((r) => r.overflow)}`,
     `- result hero missing or below the fold: ${n((r) => !r.hero)}`,
     `- HTTP status not 200: ${n((r) => r.status !== 200)}`,
