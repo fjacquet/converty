@@ -123,11 +123,11 @@ export function calculateSwissMortgage(
     totalInterest += interestPayment;
 
     const paymentDate = new Date(start);
-    paymentDate.setMonth(paymentDate.getMonth() + month);
+    paymentDate.setUTCMonth(paymentDate.getUTCMonth() + month);
 
     amortizationSchedule.push({
       month,
-      year: paymentDate.getFullYear(),
+      year: paymentDate.getUTCFullYear(),
       payment: Math.round(monthlyPayment * 100) / 100,
       principal: Math.round(principalPayment * 100) / 100,
       interest: Math.round(interestPayment * 100) / 100,
@@ -165,7 +165,7 @@ export function calculateSwissMortgage(
 
   // Calculate payoff date
   const payoffDate = new Date(start);
-  payoffDate.setMonth(payoffDate.getMonth() + numberOfPayments);
+  payoffDate.setUTCMonth(payoffDate.getUTCMonth() + numberOfPayments);
 
   // Swiss regulatory checks
   const warnings: string[] = [];

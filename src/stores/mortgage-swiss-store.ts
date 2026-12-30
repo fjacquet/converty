@@ -10,6 +10,7 @@ import {
   type SwissMortgageResult,
 } from "@/lib/converters/realestate/mortgage-swiss";
 import { createUrlSyncMiddleware } from "@/lib/middleware/url-sync";
+import { todayLocalISO } from "@/lib/utils/format";
 import { getUrlParams, parseNumberParam, parseStringParam } from "@/lib/utils/url-params";
 
 export interface MortgageSwissState {
@@ -49,7 +50,7 @@ const initialState = {
   loanTerm: 25,
   interestRate: rates.fixed10y,
   currency: "CHF" as SupportedCurrency,
-  startDate: new Date().toISOString().split("T")[0],
+  startDate: "", // today after mount (see the calculator component); a build-time date would be frozen
   includeAmortization: true,
   result: null,
   error: null,
@@ -175,7 +176,7 @@ export const useSwissMortgageStore = create<MortgageSwissState>()(
         }
       },
 
-      reset: () => set({ ...initialState }),
+      reset: () => set({ ...initialState, startDate: todayLocalISO() }),
     };
   })
 );

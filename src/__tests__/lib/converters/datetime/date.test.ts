@@ -38,9 +38,9 @@ describe("calculateDate", () => {
     expect(result.ok).toBe(true);
     if (result.ok) {
       const resultDate = result.value.resultDate;
-      expect(resultDate.getFullYear()).toBe(2024);
-      expect(resultDate.getMonth()).toBe(0); // January = 0
-      expect(resultDate.getDate()).toBe(2);
+      expect(resultDate.getUTCFullYear()).toBe(2024);
+      expect(resultDate.getUTCMonth()).toBe(0); // January = 0
+      expect(resultDate.getUTCDate()).toBe(2);
     }
   });
 
@@ -70,7 +70,7 @@ describe("calculateDate", () => {
     });
     expect(result.ok).toBe(true);
     if (result.ok) {
-      expect(result.value.resultDate.getMonth()).toBe(4); // May = 4
+      expect(result.value.resultDate.getUTCMonth()).toBe(4); // May = 4
     }
   });
 
@@ -85,7 +85,7 @@ describe("calculateDate", () => {
     });
     expect(result.ok).toBe(true);
     if (result.ok) {
-      expect(result.value.resultDate.getFullYear()).toBe(2025);
+      expect(result.value.resultDate.getUTCFullYear()).toBe(2025);
       // 2024 is a leap year (366 days), so 2024-01-01 + 1 year = 366 days difference
       expect(result.value.daysFromStart).toBe(366);
     }

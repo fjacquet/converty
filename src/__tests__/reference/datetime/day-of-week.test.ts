@@ -35,8 +35,7 @@ describe("day of week", () => {
     expect(run("Europe/Zurich", "2024-02-29").weekNumber).toBe(9);
   });
 
-  it.fails("2024-07-01 is a Monday, day 183 in America/Los_Angeles too — source: Python (timezone-free calendar date)", () => {
-    // v8-bug: UTC-midnight date read in local time; expected monday/183, actual sunday/182
+  it("2024-07-01 is a Monday, day 183 in America/Los_Angeles too — source: Python (timezone-free calendar date)", () => {
     const r = run("America/Los_Angeles", "2024-07-01");
     expect([r.dayOfWeekKey, r.dayOfYear]).toEqual(["monday", 183]);
   });

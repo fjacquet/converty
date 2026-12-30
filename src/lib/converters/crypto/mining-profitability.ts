@@ -166,7 +166,7 @@ export function calculateMiningProfitability(input: MiningInput): CalculationRes
     roiMonths = roiDays / 30;
 
     const breakEven = new Date();
-    breakEven.setDate(breakEven.getDate() + Math.ceil(roiDays));
+    breakEven.setUTCDate(breakEven.getUTCDate() + Math.ceil(roiDays));
     breakEvenDate = breakEven.toISOString().split("T")[0];
   }
 

@@ -44,9 +44,7 @@ describe("Ovulation reference cases (Europe/Zurich, DST change 2024-03-31)", () 
     if (tz === undefined) delete process.env.TZ;
     else process.env.TZ = tz;
   });
-  // v8-bug: local-time setDate() + UTC toISOString(): across the March DST change the result is one day early
-  // (next period shown 2024-04-06 instead of 2024-04-07) for any Swiss/EU user. Expected = calendar arithmetic.
-  it.fails(`LMP 2024-03-10 + 28 d = 2024-04-07 also in Europe/Zurich — source: calendar arithmetic (python datetime)`, () => {
+  it(`LMP 2024-03-10 + 28 d = 2024-04-07 also in Europe/Zurich — source: calendar arithmetic (python datetime)`, () => {
     expect(
       val(calculateOvulation({ lastPeriodDate: "2024-03-10", cycleLength: 28 })).nextPeriodDate
     ).toBe("2024-04-07");

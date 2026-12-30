@@ -101,3 +101,15 @@ describe("calculateOvulation", () => {
     });
   });
 });
+
+describe("calculateOvulation across DST (any TZ)", () => {
+  it("projects date-only cycles identically in every time zone", () => {
+    const result = calculateOvulation({ lastPeriodDate: "2026-12-01", cycleLength: 28 });
+    expect(result.ok).toBe(true);
+    const cycles = (result as { ok: true; value: any }).value.upcomingCycles;
+    // 2026-12-01 + 28*4 days = 2027-03-23; cycle 5 = 2027-04-20 crosses Zurich DST (2027-03-28)
+    expect(cycles[3].periodStart).toBe("2027-03-23");
+    expect(cycles[3].ovulation).toBe("2027-04-06");
+    expect(cycles[4].periodStart).toBe("2027-04-20");
+  });
+});

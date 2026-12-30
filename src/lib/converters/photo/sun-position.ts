@@ -545,7 +545,7 @@ export function getTimeUntilGoldenHour(
 
   // Check tomorrow's morning golden hour
   const tomorrow = new Date(date);
-  tomorrow.setDate(tomorrow.getDate() + 1);
+  tomorrow.setUTCDate(tomorrow.getUTCDate() + 1);
   const tomorrowTimes = getSunTimes(tomorrow, lat, lng);
 
   if (tomorrowTimes.goldenHourMorningStart) {

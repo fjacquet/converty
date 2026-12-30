@@ -103,3 +103,22 @@ describe("calculateCalories", () => {
     });
   });
 });
+
+describe("calculateCalories projected date", () => {
+  it("is a YYYY-MM-DD string, weeksToGoal*7 days after the given now (any TZ)", () => {
+    const result = calculateCalories(
+      {
+        gender: "male",
+        age: 30,
+        weight: 80,
+        height: 175,
+        activityLevel: "moderate",
+        targetWeight: 75,
+        weeksToGoal: 10,
+      },
+      new Date(2026, 11, 19, 12, 0, 0)
+    );
+    expect(result.ok).toBe(true);
+    expect((result as { ok: true; value: any }).value.projectedDate).toBe("2027-02-27");
+  });
+});

@@ -17,6 +17,19 @@ export interface UrlSyncOptions<T = object> {
   selectState?: (state: T) => object;
 }
 
+let urlSyncSuppressed = false;
+
+/** Run a synchronous store update without writing the URL (e.g. a default applied after mount). */
+export function withoutUrlSync(fn: () => void) {
+  const previous = urlSyncSuppressed;
+  urlSyncSuppressed = true;
+  try {
+    fn();
+  } finally {
+    urlSyncSuppressed = previous;
+  }
+}
+
 /**
  * Creates URL sync middleware with isolated debounce timer
  *
@@ -50,7 +63,7 @@ export function createUrlSyncMiddleware<T extends object>(options: UrlSyncOption
     return (set, get, api) => {
       // Debounced URL write after every state change
       const scheduleSync = () => {
-        if (!enabled) return;
+        if (!enabled || urlSyncSuppressed) return;
         if (debounceTimeout) clearTimeout(debounceTimeout);
         debounceTimeout = setTimeout(() => {
           const state = get();

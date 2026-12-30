@@ -5,7 +5,8 @@ import { useEffect } from "react";
 import { toast } from "sonner";
 import type { ZodType } from "zod";
 import { create, type StateCreator } from "zustand";
-import { createUrlSyncMiddleware } from "@/lib/middleware/url-sync";
+import { createUrlSyncMiddleware, withoutUrlSync } from "@/lib/middleware/url-sync";
+import { todayLocalISO } from "@/lib/utils/format";
 import { getUrlParams, parseNumberParam, parseStringParam } from "@/lib/utils/url-params";
 import type { CalculationResult } from "@/types";
 
@@ -208,3 +209,19 @@ export function useUrlHydration(store: { getState: () => { hydrateFromUrl: () =>
  * Helper type for extracting store type from createCalculatorStore
  */
 export type CalculatorStore<T extends object, R> = ReturnType<typeof createCalculatorStore<T, R>>;
+
+/**
+ * Default a date field to the visitor's today after mount (a build-time date would be frozen in the
+ * static HTML). A ?z= value wins, and the default does not write the URL. Call after useUrlHydration.
+ */
+export function useTodayDefault<T extends object>(
+  store: { getState: () => CalculatorState<T, unknown> },
+  key: keyof T & string
+) {
+  useEffect(() => {
+    const state = store.getState();
+    if (!(state.values as Record<string, unknown>)[key]) {
+      withoutUrlSync(() => state.setValue(key as keyof T, todayLocalISO() as T[keyof T]));
+    }
+  }, [store, key]);
+}

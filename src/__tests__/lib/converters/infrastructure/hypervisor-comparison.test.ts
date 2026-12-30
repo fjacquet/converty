@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { calculateHypervisorComparison } from "@/lib/converters/infrastructure/hypervisor-comparison";
+import {
+  calculateHypervisorComparison,
+  getLicensingStaleWarning,
+} from "@/lib/converters/infrastructure/hypervisor-comparison";
 
 const BASE_INPUT = {
   vmCount: 50,
@@ -121,5 +124,19 @@ describe("calculateHypervisorComparison", () => {
       if (!result.ok) return;
       expect(result.value.features).toBeDefined();
     });
+  });
+});
+
+describe("hypervisor comparison and the clock", () => {
+  it("adds no staleness warning unless `now` is given", () => {
+    const r = calculateHypervisorComparison(BASE_INPUT);
+    expect(r.ok && r.value.warnings.some((w) => w.includes("days old"))).toBe(false);
+  });
+
+  it("warns for a late `now` and not near the data date", () => {
+    expect(getLicensingStaleWarning(new Date("2026-01-30T00:00:00Z"))).toBeUndefined();
+    expect(getLicensingStaleWarning(new Date("2030-01-01T00:00:00Z"))).toContain("days old");
+    const r = calculateHypervisorComparison(BASE_INPUT, new Date("2030-01-01T00:00:00Z"));
+    expect(r.ok && r.value.warnings.some((w) => w.includes("days old"))).toBe(true);
   });
 });

@@ -16,7 +16,7 @@ import {
   type DueDateResult,
 } from "@/lib/converters/health/pregnancy-due-date";
 import { DueDateFormSchema } from "@/lib/schemas/health";
-import { createCalculatorStore, useUrlHydration } from "@/stores/calculator-store";
+import { createCalculatorStore, useTodayDefault, useUrlHydration } from "@/stores/calculator-store";
 
 interface FormValues {
   calculationMethod: "lmp" | "conception" | "ultrasound" | "ivf";
@@ -26,13 +26,11 @@ interface FormValues {
   ultrasoundDays: string;
 }
 
-const today = new Date().toISOString().split("T")[0];
-
 const useStore = createCalculatorStore<FormValues, DueDateResult | null>({
   name: "due-date-calculator",
   initialValues: {
     calculationMethod: "lmp",
-    date: today,
+    date: "", // today after mount (useTodayDefault)
     cycleLength: "28",
     ultrasoundWeeks: "8",
     ultrasoundDays: "0",
@@ -56,6 +54,7 @@ export function DueDateCalculator() {
 
   const { values, setValue, result, errors, calculationError } = useStore();
   useUrlHydration(useStore);
+  useTodayDefault(useStore, "date");
 
   return (
     <div className="space-y-6">

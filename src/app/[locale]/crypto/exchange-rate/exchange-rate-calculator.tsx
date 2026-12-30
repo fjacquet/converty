@@ -1,7 +1,8 @@
 "use client";
 
 import { AlertTriangle, ArrowRightLeft, Clock, RotateCcw } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -20,6 +21,7 @@ import {
   getPriceAge,
   isPriceStale,
 } from "@/lib/converters/crypto/exchange-rate";
+import { ZURICH_DATE_TIME_FORMAT } from "@/lib/utils/format";
 import { useExchangeRateStore } from "@/stores/exchange-rate-store";
 
 export function ExchangeRateCalculator() {
@@ -29,7 +31,11 @@ export function ExchangeRateCalculator() {
   const { amount, crypto, fiat, result, error, setAmount, setCrypto, setFiat, reset } =
     useExchangeRateStore();
 
-  const isStale = isPriceStale();
+  const format = useFormatter();
+  // Age and staleness depend on "now": render them only after mount so the static HTML and the first client render match
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  const isStale = mounted && isPriceStale();
   const priceAge = getPriceAge();
 
   return (
@@ -160,8 +166,9 @@ export function ExchangeRateCalculator() {
                 </span>
               </div>
               <div className="text-sm text-muted-foreground">
-                {t("lastUpdated")}: {new Date(result.lastUpdated).toLocaleString()} (
-                {t("hoursAgo", { hours: priceAge })})
+                {t("lastUpdated")}:{" "}
+                {format.dateTime(new Date(result.lastUpdated), ZURICH_DATE_TIME_FORMAT)}
+                {mounted && <> ({t("hoursAgo", { hours: priceAge })})</>}
               </div>
             </div>
           </CardContent>

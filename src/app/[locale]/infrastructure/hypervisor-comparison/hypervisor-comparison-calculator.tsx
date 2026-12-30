@@ -2,7 +2,7 @@
 
 import { AlertCircle, Award, TrendingUp } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { CsvExportButton, InputField, PdfExportButton } from "@/components/converter";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
@@ -16,6 +16,7 @@ import {
 import { Switch } from "@/components/ui/switch";
 import {
   calculateHypervisorComparison,
+  getLicensingStaleWarning,
   type HypervisorComparisonInput,
   type HypervisorComparisonResult,
 } from "@/lib/converters/infrastructure";
@@ -58,6 +59,9 @@ export function HypervisorComparisonCalculator() {
   const format = useFormatter();
   const { values, setValue, result, calculationError } = useHypervisorComparisonStore();
   useUrlHydration(useHypervisorComparisonStore);
+  // Staleness depends on "now": added after mount so the static HTML and the first client render match
+  const [staleWarning, setStaleWarning] = useState<string>();
+  useEffect(() => setStaleWarning(getLicensingStaleWarning(new Date())), []);
 
   const platformNames: Record<string, string> = {
     vmware: "VMware vSphere",
@@ -379,7 +383,7 @@ export function HypervisorComparisonCalculator() {
           {result && (
             <>
               {/* Warnings */}
-              {result.warnings.length > 0 && (
+              {(result.warnings.length > 0 || staleWarning) && (
                 <Card className="border-2 border-red-500/50 bg-red-50 dark:bg-red-950/20">
                   <CardHeader>
                     <CardTitle className="flex items-center gap-2 text-red-700 dark:text-red-400">
@@ -389,9 +393,11 @@ export function HypervisorComparisonCalculator() {
                   </CardHeader>
                   <CardContent>
                     <ul className="list-disc list-inside space-y-1 text-red-700 dark:text-red-400">
-                      {result.warnings.map((warning, i) => (
-                        <li key={i}>{warning}</li>
-                      ))}
+                      {[...result.warnings, ...(staleWarning ? [staleWarning] : [])].map(
+                        (warning, i) => (
+                          <li key={i}>{warning}</li>
+                        )
+                      )}
                     </ul>
                   </CardContent>
                 </Card>

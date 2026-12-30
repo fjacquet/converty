@@ -71,3 +71,13 @@ describe("calculateDueDate", () => {
     });
   });
 });
+
+describe("calculateDueDate with an explicit now", () => {
+  it("counts weeks from the given day, not the clock", () => {
+    const input = { calculationMethod: "lmp" as const, date: "2024-01-01", cycleLength: 28 };
+    const a = calculateDueDate(input, new Date("2024-01-15T12:00:00Z"));
+    const b = calculateDueDate(input, new Date("2024-02-12T12:00:00Z"));
+    expect(a.ok && b.ok).toBe(true);
+    if (a.ok && b.ok) expect(b.value.currentWeeks - a.value.currentWeeks).toBe(4);
+  });
+});

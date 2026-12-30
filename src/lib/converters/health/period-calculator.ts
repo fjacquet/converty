@@ -47,8 +47,9 @@ export function calculatePeriod(input: PeriodInput): CalculationResult<PeriodRes
     };
   }
 
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
+  // Visitor's calendar day, held as UTC midnight so it compares with the date-only input.
+  const now = new Date();
+  const today = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
 
   // Calculate days since last period
   const daysSincePeriod = Math.floor((today.getTime() - lmpDate.getTime()) / (1000 * 60 * 60 * 24));
@@ -60,28 +61,28 @@ export function calculatePeriod(input: PeriodInput): CalculationResult<PeriodRes
   // Next period date
   const daysUntilNextPeriod = cycleLength - currentCycleDay;
   const nextPeriodDate = new Date(today);
-  nextPeriodDate.setDate(nextPeriodDate.getDate() + daysUntilNextPeriod);
+  nextPeriodDate.setUTCDate(nextPeriodDate.getUTCDate() + daysUntilNextPeriod);
 
   // Ovulation day (typically 14 days before next period)
   const ovulationDay = cycleLength - 14;
   const ovulationDate = new Date(lmpDate);
-  ovulationDate.setDate(ovulationDate.getDate() + ovulationDay);
+  ovulationDate.setUTCDate(ovulationDate.getUTCDate() + ovulationDay);
 
   // If ovulation has passed this cycle, calculate for next
   if (currentCycleDay > ovulationDay) {
-    ovulationDate.setDate(ovulationDate.getDate() + cycleLength);
+    ovulationDate.setUTCDate(ovulationDate.getUTCDate() + cycleLength);
   }
 
   // Fertile window (5 days before ovulation to 1 day after)
   const fertileWindowStart = new Date(ovulationDate);
-  fertileWindowStart.setDate(fertileWindowStart.getDate() - 5);
+  fertileWindowStart.setUTCDate(fertileWindowStart.getUTCDate() - 5);
 
   const fertileWindowEnd = new Date(ovulationDate);
-  fertileWindowEnd.setDate(fertileWindowEnd.getDate() + 1);
+  fertileWindowEnd.setUTCDate(fertileWindowEnd.getUTCDate() + 1);
 
   // PMS typically starts 7-10 days before period
   const pmsStartDate = new Date(nextPeriodDate);
-  pmsStartDate.setDate(pmsStartDate.getDate() - 7);
+  pmsStartDate.setUTCDate(pmsStartDate.getUTCDate() - 7);
 
   // Determine current phase
   let currentPhase: "menstrual" | "follicular" | "ovulation" | "luteal";
@@ -133,13 +134,13 @@ export function calculatePeriod(input: PeriodInput): CalculationResult<PeriodRes
   const upcomingPeriods: PeriodResult["upcomingPeriods"] = [];
   for (let i = 0; i < 6; i++) {
     const periodStart = new Date(nextPeriodDate);
-    periodStart.setDate(periodStart.getDate() + cycleLength * i);
+    periodStart.setUTCDate(periodStart.getUTCDate() + cycleLength * i);
 
     const periodEnd = new Date(periodStart);
-    periodEnd.setDate(periodEnd.getDate() + periodLength - 1);
+    periodEnd.setUTCDate(periodEnd.getUTCDate() + periodLength - 1);
 
     const ov = new Date(periodStart);
-    ov.setDate(ov.getDate() + ovulationDay);
+    ov.setUTCDate(ov.getUTCDate() + ovulationDay);
 
     upcomingPeriods.push({
       periodNumber: i + 1,

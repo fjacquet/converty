@@ -67,7 +67,7 @@ export function calculateLoan(input: LoanInput): CalculationResult<LoanResult> {
     totalInterest += interestPayment;
 
     const paymentDate = new Date(start);
-    paymentDate.setMonth(paymentDate.getMonth() + month);
+    paymentDate.setUTCMonth(paymentDate.getUTCMonth() + month);
 
     schedule.push({
       month,
@@ -83,7 +83,7 @@ export function calculateLoan(input: LoanInput): CalculationResult<LoanResult> {
   const yearlyMap = new Map<number, { principal: number; interest: number; balance: number }>();
 
   for (const entry of schedule) {
-    const year = new Date(entry.date).getFullYear();
+    const year = new Date(entry.date).getUTCFullYear();
     const existing = yearlyMap.get(year);
     if (existing) {
       existing.principal += entry.principal;
@@ -109,7 +109,7 @@ export function calculateLoan(input: LoanInput): CalculationResult<LoanResult> {
 
   // Calculate payoff date
   const payoffDate = new Date(start);
-  payoffDate.setMonth(payoffDate.getMonth() + loanTerm);
+  payoffDate.setUTCMonth(payoffDate.getUTCMonth() + loanTerm);
 
   // Calculate effective annual rate
   const effectiveRate = (1 + monthlyRate) ** 12 - 1;

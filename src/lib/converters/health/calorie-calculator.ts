@@ -1,3 +1,4 @@
+import { todayLocalISO } from "@/lib/utils/format";
 import type { CalculationResult } from "@/types";
 
 export interface CalorieInput {
@@ -23,7 +24,10 @@ export interface CalorieResult {
   projectedDate: string;
 }
 
-export function calculateCalories(input: CalorieInput): CalculationResult<CalorieResult> {
+export function calculateCalories(
+  input: CalorieInput,
+  now: Date = new Date()
+): CalculationResult<CalorieResult> {
   const { gender, age, weight, height, activityLevel, targetWeight, weeksToGoal } = input;
 
   if (age <= 0 || weight <= 0 || height <= 0 || weeksToGoal <= 0) {
@@ -76,8 +80,9 @@ export function calculateCalories(input: CalorieInput): CalculationResult<Calori
   const carbsGrams = carbsCalories / 4;
 
   // Calculate projected date
-  const today = new Date();
-  const projectedDate = new Date(today.getTime() + weeksToGoal * 7 * 24 * 60 * 60 * 1000);
+  // YYYY-MM-DD in the caller's local calendar; formatting for the page locale is the UI's job
+  const projectedDate = new Date(now);
+  projectedDate.setDate(projectedDate.getDate() + Math.round(weeksToGoal * 7));
 
   return {
     ok: true,
@@ -91,7 +96,7 @@ export function calculateCalories(input: CalorieInput): CalculationResult<Calori
       proteinGrams,
       carbsGrams,
       fatGrams,
-      projectedDate: projectedDate.toLocaleDateString(),
+      projectedDate: todayLocalISO(projectedDate),
     },
   };
 }

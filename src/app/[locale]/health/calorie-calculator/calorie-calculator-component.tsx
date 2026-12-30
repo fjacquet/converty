@@ -1,6 +1,7 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
+import { useEffect, useState } from "react";
 import { InputField, OutputDisplay, ResultGrid } from "@/components/converter";
 import { Label } from "@/components/ui/label";
 import {
@@ -55,6 +56,10 @@ const useStore = createCalculatorStore<FormValues, CalorieResult | null>({
 });
 
 export function CalorieCalculatorComponent() {
+  const format = useFormatter();
+  // The projected date depends on "now": show it only after mount so the static HTML and the first client render match
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
   const t = useTranslations("calculator.labels");
   const tResults = useTranslations("calculator.results");
 
@@ -220,7 +225,12 @@ export function CalorieCalculatorComponent() {
               },
               {
                 label: "Projected Date",
-                value: result.projectedDate,
+                value: mounted
+                  ? format.dateTime(new Date(result.projectedDate), {
+                      dateStyle: "medium",
+                      timeZone: "UTC",
+                    })
+                  : "—",
                 unit: "",
               },
             ]}

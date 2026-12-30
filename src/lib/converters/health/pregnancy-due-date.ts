@@ -25,7 +25,10 @@ export interface DueDateResult {
   }>;
 }
 
-export function calculateDueDate(input: DueDateInput): CalculationResult<DueDateResult> {
+export function calculateDueDate(
+  input: DueDateInput,
+  now: Date = new Date()
+): CalculationResult<DueDateResult> {
   const {
     calculationMethod,
     date,
@@ -48,11 +51,7 @@ export function calculateDueDate(input: DueDateInput): CalculationResult<DueDate
   const MS_PER_DAY = 86_400_000;
   const addDays = (ms: number, days: number) => new Date(ms + days * MS_PER_DAY);
 
-  const todayMs = Date.UTC(
-    new Date().getUTCFullYear(),
-    new Date().getUTCMonth(),
-    new Date().getUTCDate()
-  );
+  const todayMs = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
 
   let conceptionDate: Date;
   let dueDate: Date;

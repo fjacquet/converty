@@ -44,18 +44,18 @@ export function calculateOvulation(input: OvulationInput): CalculationResult<Ovu
   const ovulationDay = cycleLength - lutealPhase;
 
   const ovulationDate = new Date(lmpDate);
-  ovulationDate.setDate(ovulationDate.getDate() + ovulationDay);
+  ovulationDate.setUTCDate(ovulationDate.getUTCDate() + ovulationDay);
 
   // Fertile window: 5 days before ovulation to 1 day after
   const fertileWindowStart = new Date(ovulationDate);
-  fertileWindowStart.setDate(fertileWindowStart.getDate() - 5);
+  fertileWindowStart.setUTCDate(fertileWindowStart.getUTCDate() - 5);
 
   const fertileWindowEnd = new Date(ovulationDate);
-  fertileWindowEnd.setDate(fertileWindowEnd.getDate() + 1);
+  fertileWindowEnd.setUTCDate(fertileWindowEnd.getUTCDate() + 1);
 
   // Next period date
   const nextPeriodDate = new Date(lmpDate);
-  nextPeriodDate.setDate(nextPeriodDate.getDate() + cycleLength);
+  nextPeriodDate.setUTCDate(nextPeriodDate.getUTCDate() + cycleLength);
 
   // Safe periods (relatively safe - not 100% reliable)
   const safePeriodsBefore = {
@@ -72,7 +72,7 @@ export function calculateOvulation(input: OvulationInput): CalculationResult<Ovu
   const fertileWindow: OvulationResult["fertileWindow"] = [];
   for (let i = -5; i <= 1; i++) {
     const date = new Date(ovulationDate);
-    date.setDate(date.getDate() + i);
+    date.setUTCDate(date.getUTCDate() + i);
 
     let fertility: "low" | "medium" | "high" | "peak";
     if (i === 0) {
@@ -96,16 +96,16 @@ export function calculateOvulation(input: OvulationInput): CalculationResult<Ovu
   const upcomingCycles: OvulationResult["upcomingCycles"] = [];
   for (let cycle = 1; cycle <= 6; cycle++) {
     const periodStart = new Date(lmpDate);
-    periodStart.setDate(periodStart.getDate() + cycleLength * cycle);
+    periodStart.setUTCDate(periodStart.getUTCDate() + cycleLength * cycle);
 
     const ov = new Date(periodStart);
-    ov.setDate(ov.getDate() + ovulationDay);
+    ov.setUTCDate(ov.getUTCDate() + ovulationDay);
 
     const fertStart = new Date(ov);
-    fertStart.setDate(fertStart.getDate() - 5);
+    fertStart.setUTCDate(fertStart.getUTCDate() - 5);
 
     const fertEnd = new Date(ov);
-    fertEnd.setDate(fertEnd.getDate() + 1);
+    fertEnd.setUTCDate(fertEnd.getUTCDate() + 1);
 
     upcomingCycles.push({
       cycleNumber: cycle,

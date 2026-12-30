@@ -129,8 +129,20 @@ export interface HypervisorComparisonResult {
   warnings: string[];
 }
 
+/** Stale licensing-costs warning for `now`, or undefined. Needs the clock, so the UI calls it after mount. */
+export function getLicensingStaleWarning(now: Date): string | undefined {
+  const daysOld = Math.floor(
+    (now.getTime() - new Date(licensingData.lastUpdated).getTime()) / (1000 * 60 * 60 * 24)
+  );
+  return daysOld > licensingData.staleDays
+    ? `Licensing costs are ${daysOld} days old. Verify current pricing with vendors.`
+    : undefined;
+}
+
+/** `now` is optional: without it no staleness warning is produced, so the result does not depend on the clock. */
 export function calculateHypervisorComparison(
-  input: HypervisorComparisonInput
+  input: HypervisorComparisonInput,
+  now?: Date
 ): CalculationResult<HypervisorComparisonResult> {
   const platforms: PlatformSizing[] = [];
   const warnings: string[] = [];
@@ -236,13 +248,8 @@ export function calculateHypervisorComparison(
     );
   }
 
-  // Check licensing costs staleness
-  const daysOld = Math.floor(
-    (Date.now() - new Date(licensingData.lastUpdated).getTime()) / (1000 * 60 * 60 * 24)
-  );
-  if (daysOld > licensingData.staleDays) {
-    warnings.push(`Licensing costs are ${daysOld} days old. Verify current pricing with vendors.`);
-  }
+  const staleWarning = now ? getLicensingStaleWarning(now) : undefined;
+  if (staleWarning) warnings.push(staleWarning);
 
   return {
     ok: true,
