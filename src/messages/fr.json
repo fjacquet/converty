@@ -218,20 +218,7 @@
     "bmi": {
       "name": "IMC",
       "description": "Calculez votre indice de masse corporelle et votre catégorie de santé",
-      "metaDescription": "Calculez votre indice de masse corporelle (IMC) et comprenez votre catégorie de santé",
-      "metric": "kg · cm",
-      "imperial": "lb · po",
-      "system": "Système d'unités",
-      "rangeBelow": "< {to}",
-      "rangeBetween": "{from} – {to}",
-      "rangeFrom": "≥ {from}",
-      "obese23": "Obésité classe II et III",
-      "gaugeTitle": "IMC",
-      "source": "Zones : classification de l'OMS pour les adultes.",
-      "healthyTitle": "Poids santé",
-      "healthyFormula": "18,5 × h² à 25 × h² (h en mètres)",
-      "toGain": "Prendre {value} pour atteindre 18,5",
-      "toLose": "Perdre {value} pour passer sous 25"
+      "metaDescription": "Calculez votre indice de masse corporelle (IMC) et comprenez votre catégorie de santé"
     },
     "corpulence": {
       "name": "Corpulence",
@@ -675,24 +662,7 @@
     "compound-interest": {
       "name": "Intérêts composés",
       "description": "Calculez les intérêts composés sur les investissements avec contributions régulières",
-      "metaDescription": "Calculez la croissance des intérêts composés au fil du temps",
-      "initial": "Capital initial",
-      "monthlyContribution": "Versement mensuel",
-      "rate": "Taux d'intérêt annuel",
-      "years": "Durée",
-      "yearsUnit": "ans",
-      "frequency": "Capitalisation",
-      "annual": "Annuelle",
-      "quarterly": "Trimestrielle",
-      "monthly": "Mensuelle",
-      "balance": "Solde final",
-      "contributions": "Cotisations",
-      "interest": "Intérêts",
-      "chartTitle": "Croissance dans le temps",
-      "yearLabel": "Année {n}",
-      "timing": "Moment du versement",
-      "timingEnd": "Fin de période",
-      "timingStart": "Début de période"
+      "metaDescription": "Calculez la croissance des intérêts composés au fil du temps"
     },
     "loan": {
       "name": "Prêt",
@@ -2811,6 +2781,25 @@
         "NZD": "Dollar néo-zélandais",
         "ZAR": "Rand sud-africain",
         "RUB": "Rouble russe"
+      },
+      "compoundInterest": {
+        "initial": "Capital initial",
+        "monthlyContribution": "Versement mensuel",
+        "rate": "Taux d'intérêt annuel",
+        "years": "Durée",
+        "yearsUnit": "ans",
+        "frequency": "Capitalisation",
+        "annual": "Annuelle",
+        "quarterly": "Trimestrielle",
+        "monthly": "Mensuelle",
+        "balance": "Solde final",
+        "contributions": "Cotisations",
+        "interest": "Intérêts",
+        "chartTitle": "Croissance dans le temps",
+        "yearLabel": "Année {n}",
+        "timing": "Moment du versement",
+        "timingEnd": "Fin de période",
+        "timingStart": "Début de période"
       }
     },
     "math": {
@@ -3792,16 +3781,9 @@
       }
     },
     "cooking": {
-      "units": {
-        "input": "Entrée",
-        "inputDescription": "Entrez la quantité et sélectionnez les unités a convertir",
-        "amount": "Quantité",
+      "cookingUnits": {
         "from": "De l'unité",
         "to": "À l'unité",
-        "volumeMetric": "Volume (Métrique)",
-        "volumeImperial": "Volume (Impérial)",
-        "weightMetric": "Poids (Métrique)",
-        "weightImperial": "Poids (Impérial)",
         "ingredient": "Ingrédient",
         "selectIngredient": "Sélectionnez un ingrédient...",
         "ingredientHint": "Requis pour les conversions volume-poids en raison des différentes densités d'ingrédients",
@@ -3815,7 +3797,6 @@
         },
         "result": "Résultat",
         "forIngredient": "Pour l'ingrédient",
-        "conversionSteps": "Étapes de Conversion",
         "selectIngredientNotice": "Sélectionnez un ingrédient ci-dessus pour convertir entre les unités de volume et de poids",
         "mode": {
           "label": "Type de mesure",
@@ -4153,6 +4134,21 @@
           "beforeMeals": "Buvez un verre d'eau avant les repas",
           "urineColor": "Vérifiez la couleur de votre urine - jaune clair indique une bonne hydratation"
         }
+      },
+      "bmi": {
+        "metric": "kg · cm",
+        "imperial": "lb · po",
+        "system": "Système d'unités",
+        "rangeBelow": "< {to}",
+        "rangeBetween": "{from} – {to}",
+        "rangeFrom": "≥ {from}",
+        "obese23": "Obésité classe II et III",
+        "gaugeTitle": "IMC",
+        "source": "Zones : classification de l'OMS pour les adultes.",
+        "healthyTitle": "Poids santé",
+        "healthyFormula": "18,5 × h² à 25 × h² (h en mètres)",
+        "toGain": "Prendre {value} pour atteindre 18,5",
+        "toLose": "Perdre {value} pour passer sous 25"
       }
     },
     "datetime": {

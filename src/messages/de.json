@@ -218,20 +218,7 @@
     "bmi": {
       "name": "BMI",
       "description": "Berechnen Sie Ihren Body-Mass-Index und Ihre Gesundheitskategorie",
-      "metaDescription": "Berechnen Sie Ihren Body-Mass-Index (BMI) und verstehen Sie Ihre Gesundheitskategorie",
-      "metric": "kg · cm",
-      "imperial": "lb · in",
-      "system": "Einheitensystem",
-      "rangeBelow": "< {to}",
-      "rangeBetween": "{from} – {to}",
-      "rangeFrom": "≥ {from}",
-      "obese23": "Adipositas Grad II und III",
-      "gaugeTitle": "BMI",
-      "source": "Bereiche: WHO-Klassifikation für Erwachsene.",
-      "healthyTitle": "Gesundes Gewicht",
-      "healthyFormula": "18.5 × h² bis 25 × h² (h in Metern)",
-      "toGain": "{value} zunehmen, um 18.5 zu erreichen",
-      "toLose": "{value} abnehmen, um unter 25 zu kommen"
+      "metaDescription": "Berechnen Sie Ihren Body-Mass-Index (BMI) und verstehen Sie Ihre Gesundheitskategorie"
     },
     "corpulence": {
       "name": "Korpulenz",
@@ -675,24 +662,7 @@
     "compound-interest": {
       "name": "Zinseszins",
       "description": "Berechnen Sie Zinseszinsen auf Investitionen mit regelmässigen Beiträgen",
-      "metaDescription": "Berechnen Sie das Zinseszinswachstum über die Zeit",
-      "initial": "Anfangskapital",
-      "monthlyContribution": "Monatliche Einzahlung",
-      "rate": "Jährlicher Zinssatz",
-      "years": "Laufzeit",
-      "yearsUnit": "Jahre",
-      "frequency": "Verzinsung",
-      "annual": "Jährlich",
-      "quarterly": "Vierteljährlich",
-      "monthly": "Monatlich",
-      "balance": "Endguthaben",
-      "contributions": "Einzahlungen",
-      "interest": "Zinsen",
-      "chartTitle": "Wachstum über die Zeit",
-      "yearLabel": "Jahr {n}",
-      "timing": "Zeitpunkt der Einzahlung",
-      "timingEnd": "Periodenende",
-      "timingStart": "Periodenbeginn"
+      "metaDescription": "Berechnen Sie das Zinseszinswachstum über die Zeit"
     },
     "loan": {
       "name": "Kredit",
@@ -2811,6 +2781,25 @@
         "NZD": "Neuseeland-Dollar",
         "ZAR": "Südafrikanischer Rand",
         "RUB": "Russischer Rubel"
+      },
+      "compoundInterest": {
+        "initial": "Anfangskapital",
+        "monthlyContribution": "Monatliche Einzahlung",
+        "rate": "Jährlicher Zinssatz",
+        "years": "Laufzeit",
+        "yearsUnit": "Jahre",
+        "frequency": "Verzinsung",
+        "annual": "Jährlich",
+        "quarterly": "Vierteljährlich",
+        "monthly": "Monatlich",
+        "balance": "Endguthaben",
+        "contributions": "Einzahlungen",
+        "interest": "Zinsen",
+        "chartTitle": "Wachstum über die Zeit",
+        "yearLabel": "Jahr {n}",
+        "timing": "Zeitpunkt der Einzahlung",
+        "timingEnd": "Periodenende",
+        "timingStart": "Periodenbeginn"
       }
     },
     "math": {
@@ -3792,16 +3781,9 @@
       }
     },
     "cooking": {
-      "units": {
-        "input": "Eingabe",
-        "inputDescription": "Menge eingeben und Einheiten zum Konvertieren auswählen",
-        "amount": "Menge",
+      "cookingUnits": {
         "from": "Von Einheit",
         "to": "Zu Einheit",
-        "volumeMetric": "Volumen (Metrisch)",
-        "volumeImperial": "Volumen (Imperial)",
-        "weightMetric": "Gewicht (Metrisch)",
-        "weightImperial": "Gewicht (Imperial)",
         "ingredient": "Zutat",
         "selectIngredient": "Wählen Sie eine Zutat...",
         "ingredientHint": "Erforderlich für Volumen-Gewicht-Umrechnungen aufgrund unterschiedlicher Zutatendichten",
@@ -3815,7 +3797,6 @@
         },
         "result": "Ergebnis",
         "forIngredient": "Für Zutat",
-        "conversionSteps": "Umrechnungsschritte",
         "selectIngredientNotice": "Wählen Sie oben eine Zutat aus, um zwischen Volumen- und Gewichtseinheiten zu konvertieren",
         "mode": {
           "label": "Messart",
@@ -4153,6 +4134,21 @@
           "beforeMeals": "Trinken Sie vor den Mahlzeiten ein Glas Wasser",
           "urineColor": "Überprüfen Sie Ihre Urinfarbe - hellgelb zeigt gute Hydratation an"
         }
+      },
+      "bmi": {
+        "metric": "kg · cm",
+        "imperial": "lb · in",
+        "system": "Einheitensystem",
+        "rangeBelow": "< {to}",
+        "rangeBetween": "{from} – {to}",
+        "rangeFrom": "≥ {from}",
+        "obese23": "Adipositas Grad II und III",
+        "gaugeTitle": "BMI",
+        "source": "Bereiche: WHO-Klassifikation für Erwachsene.",
+        "healthyTitle": "Gesundes Gewicht",
+        "healthyFormula": "18.5 × h² bis 25 × h² (h in Metern)",
+        "toGain": "{value} zunehmen, um 18.5 zu erreichen",
+        "toLose": "{value} abnehmen, um unter 25 zu kommen"
       }
     },
     "datetime": {

@@ -2,7 +2,6 @@
 
 import { Minus, Plus, RotateCcw } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useEffect } from "react";
 import { EquivalentsGrid } from "@/components/converter/equivalents-grid";
 import { NumberField } from "@/components/converter/number-field";
 import { ResultHero } from "@/components/converter/result-hero";
@@ -23,6 +22,7 @@ import { convertCookingUnit } from "@/lib/converters/cooking/cooking-units";
 import { type CookingUnit, isVolumeUnit } from "@/lib/converters/cooking/types";
 import { INGREDIENT_DENSITIES } from "@/lib/data/cooking-densities";
 import { useFormatNumber } from "@/lib/format/use-format-number";
+import { useUrlHydration } from "@/stores/calculator-store";
 import { useCookingUnitsStore } from "@/stores/cooking-units-store";
 
 const VOLUME_UNITS: CookingUnit[] = ["ml", "l", "cup", "tbsp", "tsp", "fl-oz"];
@@ -34,29 +34,13 @@ const MAX_AMOUNT = 1_000_000;
 type Mode = "volume" | "weight";
 
 export function CookingUnitsCalculator() {
-  const t = useTranslations("calculator.cooking.units");
+  const t = useTranslations("calculator.cooking.cookingUnits");
   const commonT = useTranslations("common");
   const fmt = useFormatNumber();
 
-  const {
-    amount,
-    fromUnit,
-    toUnit,
-    ingredientId,
-    result,
-    error,
-    setAmount,
-    setFromUnit,
-    setToUnit,
-    setIngredientId,
-    swapUnits,
-    calculate,
-    reset,
-  } = useCookingUnitsStore();
-
-  useEffect(() => {
-    calculate();
-  }, [calculate]);
+  const { values, result, calculationError, setValue, setValues, reset } = useCookingUnitsStore();
+  useUrlHydration(useCookingUnitsStore);
+  const { amount, fromUnit, toUnit, ingredientId } = values;
 
   const mode: Mode = isVolumeUnit(fromUnit) ? "volume" : "weight";
   const needsIngredient = isVolumeUnit(fromUnit) !== isVolumeUnit(toUnit);
@@ -66,13 +50,16 @@ export function CookingUnitsCalculator() {
   function bump(dir: 1 | -1) {
     const next = Math.round((amount + dir * step) * 100) / 100;
     if (next <= 0 || next > MAX_AMOUNT) return;
-    setAmount(next);
+    setValue("amount", next);
   }
 
   function onModeChange(m: Mode) {
     if (m === mode) return;
-    setFromUnit(m === "volume" ? "cup" : "g");
-    setToUnit(m === "volume" ? "ml" : "kg");
+    setValues({
+      ...values,
+      fromUnit: m === "volume" ? "cup" : "g",
+      toUnit: m === "volume" ? "ml" : "kg",
+    });
   }
 
   // Equivalents of the entered amount in every unit of its family (no density needed).
@@ -106,10 +93,10 @@ export function CookingUnitsCalculator() {
   const readable = result?.readable
     ? t("readable", { value: fmt.readable(result.readable) ?? "" })
     : null;
-  const notice = needsIngredient && !ingredientId ? t("selectIngredientNotice") : error;
+  const notice = needsIngredient && !ingredientId ? t("selectIngredientNotice") : calculationError;
 
   return (
-    <div className="space-y-3 rounded-lg border bg-card p-3">
+    <div className="space-y-3">
       <ResultHero
         label={t("result")}
         value={heroValue}
@@ -140,7 +127,7 @@ export function CookingUnitsCalculator() {
         value={amount}
         min={0.001}
         max={MAX_AMOUNT}
-        onCommit={setAmount}
+        onCommit={(n) => setValue("amount", n)}
         inputClassName="text-center"
         end={
           <>
@@ -169,17 +156,17 @@ export function CookingUnitsCalculator() {
       <div className="flex items-end gap-2">
         <div className="min-w-0 flex-1 space-y-1.5">
           <Label htmlFor="fromUnit">{t("from")}</Label>
-          <Select value={fromUnit} onValueChange={(v) => setFromUnit(v as CookingUnit)}>
+          <Select value={fromUnit} onValueChange={(v) => setValue("fromUnit", v as CookingUnit)}>
             <SelectTrigger id="fromUnit" className="h-11">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>{unitGroups(family)}</SelectContent>
           </Select>
         </div>
-        <SwapButton onClick={swapUnits} />
+        <SwapButton onClick={() => setValues({ ...values, fromUnit: toUnit, toUnit: fromUnit })} />
         <div className="min-w-0 flex-1 space-y-1.5">
           <Label htmlFor="toUnit">{t("to")}</Label>
-          <Select value={toUnit} onValueChange={(v) => setToUnit(v as CookingUnit)}>
+          <Select value={toUnit} onValueChange={(v) => setValue("toUnit", v as CookingUnit)}>
             <SelectTrigger id="toUnit" className="h-11">
               <SelectValue />
             </SelectTrigger>
@@ -194,7 +181,7 @@ export function CookingUnitsCalculator() {
       {needsIngredient && (
         <div className="space-y-1.5">
           <Label htmlFor="ingredient">{t("ingredient")}</Label>
-          <Select value={ingredientId} onValueChange={setIngredientId}>
+          <Select value={ingredientId} onValueChange={(id) => setValue("ingredientId", id)}>
             <SelectTrigger id="ingredient" className="h-11">
               <SelectValue placeholder={t("selectIngredient")} />
             </SelectTrigger>
@@ -226,14 +213,7 @@ export function CookingUnitsCalculator() {
       />
 
       <div className="flex justify-end">
-        <Button
-          variant="outline"
-          className="h-11"
-          onClick={() => {
-            reset();
-            calculate();
-          }}
-        >
+        <Button variant="outline" className="h-11" onClick={reset}>
           <RotateCcw className="mr-2 h-4 w-4" aria-hidden="true" />
           {commonT("reset")}
         </Button>

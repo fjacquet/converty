@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { compressToEncodedURIComponent } from "lz-string";
 import { NextIntlClientProvider } from "next-intl";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { calculateCompoundInterest } from "@/lib/converters/finance/compound-interest";
@@ -29,7 +30,7 @@ const input = {
 const money = (n: number) =>
   new Intl.NumberFormat("fr-CH", { style: "currency", currency: "CHF" }).format(n);
 
-// The store reads the URL when its module is imported, so set the URL first and import after.
+// Stores are module singletons: reset modules so each test starts from its own URL.
 async function mountWithUrl(query: string) {
   window.history.replaceState(null, "", `/?${query}`);
   vi.resetModules();
@@ -134,4 +135,45 @@ describe("compound-interest money fields", () => {
       expect(document.body.textContent).not.toContain("NaN");
     }
   );
+});
+
+describe("compound-interest share link", () => {
+  afterEach(() => {
+    cleanup();
+    vi.useRealTimers();
+    window.history.replaceState(null, "", "/");
+  });
+
+  it("restores every input and the link survives the debounce window", async () => {
+    window.matchMedia ??= (() => ({
+      matches: false,
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    })) as unknown as typeof window.matchMedia;
+    vi.useFakeTimers();
+    const shared = { ...input, principal: 25000, monthlyContribution: 350, years: 30 };
+    const z = `?z=${compressToEncodedURIComponent(JSON.stringify(shared))}`;
+    window.history.replaceState(null, "", `/${z}`);
+    vi.resetModules();
+    const { CompoundInterestCalculator } = await import(
+      "@/app/[locale]/finance/compound-interest/compound-interest-calculator"
+    );
+    // The page chunk loads, then hydrates later than the URL-sync debounce.
+    act(() => {
+      vi.advanceTimersByTime(500);
+    });
+    render(
+      <NextIntlClientProvider locale="fr" messages={fr}>
+        <CompoundInterestCalculator />
+      </NextIntlClientProvider>
+    );
+    act(() => {
+      vi.advanceTimersByTime(1000);
+    });
+    expect((screen.getByLabelText("Capital initial") as HTMLInputElement).value).toMatch(
+      /^25\D?000$/
+    );
+    expect((screen.getByLabelText("Versement mensuel") as HTMLInputElement).value).toBe("350");
+    expect(window.location.search).toBe(z);
+  });
 });

@@ -218,20 +218,7 @@
     "bmi": {
       "name": "BMI",
       "description": "Calculate your Body Mass Index and health category",
-      "metaDescription": "Calculate your Body Mass Index (BMI) and understand your health category",
-      "metric": "kg · cm",
-      "imperial": "lb · in",
-      "system": "Unit system",
-      "rangeBelow": "< {to}",
-      "rangeBetween": "{from} – {to}",
-      "rangeFrom": "≥ {from}",
-      "obese23": "Obesity class II and III",
-      "gaugeTitle": "BMI",
-      "source": "Zones: WHO classification for adults.",
-      "healthyTitle": "Healthy weight",
-      "healthyFormula": "18.5 × h² to 25 × h² (h in metres)",
-      "toGain": "Gain {value} to reach 18.5",
-      "toLose": "Lose {value} to get below 25"
+      "metaDescription": "Calculate your Body Mass Index (BMI) and understand your health category"
     },
     "corpulence": {
       "name": "Corpulence",
@@ -675,24 +662,7 @@
     "compound-interest": {
       "name": "Compound Interest",
       "description": "Calculate compound interest on investments with regular contributions",
-      "metaDescription": "Calculate compound interest growth over time",
-      "initial": "Initial investment",
-      "monthlyContribution": "Monthly contribution",
-      "rate": "Annual interest rate",
-      "years": "Duration",
-      "yearsUnit": "years",
-      "frequency": "Compounding",
-      "annual": "Annual",
-      "quarterly": "Quarterly",
-      "monthly": "Monthly",
-      "balance": "Final balance",
-      "contributions": "Contributions",
-      "interest": "Interest",
-      "chartTitle": "Growth over time",
-      "yearLabel": "Year {n}",
-      "timing": "Contribution timing",
-      "timingEnd": "End of period",
-      "timingStart": "Start of period"
+      "metaDescription": "Calculate compound interest growth over time"
     },
     "loan": {
       "name": "Loan",
@@ -2811,6 +2781,25 @@
         "NZD": "New Zealand Dollar",
         "ZAR": "South African Rand",
         "RUB": "Russian Ruble"
+      },
+      "compoundInterest": {
+        "initial": "Initial investment",
+        "monthlyContribution": "Monthly contribution",
+        "rate": "Annual interest rate",
+        "years": "Duration",
+        "yearsUnit": "years",
+        "frequency": "Compounding",
+        "annual": "Annual",
+        "quarterly": "Quarterly",
+        "monthly": "Monthly",
+        "balance": "Final balance",
+        "contributions": "Contributions",
+        "interest": "Interest",
+        "chartTitle": "Growth over time",
+        "yearLabel": "Year {n}",
+        "timing": "Contribution timing",
+        "timingEnd": "End of period",
+        "timingStart": "Start of period"
       }
     },
     "math": {
@@ -3792,16 +3781,9 @@
       }
     },
     "cooking": {
-      "units": {
-        "input": "Input",
-        "inputDescription": "Enter amount and select units to convert",
-        "amount": "Amount",
+      "cookingUnits": {
         "from": "From Unit",
         "to": "To Unit",
-        "volumeMetric": "Volume (Metric)",
-        "volumeImperial": "Volume (Imperial)",
-        "weightMetric": "Weight (Metric)",
-        "weightImperial": "Weight (Imperial)",
         "ingredient": "Ingredient",
         "selectIngredient": "Select an ingredient...",
         "ingredientHint": "Required for volume to weight conversions due to different ingredient densities",
@@ -3815,7 +3797,6 @@
         },
         "result": "Result",
         "forIngredient": "For ingredient",
-        "conversionSteps": "Conversion Steps",
         "selectIngredientNotice": "Select an ingredient above to convert between volume and weight units",
         "mode": {
           "label": "Measure type",
@@ -4153,6 +4134,21 @@
           "beforeMeals": "Drink a glass of water before each meal",
           "urineColor": "Monitor your urine color - pale yellow is ideal"
         }
+      },
+      "bmi": {
+        "metric": "kg · cm",
+        "imperial": "lb · in",
+        "system": "Unit system",
+        "rangeBelow": "< {to}",
+        "rangeBetween": "{from} – {to}",
+        "rangeFrom": "≥ {from}",
+        "obese23": "Obesity class II and III",
+        "gaugeTitle": "BMI",
+        "source": "Zones: WHO classification for adults.",
+        "healthyTitle": "Healthy weight",
+        "healthyFormula": "18.5 × h² to 25 × h² (h in metres)",
+        "toGain": "Gain {value} to reach 18.5",
+        "toLose": "Lose {value} to get below 25"
       }
     },
     "datetime": {
